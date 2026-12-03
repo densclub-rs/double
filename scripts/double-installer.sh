@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # Release packaging verifies this value against the immutable release tag.
-installer_version='0.1.16'
+installer_version='0.1.17'
 
 # Git Bash needs LF jq output, literal JSON string values and explicit native
 # input filenames: MSYS conversion is unreliable for paths containing quotes.
@@ -1208,6 +1208,8 @@ project_instructions_sync() {
 ## Double workflows
 
 When working with an existing Double artifact, determine its provenance and state, load the corresponding installed skill below, and follow its workflow even if the user did not name the machine. If provenance becomes clear after choosing an approach, reconsider that choice before proposing next steps or changing the artifact.
+
+If a machine, skill, or module needed for the requested work is missing, consult the Double repository identified by `double-repository` in the artifact's frontmatter. Use its documentation and the artifact's provenance to identify the component and its installation instructions. You may offer to install it and explain which part of the requested work it enables. Wait for the user's agreement before installing it.
 
 For new material, use the user's intent and project rules; an isolated word alone does not activate a machine. An explicit user request to work outside a workflow takes priority. Reading an artifact or answering a factual question about it does not itself advance the machine to another stage.
 

@@ -14,6 +14,8 @@ dev() { bash "$installer" dev --source "$source_dir" --project "$project" --mach
 remove() { bash "$installer" remove --project "$project" --machine "$1" --yes >/dev/null; }
 dev machine-of-ideas
 grep -F '.double/skills/machine-of-ideas/SKILL.md' "$project/AGENTS.md" >/dev/null
+grep -F 'consult the Double repository identified by `double-repository` in the artifact' "$project/AGENTS.md" >/dev/null
+grep -F "Wait for the user's agreement before installing it." "$project/AGENTS.md" >/dev/null
 grep -Fx '@AGENTS.md' "$project/CLAUDE.md" >/dev/null
 cp "$project/AGENTS.md" "$fixture/agents-before";cp "$project/CLAUDE.md" "$fixture/claude-before"
 dev machine-of-ideas
