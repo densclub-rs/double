@@ -11,7 +11,7 @@ import sys
 import tarfile
 
 import pytest
-from release_common import MACHINES
+from release_common import MACHINES, field
 
 ROOT = Path(__file__).resolve().parents[2]
 CLI = ROOT / 'scripts/double-release/double-release.py'
@@ -51,7 +51,7 @@ def assert_checksum(archive):
     assert Path('dist/SHA256SUMS.txt').read_text() == f'{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n'
 
 
-def test_stable_goals_archive_overview_links(repo):
+def test_goals_archive_overview_links(repo):
     machine = 'machine-of-goals'
     sections = ('agents', 'modes', 'prompts', 'registries', 'roles', 'skills', 'templates', 'workflows')
     for section in sections:
@@ -59,7 +59,9 @@ def test_stable_goals_archive_overview_links(repo):
         shutil.copytree(ROOT / directory, directory, dirs_exist_ok=True)
     git('add', '.double')
     git('commit', '-qm', 'include machine navigation')
-    tag = f'{machine}-1.2.4'
+    overview = Path('.double/workflows') / machine / f'{machine}.md'
+    channel_suffix = {'stable': '', 'release-candidate': '-rc', 'draft': '-dev'}
+    tag = f"{machine}-1.2.4{channel_suffix[field(overview.read_text(), 'status')]}"
     git('tag', tag)
     result = cli('package', '--tag', tag)
     assert result.returncode == 0, result.stderr
