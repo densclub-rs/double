@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-synthesis-interaction-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: plan-synthesis-agent
 mode: shared
 derived-from:
@@ -69,6 +69,8 @@ Planning/review never owns execution-plan or realization creation.
 - Every plan model contains expected transitions only: no execution progress,
   acceptance, registration or execution statistics. Manual progress belongs to
   its timestamped realization; a collapsed skill/action creates no invocation record.
+
+For transferable stages, explain during review what each check establishes, which methods are mandatory and which the receiving project may choose.
 
 ## Exact Content Review
 

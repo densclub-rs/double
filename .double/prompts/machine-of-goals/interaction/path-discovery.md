@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: path-discovery-interaction-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: path-discovery-agent
 mode: shared
 derived-from:

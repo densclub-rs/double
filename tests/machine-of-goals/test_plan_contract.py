@@ -47,7 +47,7 @@ def outputs(step):
 def test_template_producers_and_lifecycle(template, stage, artifact_kind, producer):
     meta = frontmatter((TEMPLATES / template).read_text())
     assert meta['workflow-stage'] == stage
-    assert meta['status'] == 'stable'
+    assert meta['status'] == 'release-candidate'
     assert shapes(template)
     if template in {'plan-model-template.md', 'plan-template.md'}:
         document_titles = re.findall(
@@ -151,7 +151,7 @@ def test_manual_realization_renders_emoji_states_and_legend():
 def test_emoji_rendering_preserves_metadata_and_plan_immutability():
     realization = shapes('realization-template.md')[0]
     assert realization['status'] == 'draft'
-    assert realization['execution-status'] == '<in-progress|completed|blocked|cancelled|model-changed>'
+    assert realization['execution-status'] == '<in-progress|completed|blocked|cancelled|model-changed|paused|partially-achieved>'
     assert realization['current-stage'] == '<stage-id-or-null>'
     for name in ['plan-model-template.md']:
         generated = re.search(r'^````md\n(.*?)^````$', (TEMPLATES / name).read_text(), re.M | re.S).group(1)
@@ -367,7 +367,7 @@ def test_operating_frontmatter_and_static_links():
     for path in operating_files():
         text = path.read_text()
         meta = frontmatter(text)
-        assert meta['status'] == 'stable', path
+        assert meta['status'] == 'release-candidate', path
         assert not ({'version', 'machine-version', 'workflow-version'} & meta.keys()), path
         # Generated examples contain destination-context links and placeholders;
         # only literal links outside fenced examples are repository navigation.

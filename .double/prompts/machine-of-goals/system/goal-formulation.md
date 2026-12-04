@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: goal-formulation-system-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: goal-formulation-agent
 mode: shared
 derived-from:

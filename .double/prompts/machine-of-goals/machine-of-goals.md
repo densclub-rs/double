@@ -2,7 +2,7 @@
 style: double
 submodule: machine-of-goals
 mindmap-plugin: basic
-status: stable
+status: release-candidate
 ---
 
 # [Machine of Goals](../../workflows/machine-of-goals/machine-of-goals.md)

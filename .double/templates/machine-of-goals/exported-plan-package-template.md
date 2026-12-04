@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: exported-plan-package-template
 kind: template
-status: stable
+status: release-candidate
 workflow-stage: plan-packaging-export
 interaction-language: en
 artifact-language: en
@@ -74,7 +74,7 @@ derived-from:
 
 - Reusable stages:
 - Reusable subgoals: [<subgoal-title>](<subgoal-artifact-link>)
-- Reusable checks:
+- Reusable checks (what each establishes and any mandatory method):
 - Reusable scripts / workflows / specs: [<artifact-label>](<artifact-link>)
 - Optional existing skill/action: [<mechanism-label>](<mechanism-link>)
 - Selected documented realizations: [<realization-label>](<realization-artifact-link>)
@@ -110,7 +110,7 @@ Portable sequence or package outline:
 ## 8. Closure Summary
 
 - Goal closure status: <achieved|partially-achieved|paused|transferred|not-achieved|not-closed>
-- Remaining work:
+- Remaining work and the user’s assessment of its current relevance:
 - Recommended next use:
 
 ## 9. Plan Export Notes

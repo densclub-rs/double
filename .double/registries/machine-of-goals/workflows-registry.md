@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: workflows-registry
 kind: registry
-status: stable
+status: release-candidate
 ---
 
 # Workflows Registry

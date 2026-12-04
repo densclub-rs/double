@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: plan-model-template
 kind: template
-status: stable
+status: release-candidate
 workflow-stage: plan-synthesis
 interaction-language: en
 artifact-language: en
@@ -206,7 +206,7 @@ Legend: 🔹 occasional (few passages); ♾️ recurring (many passages). Qualit
 
 ## <Stage ID>: <Short English Name>
 
-<short-description-of-the-stage-purpose-and-intended-result>
+<short-description-of-the-stage-purpose-and-intended-result; for a transferable stage explain what the check establishes and where its method may vary>
 
 ### Input Conditions
 

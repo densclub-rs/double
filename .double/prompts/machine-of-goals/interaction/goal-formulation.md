@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: goal-formulation-interaction-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: goal-formulation-agent
 mode: shared
 derived-from:
@@ -57,6 +57,8 @@ clear and no `Open Questions` remain.
 
 After responding, offer the next useful workflow movement. Name the next step,
 mode, responsible agent, and expected artifact when known.
+
+When a team adopts the machine, offer to reconstruct one recent task or begin a new task with goal formulation. Ask what prompted it, what matters to the team and how they would recognize a useful outcome. Use an earlier case as context for the new goal.
 
 ## Completion Handoff
 

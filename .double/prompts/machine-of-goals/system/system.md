@@ -2,7 +2,7 @@
 style: double
 submodule: machine-of-goals
 mindmap-plugin: basic
-status: stable
+status: release-candidate
 ---
 
 # System Prompts: Machine of Goals
