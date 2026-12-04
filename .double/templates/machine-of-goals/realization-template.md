@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: realization-template
 kind: template
-status: stable
+status: release-candidate
 workflow-stage: plan-realization
 interaction-language: en
 artifact-language: en
@@ -129,7 +129,7 @@ plan-revision: <approved-plan-revision>
 approved-model-content-hash: sha256:<actual-approved-source-file-digest>
 started-at: <actual-ISO8601-time-with-offset>
 timezone: <IANA-timezone>
-execution-status: <in-progress|completed|blocked|cancelled|model-changed>
+execution-status: <in-progress|completed|blocked|cancelled|model-changed|paused|partially-achieved>
 current-stage: <stage-id-or-null>
 predecessor: <previous-realization-path-or-null>
 successor: <next-realization-path-or-null>
@@ -156,7 +156,7 @@ Type: 🔹 occasional (few passages); ♾️ recurring (many passages). Qualitat
 
 ## Result
 
-<current-blocker-or-terminal-result; omit-this-section-until-needed>
+<current blocker or outcome; for useful partial achievement record the verified benefit, outstanding work, its current relevance and the user’s decision when available; omit until needed>
 ````
 
 Use only emoji in State cells, with their meanings in the legend above, under

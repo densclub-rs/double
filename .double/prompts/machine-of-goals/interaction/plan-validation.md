@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-validation-interaction-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: plan-validation-agent
 mode: shared
 derived-from:
@@ -60,6 +60,8 @@ structured-choice, stop-point, and continuation rules remain binding.
   do not force export or bounded-log retention on documented walkthroughs.
 - Do not execute the next stage, weaken a criterion to fit a result, or write
   authoritative execution state into the model.
+
+For an adapted check, verify the agreed output against the local evidence. When the main benefit is already available, summarize what is usable and what remains in Result. Ask which outstanding items still matter and record the person’s decision before continuing. They may defer the remainder or close with partial achievement. On resume, bring those items and the prior assessment back into view.
 
 ## Collapsed Automatic Realization
 

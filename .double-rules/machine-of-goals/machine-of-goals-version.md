@@ -10,9 +10,10 @@ artifact-language: en
 access: free-of-charge
 type: static
 value-type: text
-observed-at: 2026-11-25
+observed-at: 2026-12-04
 ttl: one month
 derived-from:
+  - .double/workflows/machine-of-goals/machine-of-goals-workflow.md
   - user-approved stable navigation release 0.0.26 on 2026-11-25
   - user-requested cross-machine repository metadata refactoring on 2026-11-22
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -71,4 +72,4 @@ project.
 
 ## Value
 
-`0.0.26`
+`0.0.27`

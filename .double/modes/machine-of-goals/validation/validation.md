@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: validation
 kind: mode
-status: stable
+status: release-candidate
 user-selectable: true
 class: control
 default-for:

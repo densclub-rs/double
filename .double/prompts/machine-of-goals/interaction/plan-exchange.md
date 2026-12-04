@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-exchange-interaction-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: plan-exchange-agent
 mode: shared
 optional: true
@@ -38,6 +38,8 @@ adaptation notes. Use `exported-plan-package-template` for a requested package.
   manual start links the approved main plan and creates a timestamped realization without a local copy.
 - Reject or clarify missing source context or incompatible criteria. Keep an
   authoritative external source as a contextual direct reference when appropriate.
+
+Identify which checks must carry over and where a project can use its own methods. When a later walkthrough is available, compare outcomes and record any limit it reveals.
 
 ## Export
 

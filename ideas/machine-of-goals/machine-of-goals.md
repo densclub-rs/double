@@ -58,6 +58,14 @@ Machine of Goals should become a machine for working with goals. It should help 
 
 A goal in this machine can be understood as a desired verifiable target state that can be achieved through the execution of a plan. Moving through the stages of the plan from the entry point to the exit, the subject achieves the goal or comes closer to it. A goal may be a program, a script, a website; or a social process: obtaining a document, celebrating a birthday, preparing food; or another result, if it can be described as a verifiable state.
 
+<a id="adoption-in-an-existing-project"></a>
+
+An existing project can begin using the Machine of Goals on one task its participants already know well. Participants can either walk through a recent case using their own materials or start a new task directly with goal formulation and follow it through planning, execution and validation. What prompted the work, which decisions mattered, and how did they know the result was good enough? Past observations or the circumstances of the new task help describe the initial state, target state and checks in the project's own terms. The team can then try the resulting plan on the next comparable task using its usual tools, roles and records.
+
+When another project tries the plan, each shared step should make clear what its check establishes. The receiving team can choose a check suited to its conditions if it still establishes the expected result. Comparing the two walkthroughs can reveal a missing precondition or a limit on where the plan applies.
+
+A partial result can meet the most important need. Once participants can use that result, the remaining work may be worth much less to them. Preserve what was achieved and what remains, and ask whether the outstanding work still matters. Participants may continue, defer it, or finish with partial achievement.
+
 First, the system helps formulate the goal: what exactly should change, why it is needed, who is the subject of the goal, what result counts as success, what constraints exist, and why the goal matters.
 
 Then the machine searches for paths of realization. One goal may have several strategies: a direct path, a workaround path, a research path, a minimal path, a long-term path, a path through learning, a path through creating a tool, a path through delegation or automation.

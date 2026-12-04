@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-realization-agent
 kind: agent
-status: stable
+status: release-candidate
 role: plan-realization-role
 workflow: machine-of-goals-workflow
 interaction-language: en

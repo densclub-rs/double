@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-11-25
+observed-at: 2026-12-04
 ttl: one month
 derived-from:
   - user-approved stable navigation release 0.0.26 on 2026-11-25
@@ -30,6 +30,13 @@ derived-from:
 Changes recorded for the `machine-of-goals` module.
 
 ## Value
+
+### 0.0.27-rc — 2026-12-04
+
+- Adopt Machine of Goals through a recent project case or a new task, using the team's existing tools and records.
+- Specify what a transferable check must establish and where another project may choose its own method.
+- Record useful partial outcomes, outstanding work and its current relevance; let the user continue, defer or close with partial achievement.
+- Track document maturity separately from execution progress and preserve compatibility with older realization records.
 
 ### 0.0.26 — 2026-11-25
 

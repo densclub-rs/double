@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: machine-of-goals-workflow
 kind: workflow
-status: stable
+status: release-candidate
 interaction-language: en
 artifact-language: en
 derived-from:
@@ -379,7 +379,7 @@ execution success alone does not establish validation. After validation, offer
 only the applicable routes listed in step 06 and respect dependencies and the
 user's validation decision.
 
-In the manual/interactive route, an accepted final goal at step 06 may end
+In the manual/interactive route, a useful partial outcome may be paused or closed at step 06 under the partial achievement rule below. An accepted final goal at step 06 may end
 here when the user closes or pauses the work. Explain that outcome without
 forcing step 07, inventing an export, or requesting continuation to `<end>`.
 
@@ -1263,6 +1263,7 @@ sequence authorization. The authoritative details are in the
   - formulate the user's goal as a verifiable target state
   - clarify the subject of the goal, current state, target state, motivation,
     constraints, resources, and success criteria
+  - when adopting the machine in an existing project, offer to examine a recent case or start a fresh task directly in this workflow. Use the project’s own materials to establish the current state and ask what useful change and checks matter. Treat a past case as context. Validate the new task through its own execution.
   - identify obvious subgoals when they are already visible and formulate each
     accepted subgoal as its own goal artifact in a subdirectory of the main goal
   - optionally look for an existing analog of the goal or plan
@@ -1319,6 +1320,7 @@ sequence authorization. The authoritative details are in the
   jointly express its subject, core meaning and goal in that single word.
   Paths/subplans may also remain choices inside a plan. Record actual files in
   the goal table and retain their identities across ordinary revisions.
+- For a reusable stage, describe what its check must establish. At review, make clear which conditions or methods are required and where the receiving project can choose an equivalent local check.
 - produced-outputs: `plan-model` from `plan-model-template`.
 - transition-condition: a model is understandable enough to present its
   branches/revisions, entry stages, and control boundaries for explicit choice.
@@ -1407,7 +1409,10 @@ sequence authorization. The authoritative details are in the
   - `04-plan-review-and-decision` for another model/branch or changed boundaries
   - `03-plan-synthesis` for a changed model, applying the incompatible-change rule first
   - `01-goal-formulation` when the goal must be reformulated
-  - `<end>` when the goal is validated and the user closes or pauses here
+  - `<end>` when the user closes or pauses after full validation or with recorded partial achievement
+- When a useful part of the goal has been achieved and work remains, record the achieved outcome, its evidence and the specific unmet criteria or outstanding tasks in the realization’s Result. Ask how relevant the remainder is now, before continuing under prior sequence consent. Record the user’s assessment and decision to continue, defer or close with partial achievement. While awaiting an answer retain the open items. On resume, show the outstanding work and the last decision. Set execution-status to `paused` on deferral or `partially-achieved` on closure with partial achievement. On an agreed resumption set it back to `in-progress`. Preserve the observed stage states and outstanding criteria.
+- When validating a transferred plan, record the local check and what the evidence establishes. If the method is allowed and establishes the agreed condition, validate normally. If a required condition or method must change, return the proposed change to plan review before relying on it.
+
 - a successor inherits only applicable results and keeps their original facts.
   Do not force retention cleanup or export as a condition of validation.
 
@@ -1452,7 +1457,7 @@ originals. Do not claim the check guarantees detection of every personal datum.
   - preserve source identities, context, applicable checks and provenance;
     prepare sharing copies for the intended audience
   - adapt imported source material into the local goal/model context; imported
-    experience remains historical and never proves new execution
+    experience remains historical and never proves new execution. Distinguish mandatory conditions from local tools, roles and checks. Compare the receiving walkthrough with the reference when available and record any missing precondition or limit on reuse
 - produced-outputs:
   - `exported-plan-package`
   - `goal-closure-summary` when requested

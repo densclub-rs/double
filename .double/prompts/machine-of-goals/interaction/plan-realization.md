@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-realization-interaction-prompt
 kind: prompt
-status: stable
+status: release-candidate
 produced-by: plan-realization-agent
 mode: shared
 derived-from:
@@ -60,6 +60,8 @@ structured-choice, stop-point, and continuation rules remain binding.
   again on resume. Do not mark it completed from action success alone.
 - Do not create a registration, execution index, evidence manifest or validation file;
   do not mirror progress into the model or introduce collapsing as a side effect.
+
+For a transferred stage, record the local method used and its observed result in the existing stage record. Send a proposed change to a mandatory check back to plan review.
 
 ## Collapsed Automatic Realization
 
