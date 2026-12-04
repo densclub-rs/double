@@ -10,9 +10,10 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-11-23
+observed-at: 2026-12-04
 ttl: one month
 derived-from:
+  - .double/workflows/double-agent/parallel-work-workflow.md
   - user-requested cross-machine repository metadata refactoring on 2026-11-22
   - user-approved cross-machine style contract refactoring on 2026-11-23
   - user-approved GNU-style informational entry contract for shell exchange packages on 2026-11-19
@@ -40,4 +41,4 @@ The version assigned to the `double-agent` main module of the Double project.
 
 ## Value
 
-`0.0.17`
+`0.0.18`

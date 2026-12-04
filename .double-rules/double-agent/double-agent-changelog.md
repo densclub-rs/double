@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-11-23
+observed-at: 2026-12-04
 ttl: one month
 derived-from:
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -28,6 +28,11 @@ derived-from:
 Changes recorded for the `double-agent` module.
 
 ## Value
+
+### 0.0.18 — 2026-12-04
+
+- Create new local and collaborative working copies under the primary worktree's .double/drafts/ directory and resume existing sessions at their registered locations.
+- Start new artifacts as drafts and check document maturity and project repository metadata during review.
 
 ### 0.0.17 — 2026-11-23
 
