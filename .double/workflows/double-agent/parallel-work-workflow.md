@@ -85,6 +85,26 @@ Use the observed state and project policy to offer available actions:
 
 ## Prepare Local Work
 
+### Location of new working copies
+
+Create each new local or collaborative working copy in
+`.double/drafts/<copy-name>/` under the project's primary working copy.
+For Git, read the first worktree record from `git worktree list --porcelain -z`
+in the participant's clone. Its path identifies the primary worktree even
+when the command runs in a linked worktree. Use an available single directory
+name for the work item or participant session. Verify that the resolved
+destination is inside the primary worktree's drafts directory and inside the
+project. If that location is unavailable, report the blocker.
+
+Before adding a Git worktree, verify from the primary worktree that Git
+ignores the destination. If needed, add `/.double/drafts/` to the clone's
+local exclude file (`git rev-parse --git-path info/exclude`) and verify
+again. Pass the resulting absolute destination to `git worktree add`.
+When resuming a registered session, use its existing working copy, including
+one created at an earlier location.
+
+### Prepare the work item
+
 1. For a new work item, identify the source branch or revision. Create a
    dedicated branch and isolated working copy, typically a Git worktree.
    For existing work, use the selected branch and working copy when they
@@ -109,7 +129,8 @@ explicitly select one.
    offer to start it separately if there is no match.
 2. Identify the shared integration destination and base revision. Resume
    the participant's selected session or prepare a new isolated working
-   copy. Record the work ID, session ID, participant, area of work, and
+   copy using [Location of new working copies](#location-of-new-working-copies).
+   Record the work ID, session ID, participant, area of work, and
    base revision.
 3. Show visible activity and potential overlap before artifact editing.
    Treat overlap as a warning unless project policy restricts proceeding.
