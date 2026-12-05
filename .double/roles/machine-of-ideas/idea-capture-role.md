@@ -77,7 +77,7 @@ Placement rule:
 
 Status rule:
 
-- every newly created root idea or sub-idea must start with `status: draft` in frontmatter
+- Start a new root idea at `draft`; give a new sub-idea the maturity reached by its root idea
 - the status may be changed later only as the idea matures through explicit work on the artifact
 
 For `Idea Capture`, these rules apply directly to the formation of the two main results of the step:

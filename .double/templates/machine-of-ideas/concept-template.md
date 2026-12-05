@@ -16,11 +16,13 @@ derived-from:
 
 # Template: Concepts
 
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+
 ```md
 ---
 id: <concept-artifact-id>
 kind: concept-artifact
-status: draft
+status: release-candidate
 mindmap-plugin: basic
 produced-by: machine-of-ideas/concept-extraction-agent
 double-repository: https://github.com/densclub-rs/double

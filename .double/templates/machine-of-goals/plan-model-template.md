@@ -15,6 +15,8 @@ derived-from:
 
 # Template: Plan (Planning)
 
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+
 ## Model Contract
 
 - Name the generated document `Plan`, with heading
@@ -62,7 +64,7 @@ derived-from:
   Compute SHA-256 internally before the request and retain that baseline with
   the decision in existing recoverable context for the pre-start change check.
   Do not add a checksum file or self-referential approval hash to this model.
-- Every model edit invalidates its previous approval for future action. Review
+- Except for the workflow’s verified status-only promotion at realization start, every model edit invalidates its previous approval for future action. Review
   the new content before executing it. Approval alone creates no execution files.
 - At authorized step 05 start, create the realization linked to the approved
   main plan; do not create a local copy. Before an incompatible change, follow the workflow's preservation decision rule.
@@ -152,7 +154,7 @@ requires required selected child outputs and its own integration conditions.
 ---
 id: <id>
 kind: plan-model
-status: draft
+status: release-candidate
 template-id: plan-model-template
 project-id: <stable-project-id>
 produced-by: machine-of-goals/plan-synthesis-agent

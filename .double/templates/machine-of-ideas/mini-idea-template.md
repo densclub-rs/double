@@ -16,6 +16,8 @@ derived-from:
 
 # Template: Mini-Idea Artifact
 
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+
 Use this template when the user says they are working on a `mini-idea` or `sub-idea`.
 
 ```md

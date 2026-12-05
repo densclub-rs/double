@@ -181,10 +181,23 @@ may legitimately have the same value. Omit `project-repository` when no address
 is established; never write a placeholder, empty string or `null`, and do not
 substitute `double-repository`.
 
-Create each new artifact with `status: draft` in Markdown frontmatter or
-top-level YAML metadata. Show that literal field inside each new artifact
-template. Advance document maturity one step at a time through
-`draft` → `release-candidate` → `stable` after the applicable review.
+## Workflow Artifact Maturity
+
+A new root idea starts at `draft`. When concept extraction first writes
+formed concepts to the root idea's concept artifact, advance to
+`release-candidate`. When principle synthesis first writes formed principles
+to its principle artifact, advance to `stable`. Opening the step, discussing
+a proposal or creating an empty file does not establish the milestone.
+
+Apply the reached status in the same workflow operation to the root idea,
+its sub-ideas and mini-ideas, and its concept and principle documents.
+
+Write the reached value in frontmatter `status` (or top-level YAML for a
+YAML artifact). New artifacts inherit it immediately. On continuation or
+retry, use the recorded milestones and existing maturity to bring missing
+or older values up to date before completing the write. Repeating an earlier
+step never lowers maturity. Limit updates to artifacts belonging to this
+workflow instance.
 
 Before advancing to `release-candidate` or `stable`, check whether the
 project repository is established. Reuse an applicable confirmed address;
@@ -374,9 +387,7 @@ If the mini-idea develops significant semantic mismatch with the parent idea, th
 
 ## New Idea Status Rule
 
-Every newly created root idea or sub-idea must start with `status: draft` in
-frontmatter. Later workflow stages may change the status only when the idea has
-matured through explicit work on the artifact. Idea and mini-idea artifacts do
+Root ideas and their descendants follow [Workflow Artifact Maturity](#workflow-artifact-maturity). Idea and mini-idea artifacts do
 not use a separate `Maturity Level` checklist; frontmatter `status` is the
 single source of truth for their document state.
 

@@ -16,11 +16,13 @@ derived-from:
 
 # Template: Principles
 
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+
 ```md
 ---
 id: <principle-artifact-id>
 kind: principle-artifact
-status: draft
+status: stable
 mindmap-plugin: basic
 produced-by: machine-of-ideas/principle-synthesis-agent
 double-repository: https://github.com/densclub-rs/double

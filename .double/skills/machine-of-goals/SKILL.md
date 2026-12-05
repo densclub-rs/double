@@ -170,7 +170,7 @@ as internal verification evidence computed before the request and rechecked
 at start; do not show it in approval questions, titles, suggested answers or
 normal review summaries. Retain the internal baseline with the user decision
 in existing recoverable context; create no extra checksum/approval artifact.
-Every model edit invalidates approval for future execution. If start is deferred,
+Except for the workflow’s verified status-only promotion at realization start, every model edit invalidates approval for future execution. If start is deferred,
 leave only the model. Never create an execution plan, snapshot, realization,
 registration row or separate decision file during steps 03 or 04.
 

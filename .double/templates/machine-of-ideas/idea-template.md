@@ -17,6 +17,8 @@ derived-from:
 
 # Template: Idea
 
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+
 ```md
 ---
 id: <idea-artifact-id>

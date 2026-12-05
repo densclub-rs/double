@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-11-23
+observed-at: 2026-12-05
 ttl: one month
 derived-from:
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -28,6 +28,11 @@ derived-from:
 Changes recorded for the `machine-of-ideas` module.
 
 ## Value
+
+### 0.2.11 — 2026-12-05
+
+- Advance an idea and its existing artifacts to release-candidate when concepts are recorded and to stable when principles are recorded.
+- Give new sub-ideas, concepts, and principles the maturity already reached by their root idea. Revisiting an earlier step preserves that maturity.
 
 ### 0.2.10 — 2026-11-23
 

@@ -15,6 +15,8 @@ derived-from:
 
 # Template: Realization
 
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+
 ## Scope
 
 This document records one manual or interactive execution of an approved linked
@@ -113,7 +115,7 @@ and unresolved outcomes; reassess affected dependents when results change.
 ---
 id: <realization-id>
 kind: realization-artifact
-status: draft
+status: stable
 template-id: realization-template
 project-id: <stable-project-id>
 produced-by: machine-of-goals/plan-realization-agent
