@@ -15,6 +15,8 @@ derived-from:
 
 # Template: Exported Plan Package
 
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+
 Keep editable models and historical execution plans distinct. Omit optional
 execution links when no realization has started. Import reusable content as a
 local model; no new local execution plan is created until authorized step 05.
@@ -26,7 +28,7 @@ exporting or invoking it creates no Machine of Goals execution history.
 ---
 id: <goal-id>-exported-plan-package
 kind: exported-plan-package
-status: draft
+status: <current-goal-status>
 template-id: exported-plan-package-template
 project-id: <stable-project-id>
 produced-by: machine-of-goals/plan-exchange-agent

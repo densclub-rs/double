@@ -86,7 +86,7 @@ Planning/review never owns execution-plan or realization creation.
    Retain this internal baseline with the user decision in existing recoverable
    tool/conversation context for the executor's start check; do not introduce
    another artifact. If lost, show the current plan link for renewed review,
-   without asking for a checksum. Every content edit invalidates prior approval
+   without asking for a checksum. Except for the workflow’s verified status-only promotion at realization start, every content edit invalidates prior approval
    for future execution. Never invent approval or a hash.
 4. Distinguish content approval from permission to start. If start is deferred,
    leave only the model. Existing exact sequence consent remains valid within

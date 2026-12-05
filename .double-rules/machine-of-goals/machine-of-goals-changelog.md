@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-04
+observed-at: 2026-12-05
 ttl: one month
 derived-from:
   - user-approved stable navigation release 0.0.26 on 2026-11-25
@@ -30,6 +30,11 @@ derived-from:
 Changes recorded for the `machine-of-goals` module.
 
 ## Value
+
+### 0.0.28-rc — 2026-12-05
+
+- Advance a goal and its existing workflow artifacts to release-candidate when its first plan is saved and to stable when authorized realization starts. New artifacts inherit the reached status.
+- Keep deferred approvals at release-candidate and verify the approved plan digest across the automatic status change at realization start.
 
 ### 0.0.27-rc — 2026-12-04
 

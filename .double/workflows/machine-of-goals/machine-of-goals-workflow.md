@@ -188,10 +188,26 @@ may legitimately have the same value. Omit `project-repository` when no address
 is established; never write a placeholder, empty string or `null`, and do not
 substitute `double-repository`.
 
-Create each new artifact with `status: draft` in Markdown frontmatter or
-top-level YAML metadata. Show that literal field inside each new artifact
-template. Advance document maturity one step at a time through
-`draft` → `release-candidate` → `stable` after the applicable review.
+## Workflow Artifact Maturity
+
+A new goal starts at `draft`. Saving its first actual plan model (including
+an imported local model) advances the goal to `release-candidate`. The first
+authorized start of plan realization advances it to `stable`. A deferred
+approval, a proposed path or an imported historical run does not establish
+a local start.
+
+Apply the reached status in the same workflow operation to the goal and
+its owned, editable workflow artifacts, including path options, every plan
+variant, realization and stage records, and local package manifests. Resolve
+subgoals by their own goal identity. Preserve historical copies, external
+references and previously delivered packages under their existing contracts.
+
+Write the reached value in frontmatter `status` (or top-level YAML for a
+YAML artifact). New artifacts inherit it immediately. On continuation or
+retry, use the recorded milestones and existing maturity to bring missing
+or older values up to date before completing the write. Repeating an earlier
+step never lowers maturity. Limit updates to artifacts belonging to this
+workflow instance.
 
 Before advancing to `release-candidate` or `stable`, check whether the
 project repository is established. Reuse an applicable confirmed address;
@@ -287,7 +303,7 @@ inference before advancing.
 For older realization records without `execution-status`, read an existing
 `status` value of `in-progress`, `completed`, `blocked`, `cancelled`, or
 `model-changed` as execution progress. When editing such a record, preserve
-that value in `execution-status` and initialize document maturity to `draft`.
+that value in `execution-status` before applying the goal’s reached document maturity.
 
 For the timestamped manual/interactive realization shape, inspect its linked plan, approved revision and digest, `execution-status`, `current-stage`, map,
 and corresponding three-part stage record. Resume observed actions awaiting verification at step 06 rather than
@@ -501,7 +517,7 @@ Existing user artifacts remain historical; do not silently convert them.
   computed content baseline as internal verification evidence; no separate
   decision artifact is required. A checksum is not the user's approval target.
 - Approval binds the exact model content, selected path/entry, and execution
-  boundaries. Any model edit invalidates that approval for future execution,
+  boundaries. Apart from the automatic status-only transition verified at start below, any model edit invalidates that approval for future execution,
   including compatible edits and edits that retain the same filename/revision.
   Return to step 04 before executing the changed content. If the earlier
   approval or approved digest cannot be recovered, review again.
@@ -624,6 +640,15 @@ and continuation handoff on every passage.
   actual start, timezone, selected source path, revision, approved digest and
   decision. Link the actual main plan and its stage anchors; do not create a
   local plan copy at start. Named plan variants keep their actual paths.
+- After verifying the exact approved bytes and recording the authorized start,
+  apply the maturity transition. For a promoted approved plan record its prior
+  frontmatter status (or absence) and the exact status-line edit in the existing
+  realization decision note. Before writing, verify the intended bytes differ
+  only by that edit. Keep the original approval hash. On retry or before each
+  action, accept the exact approved digest or verify it by reversing only that
+  recorded edit in memory on the current stable plan. Any other difference
+  requires review. A new approval uses the exact newly reviewed bytes. Other
+  variants retain their own review requirements.
 - Resume the existing realization; do not create a new one merely on resumption.
   Before action check the current plan against the approval; review changed
   content again. Validate previously observed results against the conditions
@@ -898,7 +923,7 @@ validating a stage never modifies the plan to reflect progress.
 | Execution and validation | Facts and progress in the realization and its stage documents | Covered checks and result belong to the skill/action's execution; no Machine of Goals walkthrough is materialized |
 
 Approval of model content and permission to start remain distinct. Steps 03
-and 04 create no execution artifacts. Any model edit requires renewed review
+and 04 create no execution artifacts. Except for the workflow’s verified status-only promotion at realization start, any model edit requires renewed review
 before future planned action. Apply the incompatible-change preservation decision before an incompatible edit; preserve earlier facts.
 
 To inspect progress, use the goal's existing Goals Artifacts section (or its
@@ -1353,7 +1378,7 @@ sequence authorization. The authoritative details are in the
   requires explicit start authorization, including already supplied exact consent.
 - next-step: `05-plan-realization` only when start is authorized, or remain at
   this completed review with the model only when start is deferred.
-- Any model edit requires renewed review. Do not create a realization, registration or separate decision file at review. Incompatible edits follow the preservation decision before the edit.
+- Except for the workflow’s verified status-only promotion at realization start, any model edit requires renewed review. Do not create a realization, registration or separate decision file at review. Incompatible edits follow the preservation decision before the edit.
 
 ### 05. Plan Realization
 

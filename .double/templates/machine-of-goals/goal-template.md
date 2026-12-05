@@ -15,6 +15,8 @@ derived-from:
 
 # Template: Goal
 
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+
 ```md
 ---
 id: <goal-id>

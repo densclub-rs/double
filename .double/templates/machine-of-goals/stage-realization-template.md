@@ -17,6 +17,8 @@ derived-from:
 
 # Template: Stage Realization
 
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+
 ## Scope
 
 One short Markdown document records the passage through one linked plan stage.
@@ -112,7 +114,7 @@ introduced by subdivision.
 ---
 id: <stage-record-id>
 kind: stage-realization
-status: draft
+status: stable
 template-id: stage-realization-template
 project-id: <stable-project-id>
 produced-by: machine-of-goals/plan-realization-agent
