@@ -1,7 +1,7 @@
 ---
 id: double-documentation
 kind: idea-artifact
-status: release-candidate
+status: stable
 project-id: double
 produced-by: machine-of-ideas/idea-capture-agent
 double-repository: https://github.com/densclub-rs/double
@@ -75,7 +75,7 @@ If the second project already has accurate guidance but readers keep landing on 
 
 ## 9. Open Questions
 
-Which real task should supply the first observation, and which second project has a comparable task on which to try the resulting description?
+None.
 
 ## 10. Boundaries / Non-Goals
 
@@ -93,21 +93,22 @@ The scenarios illustrate how to examine transfer. Evidence of reuse would come f
 
 ### 13.1 Concepts
 
-[Concepts](./double-documentation-concepts.md)
+[Concepts from Machine of Goals](./double-documentation-concepts.md)
 
-| Concept | Summary |
+| Machine of Goals concept | Use in this idea |
 | --- | --- |
-| [Observed documentation practice](./double-documentation-concepts.md#concept-observed-practice) | How a person actually handles a particular document task, including the choices the finished document leaves invisible. |
-| [Reusable workflow description](./double-documentation-concepts.md#concept-workflow-description) | A saved account of when a practice applies, the decisions that shape it and how to recognize its outcome. |
-| [Local adaptation](./double-documentation-concepts.md#concept-local-adaptation) | A choice a receiving project makes to carry out a shared decision under its own conditions. |
-| [Transfer trial](./double-documentation-concepts.md#concept-transfer-trial) | An attempt to use a saved workflow on a comparable task in another project. |
+| [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model) | Describe a repeatable correction and the outcome it should achieve. |
+| [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record) | Capture the author’s decisions and checks during a correction. |
+| [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria) | Decide what a local check must establish for the reader. |
+| [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization) | Record a receiving project’s attempt to use the plan. |
+| [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#concept-shared-execution-experience) | Compare actual walkthroughs to identify limits on reuse. |
 
 ### 13.2 Principles
 
-[Principles](./double-documentation-principles.md)
+[Principles from Machine of Goals](./double-documentation-principles.md)
 
-| Principle | Statement | Related Concepts |
+| Machine of Goals principle | Use in this idea | Related Concepts |
 | --- | --- | --- |
-| [Capture the decisions behind the document](./double-documentation-principles.md#principle-capture-decisions) | Describe what prompted the work, why the author chose a course of action and how they judged the result. | [Observed documentation practice](./double-documentation-concepts.md#concept-observed-practice), [Reusable workflow description](./double-documentation-concepts.md#concept-workflow-description) |
-| [Preserve the purpose of a shared step](./double-documentation-principles.md#principle-preserve-purpose) | State what a step accomplishes and let each project choose how to accomplish it. | [Reusable workflow description](./double-documentation-concepts.md#concept-workflow-description), [Local adaptation](./double-documentation-concepts.md#concept-local-adaptation) |
-| [Test reuse on another project’s work](./double-documentation-principles.md#principle-test-reuse) | Try the saved workflow on a fresh task and revise its scope wherever the decisions cease to fit. | [Reusable workflow description](./double-documentation-concepts.md#concept-workflow-description), [Local adaptation](./double-documentation-concepts.md#concept-local-adaptation), [Transfer trial](./double-documentation-concepts.md#concept-transfer-trial) |
+| [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#principle-preserve-documented-execution) | Describe what prompted the work, why the author chose a course of action and how they judged the result. | [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record), [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model) |
+| [Plan as an Understandable Transition Graph](../machine-of-goals/machine-of-goals-principles.md#principle-plan-as-an-understandable-transition-graph) | State what a step accomplishes and let each project choose how to accomplish it. | [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model), [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria) |
+| [Use Divergence to Refine Shared Models](../machine-of-goals/machine-of-goals-principles.md#principle-use-divergence-to-refine-shared-models) | Try the saved workflow on a fresh task and revise its scope wherever the decisions cease to fit. | [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model), [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria), [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization), [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#concept-shared-execution-experience) |
