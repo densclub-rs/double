@@ -1,3 +1,7 @@
+---
+status: stable
+---
+
 # Double
 
 Double is a project to create a personal digital twin that represents a

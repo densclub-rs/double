@@ -15,6 +15,7 @@ Untitled*.md
 .directory
 
 dist/
+/.quartz-staging/
 scripts/test-machine-of-goals-navigation.sh
 scripts/validate-machine-of-goals-navigation.py
 
