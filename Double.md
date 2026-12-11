@@ -1,3 +1,7 @@
+---
+status: stable
+---
+
 # Double
 
 See the [README](README.md#installation) for installation instructions.
