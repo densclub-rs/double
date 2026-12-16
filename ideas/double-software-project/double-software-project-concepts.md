@@ -16,15 +16,15 @@ Idea: [Implementing Double as Software](./double-software-project.md#double-soft
 
 ## 1. Conceptual Summary
 
-The central pattern is continuity from accumulated human experience to executable work: machine modules make knowledge discoverable, context gives a realization meaning, and coordinated execution preserves its connection to intention. Double software modules can be standalone applications and also form part of Double AI Agent. External environments provide access and execution locations while Double retains ownership of its domain processes.
+Double exposes two kinds of work through CLI and MCP. Machine operations maintain project artifacts and advance workflows. Integrated realizations make a proven way of achieving a goal available as a command. Both depend on the same project context, user decisions, and execution controls.
 
-A second pattern concerns the boundaries of that execution. Realization, access, authority, isolation, and evidence are distinct concepts. Delegation and autonomy change who performs or interprets work, while retaining questions of user control and information disclosure. Controlled evolution applies the same concern for deliberate change to the machines themselves.
+A shell user or an external AI agent can start a procedure. If a step needs interpretation, Double can ask the external agent a focused question and apply the reply to that step. Double keeps the original task and progress available throughout the exchange. The user confirms the goal, chooses among applicable realizations, and controls sensitive disclosures.
 
-This extraction is grounded in the source idea’s architectural hypothesis. It does not claim existing software capabilities. Concept names and grouping are analytical formulations; each card identifies the explicit source material it organizes. Implementation uncertainties remain deferred unless they expose an unresolved conceptual boundary.
+These concepts describe the proposed software. The current design relies on external agents for reasoning. A future autonomous agent would require a concrete need and a case for building one.
 
 ## 2. Working Definition of Concept
 
-A concept is a stable meaning unit describing an entity, relationship, process, distinction, tension, or interpretive frame that survives different implementations. It provides material for principle synthesis without itself being a rule, requirement, task, or design decision.
+A concept describes a relationship or distinction that matters across implementations of Double. Each card identifies its source, role, and limits.
 
 ## 3. Core Concepts
 
@@ -34,28 +34,28 @@ A concept is a stable meaning unit describing an entity, relationship, process, 
 
 #### Definition
 
-Double software modules can be developed as standalone applications and also form part of Double AI Agent.
+Double modules can run independently or contribute operations to the shared CLI and MCP toolset.
 
 #### Source in Idea
 
-Explicit source material: section 4.1 of [the source idea](./double-software-project.md#double-software-project). The concept label is an analytical formulation of that material.
+Explicit in §4.1 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
-Connects independent use of Double software to its participation in a larger agent, allowing capabilities to be developed and used without requiring the complete agent.
+A module can serve shell users directly and supply the same operations to external agents.
 
 #### Related Concepts
 
 - [Machine Module](#concept-machine-module): A machine implementation is a particular kind of Double module; the standalone and composable relationship concerns software modules more broadly.
-- [Realization and Access Separation](#concept-realization-access): How executable work is accessed is distinct from whether a software module can stand alone or form part of the agent.
+- [Realization and Access Separation](#concept-realization-access): How executable work is accessed is distinct from whether a software module can stand alone or join the shared toolset.
 
 #### Boundaries
 
-Standalone operation does not imply absence of dependencies or permissions. Forming part of the agent does not select a packaging format, language, architecture, integration mechanism, or execution boundary. This concept does not claim that all modules must run independently.
+Standalone operation does not imply absence of dependencies or permissions. Joining the toolset does not select a packaging format, language, architecture, integration mechanism, or execution boundary. This concept does not claim that all modules must run independently.
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
 
 <a id="concept-machine-module"></a>
 
@@ -67,11 +67,13 @@ An installable implementation that owns a Double machine’s models, behavior, a
 
 #### Source in Idea
 
-Explicit source material: sections 4.1, 4.3, 4.4 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §4.1, 4.3, 4.4 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
-Connects the machine’s intellectual process to software ownership, discovery, and evolution.
+The module implements the operations behind a machine’s skills and resolves its own catalog links.
+
+When both versions are available, the project-specific version fully replaces the globally installed version within that project.
 
 #### Related Concepts
 
@@ -83,7 +85,36 @@ A catalog of user artifacts is not the module itself. A module is not a separate
 
 #### Questions
 
-- [ ] How should a project-specific adaptation relate to the globally installed machine when both are available?
+None identified.
+
+<a id="concept-machine-operation"></a>
+
+### concept-machine-operation: Machine Operation
+
+#### Definition
+
+A repeatable part of a machine workflow that Double can perform through either a CLI command or an MCP tool.
+
+#### Source in Idea
+
+Explicit in §§4.1–4.3 and 7.9 of [the source idea](./double-software-project.md#double-software-project).
+
+#### Role in the Idea
+
+For example, Double can create an artifact from a template, check its structure, or find related cards. A skill guides the external agent in interpreting what those cards mean for the user’s project.
+
+#### Related Concepts
+
+- [Machine Module](#concept-machine-module) supplies the operation and its rules.
+- [Reasoning Callback](#concept-reasoning-callback) lets a procedure seek interpretation when the next step depends on it.
+
+#### Boundaries
+
+The operation covers the part of the workflow that can be expressed in software. The user retains the decisions assigned to them by the workflow.
+
+#### Questions
+
+None identified.
 
 <a id="concept-domain-continuity"></a>
 
@@ -95,7 +126,7 @@ The persistence of Double’s domain meaning and accumulated work when the host 
 
 #### Source in Idea
 
-Explicit source material: sections 3, 4.2, 4.8 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §3, 4.2, 4.8 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
@@ -111,35 +142,7 @@ Independence does not imply the absence of external dependencies. A stable inter
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
-
-<a id="concept-working-scope"></a>
-
-### concept-working-scope: Working Scope and Knowledge Sources
-
-#### Definition
-
-The context in which artifacts and machine implementations are created, discovered, and used, together with the available local or shared sources of knowledge.
-
-#### Source in Idea
-
-Explicit source material: sections 4.1, 4.3, 4.4 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
-
-#### Role in the Idea
-
-Distinguishes project work from global availability and connects personal context to shared experience.
-
-#### Related Concepts
-
-- [Context Assembly Through Machine-Owned Discovery](#concept-context-assembly): Scope determines which sources can contribute to working context.
-
-#### Boundaries
-
-Working scope, publication audience, and permission to act are distinct. A public source is not automatically trusted; a project is not necessarily a public repository.
-
-#### Questions
-
-- [ ] When local and global sources contain competing versions or interpretations, how should the active working scope be determined?
+None identified.
 
 <a id="concept-context-assembly"></a>
 
@@ -151,15 +154,16 @@ Finding related artifacts and realizations across entity types and assembling co
 
 #### Source in Idea
 
-Explicit source material: sections 4.3, 4.5 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §4.3, 4.5 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
-Makes accumulated experience usable without requiring an external agent to know catalog layouts or choose an entity type first.
+A single search can return ideas, goals, knowledge, and executable realizations from local and external repositories. Double gathers relevant matches for the current project and task.
 
 #### Related Concepts
 
 - [Machine Module](#concept-machine-module): Modules supply access knowledge for discovery.
+- [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge) describes the knowledge scopes that inform project context.
 
 #### Boundaries
 
@@ -167,7 +171,37 @@ Search identifies candidate material; context assembly organizes relevant materi
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
+
+<a id="concept-reasoning-callback"></a>
+
+### concept-reasoning-callback: Reasoning Callback
+
+#### Definition
+
+A request from a running Double procedure to an external AI agent for a judgment needed at a particular step.
+
+#### Source in Idea
+
+Explicit in §§4.2, 4.5, 4.6, and 7.9 of [the source idea](./double-software-project.md#double-software-project).
+
+#### Role in the Idea
+
+An agent can ask Double to look for existing concepts. Double can then ask that agent whether a candidate covers the intended meaning. The reply goes back to the pending review with the original request, applicable constraints, and earlier decisions still in scope.
+
+#### Related Concepts
+
+- [Context Assembly](#concept-context-assembly) supplies relevant evidence for the question.
+- [Durable Work Coordination](#concept-durable-coordination) associates the reply with the waiting step and the inputs it used.
+- [Human Direction](../double-agent/double-agent-concepts.md#concept-human-direction) governs decisions reserved for the user.
+
+#### Boundaries
+
+The agent supplies an interpretation. The procedure checks whether it still applies. A shell user can use a connected agent or leave the question pending. The transport and session mechanism are open design choices.
+
+#### Questions
+
+None identified.
 
 <a id="concept-intent-linked-realization"></a>
 
@@ -179,7 +213,7 @@ An executable way of carrying out a plan that retains its connection to human in
 
 #### Source in Idea
 
-Explicit source material: sections 4.5, 7.3, 7.8 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §4.5, 7.3, 7.8 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
@@ -195,7 +229,37 @@ A plan can have several realizations. A runtime module and a standalone script m
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
+
+<a id="concept-realization-integration"></a>
+
+### concept-realization-integration: Integration of Executable Realizations
+
+#### Definition
+
+Making a selected version of a program from a local or external repository available as a Double command and an MCP tool.
+
+#### Source in Idea
+
+Explicit in §§4.3, 4.5, and 7.8 of [the source idea](./double-software-project.md#double-software-project).
+
+#### Role in the Idea
+
+For a workspace setup script, Double keeps the source repository, author, version, goal, plan, conditions of use, and result checks together. A later caller can identify what the command runs and how to verify the result.
+
+#### Related Concepts
+
+- [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) describes how mastered work becomes reusable.
+- [Intent-Linked Realization](#concept-intent-linked-realization) explains what the program achieves.
+- [Realization and Access Separation](#concept-realization-access) explains how multiple interfaces can expose one program.
+
+#### Boundaries
+
+Discovery identifies candidates. Integration makes the selected program available. Each invocation has its own applicability and authorization checks.
+
+#### Questions
+
+None identified.
 
 <a id="concept-realization-access"></a>
 
@@ -207,11 +271,11 @@ The distinction between the executable work and the mechanism through which an a
 
 #### Source in Idea
 
-Explicit source material: sections 4.2, 4.5, 4.9 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §4.2, 4.5, 4.9 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
-Explains how standalone scripts, native SKILL exports, and MCP access can coexist without moving core logic into host-specific plugins.
+A shell user can run a CLI command and an agent can invoke an MCP tool backed by the same script. A skill can guide the agent through either route. The program performs the work.
 
 #### Related Concepts
 
@@ -223,35 +287,35 @@ SKILL and MCP are access or distribution mechanisms, not execution isolation. In
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
 
 <a id="concept-bounded-autonomy"></a>
 
-### concept-bounded-autonomy: Bounded Autonomy for Mastered Work
+### concept-bounded-autonomy: User-Directed Reuse of Mastered Work
 
 #### Definition
 
-Reusing an applicable automatic realization without involving an external host agent, within the person’s agreed limits of control.
+Reusing an applicable automatic realization linked to a goal the user confirms, within the user’s agreed limits, with external reasoning available when a step requires it.
 
 #### Source in Idea
 
-Explicit source material: sections 4.5, 6, 8 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit source material comes from sections 4.5, 6, and 8 of [the source idea](./double-software-project.md#double-software-project). The user clarified how Double identifies and confirms the goal before reuse.
 
 #### Role in the Idea
 
-Distinguishes reuse of accumulated experience from repeatedly asking AI to reconstruct a known way of working.
+Double finds a candidate goal artifact and asks the user to confirm that it matches their intent. On request, the external agent answers a reasoning request from Double by building a comparison table showing how the artifact matches the user's intent and expected outcomes, where it differs, and where the match is uncertain. The user decides whether to confirm the goal. When several realizations apply, Double ranks them and the user selects one. Reuse can save tokens by avoiding another AI pass to reconstruct the steps.
 
 #### Related Concepts
 
-- [Scoped and Revocable Action Authority](#concept-action-authority): Autonomy remains bounded by permissions and approvals.
+- [Scoped and Revocable Action Authority](#concept-action-authority): Each launch follows the applicable permissions and approvals.
 
 #### Boundaries
 
-Operating without a host agent does not mean operating without user control or without any possible LLM involvement elsewhere. Expected resource savings remain unmeasured.
+Goal confirmation establishes the intended outcome. The realization’s conditions of use, isolation requirements, permissions, and required approvals still govern execution. Expected token savings remain unmeasured.
 
 #### Questions
 
-- [ ] What makes a discovered realization an exact enough match to use without further host-agent interpretation?
+None identified.
 
 <a id="concept-durable-coordination"></a>
 
@@ -263,15 +327,16 @@ Maintaining understandable goal-execution state across pauses, restarts, approva
 
 #### Source in Idea
 
-Explicit source material: sections 3, 4.6, 7.4 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §3, 4.2, 4.6, 7.4, and 7.9 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
-Explains continuity of execution over hours or days and the relationship between user decisions and ongoing work.
+Double keeps the starting request, project, artifact versions, constraints, and user decisions alongside the current step and intermediate results. After a pause, the procedure can distinguish completed actions from pending decisions and check which dependent steps can proceed.
 
 #### Related Concepts
 
-- [Intent-Linked Realization](#concept-intent-linked-realization): Execution state belongs to work with a purpose and expected result.
+- [Reasoning Callback](#concept-reasoning-callback) is one reason a step may be waiting.
+- [Intent-Linked Realization](#concept-intent-linked-realization) connects progress to the intended result.
 
 #### Boundaries
 
@@ -279,7 +344,7 @@ A durable execution state is not the plan itself. Persistence alone does not def
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
 
 <a id="concept-confidential-delegation"></a>
 
@@ -287,15 +352,15 @@ No unresolved conceptual questions identified in this pass.
 
 #### Definition
 
-Assigning part of a goal to a local or remote executor with only the information and authority needed for that part, while overall responsibility remains with Double AI Agent.
+Assigning part of a goal to a local or remote executor with only the information and authority needed for that part, while the initiating procedure tracks the result under user direction.
 
 #### Source in Idea
 
-Explicit source material: sections 4.7, 6, 7.5 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit source material comes from sections 4.7, 6, and 7.5 of [the source idea](./double-software-project.md#double-software-project). The user clarified the current boundary for indirect disclosure.
 
 #### Role in the Idea
 
-Separates task meaning from execution location and limits disclosure of the user’s overall intent.
+Double keeps the overall goal in the originating context. Before sending sensitive details to a remote executor, it explains which details the task requires and why, then waits for the user’s confirmation.
 
 #### Related Concepts
 
@@ -303,11 +368,11 @@ Separates task meaning from execution location and limits disclosure of the user
 
 #### Boundaries
 
-Reduced context is not proof of confidentiality. Inputs, outputs, and metadata may reveal additional information. The concept does not select a transport or assume that a remote executor is trusted.
+Double limits task inputs, results, and metadata to the details needed for the delegated work. The current model accepts that an executor may infer parts of the broader goal from those details. Stronger confidentiality measures can be considered as the project develops.
 
 #### Questions
 
-- [ ] What disclosure through task inputs, results, and metadata is acceptable for a delegated part of the work?
+None identified.
 
 <a id="concept-action-authority"></a>
 
@@ -315,11 +380,11 @@ Reduced context is not proof of confidentiality. Inputs, outputs, and metadata m
 
 #### Definition
 
-User-controlled permission to perform a particular external action, evaluated through policies and exposed to executable code as a temporary capability rather than credentials.
+Permission the user can grant and revoke for a realization to access specific resources or perform specific actions.
 
 #### Source in Idea
 
-Explicit source material: sections 4.9, 7.6 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §4.9, 7.6 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
@@ -331,11 +396,11 @@ Separates possession of executable code from authority to cause effects and make
 
 #### Boundaries
 
-Once, session, project, and global approval scopes describe permission, not ownership of code. Provenance is not authorization. The temporary lifetime of a capability is distinct from the duration of an approval.
+Knowing where a realization came from or confirming its goal grants no authority to act. How users express permissions and how long approvals last remain design choices.
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
 
 <a id="concept-execution-isolation"></a>
 
@@ -343,15 +408,17 @@ No unresolved conceptual questions identified in this pass.
 
 #### Definition
 
-The boundary that limits executable code’s resource access and prevents uncontrolled external effects, using complementary layers of isolation, runtime restrictions, capabilities, and policy.
+Limits on what running code can access or change, even if the code is compromised.
 
 #### Source in Idea
 
-Explicit source material: sections 4.9, 6, 10 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit source material comes from sections 4.7, 4.9, 6, and 10 of [the source idea](./double-software-project.md#double-software-project). The user clarified responsibility for both Double-managed and direct launches.
 
 #### Role in the Idea
 
 Makes limited authority meaningful even for untrusted or compromised executable code and for independently launched scripts.
+
+Double enforces isolation for managed launches on local and remote systems.
 
 #### Related Concepts
 
@@ -359,11 +426,11 @@ Makes limited authority meaningful even for untrusted or compromised executable 
 
 #### Boundaries
 
-Signatures, static checks, export formats, and approved provenance do not establish isolation. The source states a required protection property, not evidence that it is currently achieved. No sandbox product or enforcement architecture is selected.
+For direct launches outside Double, the user and their execution environment are responsible for confidentiality and isolation. The script must warn the user about the risks and obtain affirmative confirmation before it performs its work. The warning and confirmation establish informed consent. The execution environment enforces isolation.
 
 #### Questions
 
-- [ ] How is responsibility for enforcing isolation assigned when a realization runs independently of Double?
+None identified.
 
 <a id="concept-action-evidence"></a>
 
@@ -375,7 +442,7 @@ Records and verifiable evidence connecting an action to its goal and version, ru
 
 #### Source in Idea
 
-Explicit source material: sections 3, 4.10, 8 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §3, 4.10, 8 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
@@ -391,7 +458,7 @@ A permission record alone is not proof that execution stayed within its boundari
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
 
 <a id="concept-controlled-process-evolution"></a>
 
@@ -403,11 +470,11 @@ Changing Double’s own ways of working through proposal, validation, tests or s
 
 #### Source in Idea
 
-Explicit source material: sections 4.1, 4.10, 6 of [the source idea](./double-software-project.md#double-software-project). The concept label and grouping are analytical formulations of that material.
+Explicit in §4.1, 4.10, 6 of [the source idea](./double-software-project.md#double-software-project).
 
 #### Role in the Idea
 
-Connects extensibility to reproducible and deliberate change, including the possibility of Double developing itself.
+Connects extensibility to reproducible and deliberate change, including the use of Double tools to maintain Double itself.
 
 #### Related Concepts
 
@@ -419,32 +486,26 @@ Self-development is a possibility, not an existing capability or unrestricted pe
 
 #### Questions
 
-No unresolved conceptual questions identified in this pass.
+None identified.
 
 ## 4. Terms and Non-Concepts
 
 | Term or entity | Why it remains supporting material |
 | --- | --- |
-| Double AI Agent; user; host agent; executor | Actors with different responsibilities across the concepts; naming an actor alone does not explain the relevant relationship. |
+| Double tools, user, host agent, executor | Actors with different responsibilities across the concepts; naming an actor alone does not explain the relevant relationship. |
 | Idea, Knowledge, Goal, and Flow Machines | Named domains of machine behavior; this idea does not define each machine’s full conceptual model. |
 | CLI, API, MCP, native SKILL, plugins | Interface and compatibility forms supporting domain continuity and access separation. |
 | Search, context, catalog, registry | Operations or organizational structures supporting discovery and context assembly; no schema is selected. |
 | Goal, path, plan, realization, result | Domain vocabulary retained in the intent-linked realization distinction; execution variants do not automatically create new paths. |
-| Capability Broker; Policy Engine; sandbox | Proposed mechanisms or component labels supporting authority and isolation, rather than selected component designs. |
-| Signature, hash, static check, provenance | Supporting checks and origin information; they neither authorize actions nor prove execution confinement. |
-| nono | An example of a possible isolation tool, not a conceptual commitment or verified product choice. |
 | GitHub, GitLab, public storage, cloud services | Examples of sharing infrastructure; commercial channels remain possible without defining a business model. |
 | Bootstrap; installation; update | Lifecycle operations supporting module availability; the shell-to-CLI sequence is an illustrative installation arrangement. |
 | Token use, energy costs, environmental impact | Expected consequences of reuse requiring measurement, not demonstrated properties. |
 
 ## 5. Candidate Inputs for Principle Synthesis
 
-- Domain continuity, machine ownership, and access separation: where domain behavior belongs as environments change.
-- Standalone and composable software modules: the relationship between independent applications and their participation in Double AI Agent.
-- Working scope and context assembly: the relationship between local adaptation, global availability, shared sources, and relevance.
-- Intent-linked realization and bounded autonomy: preservation of purpose and result criteria when mastered work becomes executable and reusable.
-- Durable coordination and confidential delegation: continuity of responsibility despite pauses, parallel work, and changes of execution location.
-- Action authority, isolation, and evidence: complementary boundaries between origin, permission, containment, and demonstrated behavior.
-- Controlled process evolution: the relationship between project experimentation, user approval, reproducibility, and accepted changes.
-
-These are candidate relationships and tensions, not synthesized principles. Five concept-local questions remain in this pass: project/global implementation coexistence, source precedence, exact-match applicability, delegation disclosure, and independent isolation enforcement. The first two belong to separate conceptual boundaries even though both concern project/global coexistence. They warrant clarification before principle synthesis; no implementation format is selected by this artifact.
+- The same machine operation is available through different interfaces. Its meaning, permissions, and checks travel together.
+- A reasoning callback depends on both the original intent and the current inputs. A reply can become stale while a procedure waits.
+- Integration preserves the source and purpose of executable work. The user chooses among applicable programs, and each launch has its own authority.
+- Keeping enough context to resume work creates a separate question of how much to disclose to an executor.
+- Isolation, authorization, and evidence cover different aspects of a launch. Responsibility for confinement depends on who manages it.
+- Local adaptation and shared releases involve different decisions about the scope of a machine change.
