@@ -6,6 +6,7 @@ produced-by: machine-of-ideas/idea-capture-agent
 interaction-language: ru
 artifact-language: en
 derived-from:
+  - user clarification on CLI and MCP operations, external agents, and reasoning callbacks on 2026-12-16
   - user-provided architectural scenarios on 2026-10-01
   - user clarification on external automated realizations on 2026-10-05
   - user clarification on machine catalogs and access functions on 2026-10-05
@@ -17,7 +18,9 @@ derived-from:
 
 ## 1. Short Description
 
-The idea covers implementing the Double project as software. Double is envisioned as an extensible software platform that brings together different ways of working with ideas, knowledge, goals, and processes that emerge from the interaction between artificial intelligence and people. It gives external AI agents a common interface to the accumulated context of ideas, knowledge, and ways to achieve goals: from clarifying intentions to carrying out specific actions while preserving state. The platform's scope includes managing its own knowledge processes, executing trusted plans for previously defined goals, controlling security and permissions, and keeping actions explainable and reproducible.
+**Double is an extensible set of software tools for maintaining projects through the workflows of Double's machines and reusing ways to achieve goals.** Through CLI and MCP, people and AI agents can work with artifacts, search local and external repositories, invoke machine operations, and run executable realizations. Once integrated, these realizations become Double commands that retain their links to the original goals, conditions of use, and checks for verifying results.
+
+When a procedure needs judgment, it can ask an external AI agent for help and resume the same work with the answer, preserving the original context.
 
 ## 2. Context and Origins
 
@@ -39,15 +42,21 @@ Shared goal programs may perform external actions and handle sensitive data. The
 
 ### 4.1. The Double Platform
 
-Double brings together at least the Idea Machine, Knowledge Machine, Goal Machine, and Double Agent.
+Double turns repeatable operations described in the skills of the Idea Machine, Knowledge Machine, Goal Machine, and Double Agent into software functions. These include creating artifacts from templates, resolving links, and checking structure. Skills guide external AI agents through the parts that require interpretation and dialogue. Double Agent is the existing machine for project assistance and maintenance. The software project relies on external agents for AI reasoning.
 
 The machines' models, code, and behavior belong to the Double project. A separate declarative YAML contract for each machine is not needed: installing or updating a machine means updating the implementation of a Double module. The platform should support installing and updating these implementations both globally and within a particular user project. For example, in a given project, a user may use just one specific Double machine. What's more, while working on a project, the user may change and adapt a Double machine to their own needs. The Double project should provide ways to share these modifications among interested users, and the most successful changes should be accepted and incorporated into Double itself.
 
-Software modules of the Double project can be developed as standalone applications and also form part of Double AI Agent.
+Double modules can run as standalone applications or supply operations to the shared toolset. Within a project, a project-specific machine version fully replaces the global version when both are available.
 
 ### 4.2. A Universal Interface and Thin Integrations
 
-The Double CLI is the main universal software interface. External environments, including Claude, Codex, ChatGPT, VS Code, and others, work with Double through a stable CLI/API. MCP can serve as another adapter for accessing and interacting with Double.
+People can invoke Double directly from a shell. External AI agents can invoke the same operations through CLI commands or MCP tools. Each operation has the same meaning, permissions, and result checks through either interface.
+
+At the start of an operation, the calling agent or shell user supplies the task context, including the original intent and relevant constraints. Double links this starting context to the project, the artifact versions in use, and the decisions already made. As the procedure advances, it tracks the current step and intermediate results alongside that starting context.
+
+Calls can also flow back to the external agent. When a procedure needs reasoning, Double formulates a specific question for the agent working on the task. The agent receives the question and the relevant parts of the starting context and current progress. Its reply returns to the waiting step of the same operation.
+
+An integration can deliver the question to the initiating agent in its existing conversation. A shell invocation can use a connected agent or expose the pending question for later continuation. The choice of transport and session mechanism remains open.
 
 The proposed command family:
 
@@ -69,13 +78,13 @@ The Double project defines ways to share accumulated knowledge both about the pr
 
 ### 4.3. Search, Context, and Project Scope
 
-Each machine has its own catalog for publishing the corresponding artifacts: ideas, goals, or knowledge. A machine module loaded into Double implements functions for accessing its catalogs and registries. Through these functions, Double AI Agent can search for published artifacts and available realizations, access related materials, and clarify the working context. Knowledge of how the catalogs are organized and how to access them belongs to the corresponding machine module.
+Each machine has its own catalog for publishing the corresponding artifacts: ideas, goals, or knowledge. A machine module loaded into Double implements functions for accessing its catalogs and registries. Through these functions, Double can search for published artifacts and available realizations, access related materials, and clarify the working context. Knowledge of how the catalogs are organized and how to access them belongs to the corresponding machine module.
 
-Unified search covers Double's own space. An external agent does not need to choose an entity type in advance: a query such as `double search "distributed execution"` may return related goals, ideas, knowledge, and flows.
+Unified search covers local and external repositories made available to Double. An external agent does not need to choose an entity type in advance: a query such as `double search "distributed execution"` may return related goals, ideas, knowledge, and flows.
 
 `double context` provides compact working context: related ideas, knowledge, goals, flows, decisions, and possibly code. This lets an external agent start with an already accumulated and organized knowledge base, drawing on the individual and shared experience of Double users.
 
-A project is a working scope of its own. Creating and searching for entities should be possible both globally and within a project. The rules for using these scopes together have not yet been defined. Projects may be local, accessible only to a particular user, or shared with a limited audience or the public. In any case, Double AI Agent should maintain a registry of available knowledge sources for finding additional ideas, goals, and knowledge.
+A project is a working scope of its own. Creating and searching for entities should be possible both globally and within a project. See [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge) for knowledge scopes within project work. Projects may be local, accessible only to a particular user, or shared with a limited audience or the public. In any case, Double should maintain a registry of available knowledge sources for finding additional ideas, goals, and knowledge.
 
 Sharing accumulated ideas, goals, and knowledge should rely on publicly available Internet methods and services, such as GitLab and GitHub, public file storage, or cloud services. The Double project does not prohibit commercial or paid distribution of knowledge, but this would require dedicated private commercial channels for distributing information, built on the open part of Double.
 
@@ -91,96 +100,85 @@ The shell handles OS/arch detection, downloading, verification, and PATH setup. 
 
 ### 4.5. From Intention to Repeatable Work
 
-Double helps people clarify their goals and learn ways to achieve them. As experience accumulates, repeatable work can be handed over to Double, keeping its connection to the person's intention (an idea or plan), the criteria for the result, and the approval points for states that can be reached.
+Double helps people clarify their ideas and goals and learn ways to achieve them. As experience accumulates, repeatable work can be handed over to Double, keeping its connection to the person's intention (an idea or plan), the criteria for the result, and the approval points for states that can be reached.
 
 The form used to describe this work and the way it becomes executable actions and code are not fixed here. What matters is the ability to collapse and automate repeated manual actions into either software modules for the Double runtime or external shell scripts that can run on their own. One example is setting up a personal workspace on a computer. Another is simplifying and automating verification of the state reached: for example, documenting the process of obtaining a required document to preserve the nuances of navigating bureaucratic procedures.
 
-Double AI Agent learns about available automatic realizations through the catalog and registry access functions provided by loaded machine modules. Through them, the agent finds a realization and clarifies its context using related artifacts, including the original goal and plan, to understand its purpose and conditions of use. The same plan may have different realizations; an external script is one of them. A different form of execution does not, by itself, create a new path to the goal. Specific formats for describing and invoking realizations are not fixed here.
+Double uses machine catalogs to discover executable realizations alongside their source goals and plans. A plan may have several realizations. For example, a user can select a shell script published with a goal in another repository. Double can retrieve the selected version and expose it as a CLI command and an MCP tool. The operation retains its link to the originating goal and plan, repository, author and version, conditions of use, and result checks. Connecting a program makes it available for later invocation. Each launch remains subject to the applicable permissions.
 
 Execution inside the Double runtime is not required for every automated function: a standalone script can do its job without it. An executable realization and the way to access it are distinct: the script does the work, while SKILL or MCP makes that capability available to agents.
 
-Double can operate to some extent without a host agent. For example, if it finds an exact match in an idea or goal that already has an automatic realization, it can use that realization without involving an external AI agent. Within this scenario, a ready-made way of working removes the need to call on AI again for an already mastered task. This independence keeps the requirements for sandboxing, permissions, and approvals; the absence of a host agent does not mean the absence of user control.
+Double returns candidate goals for the user to confirm. On request, a matching procedure asks the external agent to compare the original intent and expected outcomes with a candidate goal. The agent returns a table of matches, differences, and uncertainties. The user decides whether the goal matches. If several realizations apply, Double ranks them and the user chooses which to run.
+
+If the confirmed goal has a collapsed automatic realization, such as a script, Double can reuse it without asking an external AI agent to work out the steps again. The realization remains subject to its conditions of use, isolation requirements, permissions, and required approvals. Reusing the script is expected to reduce token use by avoiding repeated AI work on a mastered task.
 
 ### 4.6. Long-Running Work and Related Goals
 
-Work on a goal should preserve state and survive restarts, waiting for the user, and long pauses. It may include LLM calls, approvals, external actions, and achieving other goals.
+Double preserves the state of a procedure across restarts, pauses, pending reasoning requests, and user decisions. The external agent manages the conversation. Double keeps the link between each request, its starting context, and the step awaiting a reply. Before continuing, the procedure checks that the reply still applies to that step and its inputs. A changed goal or a late answer to a superseded question may require renewed review.
 
 Independent parts of the work can run in parallel, while dependent parts take each other's results into account. The user should be able to pause or cancel the work; errors and retries should be handled while keeping the execution state understandable.
 
 ### 4.7. Local and Remote Execution
 
-Double should allow work to run both locally and through remote executors. Where it runs should not change the meaning of the assigned task or its expected result. For example, management and control may happen on a mobile device, while the actual actions take place on a personal computer or remote server.
+Double should allow work to run both locally and through remote installations of Double. Where it runs should not change the meaning of the assigned task or its expected result. For example, management and control may happen on a mobile device, while the actual actions take place on a personal computer or remote server.
 
-An executor receives only the information and permissions needed for its part of the work. Responsibility for the overall goal and coordination stays with the central Double agent.
+An executor receives only the information and permissions needed for its part of the work. The initiating procedure tracks the delegated result. The user directs the overall goal, with help from an external agent when needed.
 
-This creates a basis for confidential delegation: an external party can do part of the work without access to the user's whole intent. What information may be revealed through task inputs, results, and metadata still needs to be clarified.
+For confidential delegation, Double limits the context shared through task inputs, results, and metadata to what the delegated work requires. Before sending sensitive information remotely, Double explains what is needed and why and obtains user confirmation. At this stage, the executor may infer parts of the broader goal from the necessary context. Double can revisit this boundary as the project develops.
 
 ### 4.8. Independence from External Environments
 
-Work with goals, ideas, knowledge, and processes belongs to Double AI Agent. External environments provide ways to access and execute this work while preserving its underlying domain model.
+Double owns the machine operations and project state. External AI agents interpret intent, reason about unresolved questions, and conduct the conversation with the user. A direct shell command can complete work that requires no AI reasoning.
 
 Double should be able to evolve independently of a particular LLM provider, storage system, or execution location. The specific internal design that enables this separation is not chosen here.
 
 ### 4.9. Permissions, Policies, and Isolation
 
-External scripts must run in a sandbox with limited permissions, both when launched through Double and when run on their own. Execution isolation and control over resource access are mandatory requirements of this idea and must be reflected when concepts are later extracted and principles are formed.
+Double treats external code, ideas, goals, and knowledge as untrusted by default. Choosing a realization does not by itself authorize its actions.
 
-Exporting a script or SKILL, or providing access through MCP, does not remove this requirement or create a protected environment by itself. Choosing a tool, specific restrictions, and a way to enforce them belongs to later implementation work. [nono](https://nono.sh/) or alternatives may be considered at that stage.
+For every run it manages, locally or remotely, Double isolates the realization and limits its access to the resources and actions the task requires and the user has authorized. These limits apply equally through CLI and MCP. Even compromised code must be unable to obtain the user’s credentials or cause unauthorized external effects.
 
-External code, ideas, goals, and knowledge are considered untrusted by default. A signature or provenance check does not replace security requirements and restrictions during execution.
+Users can review and revoke permissions and find out why Double allowed an action. Before sending sensitive information to a remote executor, Double explains what the task requires and why, then waits for the user’s confirmation.
 
-Code accepted for execution by Double AI Agent does not get full access to the execution environment: direct access to file systems, the network, the working environment, passwords, and so on. All interaction is controlled by Double AI Agent's security system. For example, instead of calling `fetch()` or the Google API directly, the code calls the agent's `capability.invoke(...)`. Each external action must receive user approval at one of several levels: once, for the session, permanently for a project, or permanently at the global level. At any time, the user can audit permissions and revoke those previously granted.
+When users run a script directly outside Double, they and their execution environment are responsible for confidentiality and isolation. The script must warn them about the risks and wait for explicit confirmation before acting.
 
-Tokens, passwords, and accounts are not passed to the code; it receives a temporary capability to perform an allowed action.
-
-The desired protection model has several layers:
-
-```text
-isolated process/container
-        ↓
-restricted runtime
-        ↓
-capability boundary
-        ↓
-policy engine
-```
-
-Signatures, hashes, static checks, isolated execution environments (sandboxes), capability restrictions, policies, approvals, and audits complement one another. No single mechanism is considered sufficient on its own. The absence of a direct channel to the outside, even for compromised code, is a required property that will need to be strictly enforced in Double AI Agent's execution system.
+The permission model, the scope and duration of individual approvals, and the means of enforcing isolation remain open for later design.
 
 ### 4.10. Explainable Actions and Process Development
 
 Audit records and verifiable evidence should make it possible to establish what action was performed, which goal and version it belonged to, in which run and at which stage of work, and why it was allowed. This is part of building trust in shared goal programs.
 
-Double AI Agent allows the processes of Double machines to change through a controlled sequence:
+Project maintainers can use Double to evolve machine behavior through the following process.
 
 ```text
 proposal → validation → tests/simulation → approval → new version
 ```
 
-This means Double could potentially use its own machines to develop itself. Rules for changing processes and approving a new version will be defined later as part of the Double Agent machine.
+Maintainers can apply these same machines to the Double project. Rules for changing processes and approving a new version will be defined later as part of the Double Agent machine.
 
 ## 5. Key Elements
 
 | Element | Role in the Idea |
 | --- | --- |
 | User | Expresses intentions, refines plans, and makes decisions at approval points |
-| Double AI Agent | Interacts with the person and participates in orchestrating the machines |
+| Double | Provides machine operations, connects executable realizations, and preserves procedure state |
+| External AI agent | Invokes Double tools, answers reasoning requests, and discusses choices with the user |
 | Idea / Knowledge / Goal / Flow Machines | Develop ideas, preserve knowledge, work with goals, and change processes |
 | Project | Defines the working context and connects project artifacts |
-| CLI / API / MCP | Give external agents access to Double |
+| CLI / API / MCP | Expose shared operations to shell users and external agents |
 | Search / Context | Find entities of different kinds and gather working context |
 | Goal / way to achieve it / result | Connect the person's intention to actions and verification of the result |
 | Coordination and work state | Allow long-running work to continue and its parts to stay coordinated |
 | Task / executor / result | Define the boundaries of the delegated part of the work |
-| Capability Broker / Policy Engine | Control access to side effects |
-| Sandbox / Audit / Provenance | Provide isolation and traceability of actions |
+| User permissions | Define which resources a realization may access and which actions it may perform |
+| Execution isolation and traceability | Keep actions within authorized limits and explain why they were allowed |
 
 ## 6. Assumptions
 
 - A proven way to achieve a goal can be made repeatable and handed over to Double within agreed limits, preserving the meaning of the work and human control.
 - A stable interface will allow Double's machines to evolve without requiring changes to integrations with LLM platforms, keeping those integrations thin and easy to maintain.
 - Sufficient context can be assembled for an individual task without giving the executor the entire plan.
-- The effects of executable code can be limited by a controlled capability boundary. This assumption requires a threat model and verification of isolation.
+- Double can keep even compromised code within the limits authorized for a task. This assumption requires a threat model and verification of isolation.
 - Global and project implementations of machines can be updated in a controlled way, keeping new ways of working with knowledge reproducible.
 
 ## 7. Examples and Scenarios
@@ -190,9 +188,10 @@ This means Double could potentially use its own machines to develop itself. Rule
 3. **Handing over mastered work.** A person works with Double to refine and verify a way to achieve a goal. Once it is mastered, Double takes over the repeatable actions within agreed limits of independence.
 4. **A long-running goal with human involvement.** Independent parts of the work run in parallel; one waits for approval. State is preserved, and execution continues after a restart and a decision.
 5. **Delegating part of a goal.** Double gives a remote executor a separate task and the context it needs. The executor returns a result without receiving the whole intent.
-6. **A controlled external action.** Goal code invokes a capability. The Policy Engine allows or denies the action, or requests approval; credentials stay under Double's control, and the decision is recorded in the audit log.
+6. **A controlled external action.** A realization needs to publish a report. The user has authorized reading the source data only. Double blocks publication until the user authorizes it and keeps the decision available for review.
 7. **Developing its own process.** The Flow Machine takes a change through proposal, validation, testing or simulation, approval, and the release of a new version.
-8. **A standalone realization and integration.** A repeatable function is collapsed into a shell script that can run on its own. When needed, it is exported as a SKILL or made available through MCP. Double AI Agent learns about the realization and uses it for a suitable task.
+8. **Connecting a realization.** A user selects a workspace setup script from a goal in an external repository. Double exposes the script through CLI and MCP. The user or an agent can invoke it later with the original checks.
+9. **Returning to a project task after reasoning.** The user asks an agent to review a proposed concept for an existing idea. Double finds two similar cards and asks the initiating agent whether either covers the intended meaning. The agent compares their boundaries in light of the user's original request. Double returns the comparison to the pending review for that idea, so the user can decide whether to reuse a card or describe a new concept.
 
 ## 8. Signs of Value
 
@@ -212,13 +211,15 @@ There are no open questions at the idea level.
 
 ## 10. Scope and What Falls Outside the Idea
 
-The idea sets the boundaries of Double as software: its own machines and context, interaction interfaces, the transition from intention to action, long-running execution, security, and controlled process development.
+The current scope covers Double's machines and context, interaction interfaces, the transition from intention to action, long-running execution, security, and controlled process development.
+
+The current approach relies on external AI agents for reasoning. Building an autonomous AI agent of Double's own remains a theoretical possibility. The project may revisit it if a concrete need arises and there is a clear case for why Double should provide its own agent.
 
 The core logic stays within Double rather than moving into plugins for LLM platforms or external AI agents. Native skills remain a compatibility format for major AI agents. Programming languages and architecture will be determined and refined during development.
 
-This initial description does not choose a format for describing work, an execution model, Double's implementation language, a database, a transport, a sandbox product, or a final API design. The idea does not set an implementation plan or change the machines' existing working contracts. This broad idea provides a basis for defining the core concepts and principles of the Double software agent.
+This initial description does not choose a format for describing work, an execution model, Double's implementation language, a database, a transport, an isolation mechanism, or a final API design. The idea does not set an implementation plan or change the machines' existing working contracts. This broad idea provides a basis for defining the core concepts and principles of the Double toolset.
 
-For external automatic realizations, this idea does not choose a registry format, metadata schema, specific MCP server, or SKILL packaging method. Security requirements remain; how to enforce them for different ways of launching the code still needs to be determined.
+For external automatic realizations, this idea leaves the registry format, metadata schema, MCP server, and SKILL packaging method to later work. Section 4.9 assigns responsibility by launch mode and leaves the enforcement mechanisms to implementation.
 
 ## 11. Related Ideas
 
@@ -231,25 +232,45 @@ For external automatic realizations, this idea does not choose a registry format
 
 The agreed basic project rules are preserved in the knowledge artifact [Double Project](../../knowledge/double-project/double-project.md#double-project): the source tree location and the requirement to write knowledge artifacts in English.
 
+**Revisit later — MCP tool for concept discovery.** Explore an MCP tool within the Double software project that builds a searchable index from existing concept cards. Before adding a concept card or opening a clarification question, use the index to find related definitions and boundaries across ideas. Link to an existing card when it covers the same concept, and document only what the current idea adds.
+
 ## 13. Development Artifacts
 
 ### 13.1 Concepts
 
-[Concept artifact](./double-software-project-concepts.md) — extracted in `strict-research` mode; five concept-local questions remain for clarification.
+[Concept artifact](./double-software-project-concepts.md) was extracted in `strict-research` mode. All concept-local questions have been addressed.
 
 | Concept | Summary |
 | --- | --- |
-| [Standalone and Composable Software Modules](./double-software-project-concepts.md#concept-standalone-and-composable-modules) | Double software modules can be developed as standalone applications and also form part of Double AI Agent. |
+| [Standalone and Composable Software Modules](./double-software-project-concepts.md#concept-standalone-and-composable-modules) | Double modules can run independently or contribute operations to the shared CLI and MCP toolset. |
 | [Machine Module](./double-software-project-concepts.md#concept-machine-module) | An installable implementation that owns a Double machine’s models, behavior, and knowledge of how to access its catalogs and registries. |
+| [Machine Operation](./double-software-project-concepts.md#concept-machine-operation) | A repeatable part of a machine workflow that Double can perform through either a CLI command or an MCP tool. |
 | [Domain Continuity Across Environments](./double-software-project-concepts.md#concept-domain-continuity) | The persistence of Double’s domain meaning and accumulated work when the host agent, LLM provider, storage system, or execution location changes. |
-| [Working Scope and Knowledge Sources](./double-software-project-concepts.md#concept-working-scope) | The context in which artifacts and machine implementations are created, discovered, and used, together with the available local or shared sources of knowledge. |
 | [Context Assembly Through Machine-Owned Discovery](./double-software-project-concepts.md#concept-context-assembly) | Finding related artifacts and realizations across entity types and assembling compact context through the access functions owned by machine modules. |
+| [Reasoning Callback](./double-software-project-concepts.md#concept-reasoning-callback) | A request from a running Double procedure to an external AI agent for a judgment needed at a particular step. |
 | [Intent-Linked Realization](./double-software-project-concepts.md#concept-intent-linked-realization) | An executable way of carrying out a plan that retains its connection to human intention, expected results, conditions of use, and approval points. |
+| [Integration of Executable Realizations](./double-software-project-concepts.md#concept-realization-integration) | Making a selected version of a program from a local or external repository available as a Double command and an MCP tool. |
 | [Realization and Access Separation](./double-software-project-concepts.md#concept-realization-access) | The distinction between the executable work and the mechanism through which an agent discovers or invokes that work. |
-| [Bounded Autonomy for Mastered Work](./double-software-project-concepts.md#concept-bounded-autonomy) | Reusing an applicable automatic realization without involving an external host agent, within the person’s agreed limits of control. |
+| [User-Directed Reuse of Mastered Work](./double-software-project-concepts.md#concept-bounded-autonomy) | Reusing an applicable automatic realization linked to a goal the user confirms, within the user’s agreed limits, with external reasoning available when a step requires it. |
 | [Durable Work Coordination](./double-software-project-concepts.md#concept-durable-coordination) | Maintaining understandable goal-execution state across pauses, restarts, approvals, retries, and related work, including parallel independent parts and dependent results. |
-| [Confidential Delegation](./double-software-project-concepts.md#concept-confidential-delegation) | Assigning part of a goal to a local or remote executor with only the information and authority needed for that part, while overall responsibility remains with Double AI Agent. |
-| [Scoped and Revocable Action Authority](./double-software-project-concepts.md#concept-action-authority) | User-controlled permission to perform a particular external action, evaluated through policies and exposed to executable code as a temporary capability rather than credentials. |
-| [Execution Isolation and Mediated Effects](./double-software-project-concepts.md#concept-execution-isolation) | The boundary that limits executable code’s resource access and prevents uncontrolled external effects, using complementary layers of isolation, runtime restrictions, capabilities, and policy. |
+| [Confidential Delegation](./double-software-project-concepts.md#concept-confidential-delegation) | Assigning part of a goal to a local or remote executor with only the information and authority needed for that part, while the initiating procedure tracks the result under user direction. |
+| [Scoped and Revocable Action Authority](./double-software-project-concepts.md#concept-action-authority) | Permission the user can grant and revoke for a realization to access specific resources or perform specific actions. |
+| [Execution Isolation and Mediated Effects](./double-software-project-concepts.md#concept-execution-isolation) | Limits on what running code can access or change, even if the code is compromised. |
 | [Action Evidence and Explainability](./double-software-project-concepts.md#concept-action-evidence) | Records and verifiable evidence connecting an action to its goal and version, run, stage, and reason for permission. |
 | [Controlled Process Evolution](./double-software-project-concepts.md#concept-controlled-process-evolution) | Changing Double’s own ways of working through proposal, validation, tests or simulation, approval, and a new version, with room for project adaptation and shared improvements. |
+
+### 13.2 Principles
+
+[Principle artifact](./double-software-project-principles.md) was synthesized in `strict-research` mode. All principle-local questions have been addressed.
+
+| Principle | Summary | Related concepts |
+| --- | --- | --- |
+| [Keep Machine Operations Consistent Across Interfaces](./double-software-project-principles.md#principle-domain-ownership) | Use the same machine behavior, permissions, and checks through CLI and MCP. | [Machine Operation](./double-software-project-concepts.md#concept-machine-operation), [Standalone and Composable Software Modules](./double-software-project-concepts.md#concept-standalone-and-composable-modules), [Machine Module](./double-software-project-concepts.md#concept-machine-module), [Domain Continuity Across Environments](./double-software-project-concepts.md#concept-domain-continuity), [Context Assembly Through Machine-Owned Discovery](./double-software-project-concepts.md#concept-context-assembly) |
+| [Return Agent Reasoning to the Step That Requested It](./double-software-project-principles.md#principle-reasoning-callback) | Keep the original intent and verify that a reply still applies to the waiting step. | [Machine Operation](./double-software-project-concepts.md#concept-machine-operation), [Reasoning Callback](./double-software-project-concepts.md#concept-reasoning-callback), [Durable Work Coordination](./double-software-project-concepts.md#concept-durable-coordination) |
+| [Preserve the Origin and Purpose of Integrated Programs](./double-software-project-principles.md#principle-realization-provenance) | Keep the selected program version linked to its source, goal, plan, conditions, and checks. | [Integration of Executable Realizations](./double-software-project-concepts.md#concept-realization-integration), [Intent-Linked Realization](./double-software-project-concepts.md#concept-intent-linked-realization), [Realization and Access Separation](./double-software-project-concepts.md#concept-realization-access) |
+| [Confirm the Goal Before Reusing Its Realization](./double-software-project-principles.md#principle-confirm-intent-before-reuse) | The user confirms the goal and chooses among the realizations Double ranks. | [Intent-Linked Realization](./double-software-project-concepts.md#concept-intent-linked-realization), [Realization and Access Separation](./double-software-project-concepts.md#concept-realization-access), [User-Directed Reuse of Mastered Work](./double-software-project-concepts.md#concept-bounded-autonomy) |
+| [Preserve Control Across Pauses and Delegation](./double-software-project-principles.md#principle-continuity-of-control) | Keep progress and dependencies available across pauses, restarts, and delegation. | [Durable Work Coordination](./double-software-project-concepts.md#concept-durable-coordination), [Confidential Delegation](./double-software-project-concepts.md#concept-confidential-delegation) |
+| [Share Only What the Delegated Task Needs](./double-software-project-principles.md#principle-minimum-delegated-context) | Limit disclosure and permissions to the task and obtain user confirmation before sending sensitive information remotely. | [Confidential Delegation](./double-software-project-concepts.md#concept-confidential-delegation), [Scoped and Revocable Action Authority](./double-software-project-concepts.md#concept-action-authority) |
+| [Enforce Isolation at the Point of Execution](./double-software-project-principles.md#principle-enforce-execution-boundaries) | Double isolates managed launches. Direct launches require a warning, user confirmation, and confinement by the user’s environment. | [Execution Isolation and Mediated Effects](./double-software-project-concepts.md#concept-execution-isolation), [Scoped and Revocable Action Authority](./double-software-project-concepts.md#concept-action-authority), [Realization and Access Separation](./double-software-project-concepts.md#concept-realization-access) |
+| [Make Authorized Actions Traceable](./double-software-project-principles.md#principle-trace-actions) | Preserve evidence linking an action to its goal, run, and authorization. | [Action Evidence and Explainability](./double-software-project-concepts.md#concept-action-evidence), [Scoped and Revocable Action Authority](./double-software-project-concepts.md#concept-action-authority) |
+| [Validate Machine Changes Before Release](./double-software-project-principles.md#principle-validate-machine-evolution) | Evaluate and approve behavior changes before shared release. | [Controlled Process Evolution](./double-software-project-concepts.md#concept-controlled-process-evolution), [Machine Module](./double-software-project-concepts.md#concept-machine-module) |
