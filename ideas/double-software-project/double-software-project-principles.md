@@ -7,6 +7,9 @@ interaction-language: ru
 artifact-language: en
 publication-path: ideas/double-software-project/double-software-project-principles.md
 derived-from:
+  - machine-of-goals-principles
+  - machine-of-ideas-principles
+  - double-agent-principles
   - double-software-project
   - double-software-project-concepts
 ---
@@ -27,13 +30,23 @@ A principle is a stable rule for judging future decisions. It guides choices acr
 
 ## 3. Core Principles
 
+| Application in Double | Principles defined by the machines |
+| --- | --- |
+| §4.5 · Connect a program to its goal, plan, version, and checks. | [Plan Is Project, Algorithm Is Realization](../machine-of-goals/machine-of-goals-principles.md#principle-plan-is-project-algorithm-is-realization), [Goal and Plan Must Not Be Separated](../machine-of-goals/machine-of-goals-principles.md#principle-goal-and-plan-must-not-be-separated) |
+| §4.5 · Confirm the goal and let the user select a realization. | [Automation Under User Control](../machine-of-goals/machine-of-goals-principles.md#principle-automation-under-user-control), [Active Assistance Under Human Direction](../double-agent/double-agent-principles.md#principle-active-human-assistance) |
+| §§4.6–4.7 · Use stage records and plan dependencies to decide which steps can resume. | [Record a Realization at Its Start](../machine-of-goals/machine-of-goals-principles.md#principle-record-realization-at-start), [Plan as an Understandable Transition Graph](../machine-of-goals/machine-of-goals-principles.md#principle-plan-as-an-understandable-transition-graph), [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#principle-preserve-documented-execution) |
+| §4.10 · Record the action at its stage. Double also records why the action was allowed. | [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#principle-preserve-documented-execution), [Automation Under User Control](../machine-of-goals/machine-of-goals-principles.md#principle-automation-under-user-control) |
+| §4.10 · Review machine changes before a shared release. | [Evolve Traceably](../machine-of-ideas/machine-of-ideas-principles.md#principle-evolve-traceably), [Reveal Findings Before Plan Agreement](../double-agent/double-agent-principles.md#principle-informed-plan-agreement), [Respect Local Choice and Public Foundations](../double-agent/double-agent-principles.md#principle-local-and-public-boundaries), [Separate Integration and Publication Decisions](../double-agent/double-agent-principles.md#principle-separate-integration-and-publication) |
+
+**Software-specific principles**
+
 <a id="principle-domain-ownership"></a>
 
 ### principle-domain-ownership: Keep Machine Operations Consistent Across Interfaces
 
 #### Statement
 
-Let the owning machine module define each operation. Give shell users and external agents the same behavior, permissions, and result checks through CLI and MCP.
+Let the owning machine module define each operation. For the same project, inputs, and user authority, CLI and MCP must apply the same rules, permission checks, and result checks.
 
 #### Derived From
 
@@ -46,12 +59,13 @@ Changing a host or integration should preserve how Double interprets accumulated
 
 #### Implications Without Implementation
 
-- Let adapters rely on the owning module for domain behavior and discovery.
+- For project rules, both interfaces follow [Treat Project and Group Rules as Scoped Knowledge](../double-agent/double-agent-principles.md#principle-scoped-rules-as-knowledge). The module resolves the applicable knowledge for the operation.
+- When an operation returns concept or principle references, both interfaces use the identifiers defined by [Use Stable Addressable Units](../machine-of-ideas/machine-of-ideas-principles.md#principle-use-stable-addressable-units).
 - Use the complete project-specific version within that project when both project and global versions are available.
 
 #### Boundaries
 
-A shell command and an MCP tool can present results differently. The underlying operation uses the same project context and machine version.
+CLI and MCP can present results differently. The project selects a module version as a whole. Within that version, the machine resolves each knowledge item according to its scope.
 
 #### Anti-Patterns
 
@@ -72,7 +86,7 @@ When a procedure needs judgment, send the external agent a focused question with
 
 #### Derived From
 
-- [Machine Operation](./double-software-project-concepts.md#concept-machine-operation), [Reasoning Callback](./double-software-project-concepts.md#concept-reasoning-callback), and [Durable Work Coordination](./double-software-project-concepts.md#concept-durable-coordination).
+- [Machine Operation](./double-software-project-concepts.md#concept-machine-operation), [Reasoning Callback](./double-software-project-concepts.md#concept-reasoning-callback), and [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record).
 - Explicit in idea §§4.2, 4.6, 4.8, and 7.9. Double tracks the procedure while the external agent interprets the task in the user's conversation.
 
 #### Rationale
@@ -83,124 +97,16 @@ Two reviews can involve the same concept cards and different intentions. The ori
 
 - Preserve the task, project, relevant versions, decisions, and pending question across the exchange.
 - Reassess a reply if the underlying artifact changed. Keep a pending question available when a shell invocation has no connected agent.
-- Leave goal confirmation, selection, and approvals with the user.
+- Apply [Active Assistance Under Human Direction](../double-agent/double-agent-principles.md#principle-active-human-assistance) to goal confirmation, selection, and approvals. If an idea review needs a human answer, follow [Ask and Integrate Open Questions](../machine-of-ideas/machine-of-ideas-principles.md#principle-ask-and-integrate-open-questions) and return the decision to the active artifact.
 
 #### Boundaries
 
-The integration may use an existing conversation or resume later. The principle leaves delivery and storage mechanisms open.
+For idea artifacts, [Preserve Source Context](../machine-of-ideas/machine-of-ideas-principles.md#principle-preserve-source-context) keeps the source visible. A callback also has to identify the exact pending question and check that its inputs still apply, even if the conversation resumes later.
 
 #### Anti-Patterns
 
 - Applying a late reply to the most recent operation simply because it concerns the same artifact.
 - Treating an agent's recommendation as the user's approval.
-
-#### Questions
-
-None identified.
-
-<a id="principle-realization-provenance"></a>
-
-### principle-realization-provenance: Preserve the Origin and Purpose of Integrated Programs
-
-#### Statement
-
-Keep each Double command and MCP tool linked to the selected program version, its origin, the goal and plan it serves, its conditions of use, and its result checks.
-
-#### Derived From
-
-- [Integration of Executable Realizations](./double-software-project-concepts.md#concept-realization-integration), [Intent-Linked Realization](./double-software-project-concepts.md#concept-intent-linked-realization), and [Realization and Access Separation](./double-software-project-concepts.md#concept-realization-access).
-- Explicit in idea §§4.3, 4.5, and 7.8. A program acquired from a repository can later be invoked through several interfaces.
-
-#### Rationale
-
-A caller who encounters a command long after installation needs to know what it does, where it came from, and how to judge its result.
-
-#### Implications Without Implementation
-
-- Keep the repository, author, and version available alongside the purpose and checks.
-- Apply the same conditions when a shell user and an external agent invoke the same program.
-- Evaluate permissions and applicability for each launch.
-
-#### Boundaries
-
-Provenance supports review. The user controls selection, and the execution environment enforces permissions.
-
-#### Anti-Patterns
-
-- Publishing a script under a convenient command name while losing its source goal.
-- Treating installation as approval to execute the program.
-
-#### Questions
-
-None identified.
-
-<a id="principle-confirm-intent-before-reuse"></a>
-
-### principle-confirm-intent-before-reuse: Confirm the Goal Before Reusing Its Realization
-
-#### Statement
-
-Ask the user to confirm the goal. When several realizations apply, Double ranks them and the user chooses which to run. Check the selected realization’s conditions before execution.
-
-#### Derived From
-
-- [Intent-Linked Realization](./double-software-project-concepts.md#concept-intent-linked-realization), [Realization and Access Separation](./double-software-project-concepts.md#concept-realization-access), and [User-Directed Reuse of Mastered Work](./double-software-project-concepts.md#concept-bounded-autonomy).
-- Explicit in idea §4.5 and the user's clarification. Goal matching establishes the intended outcome for reusable work.
-
-#### Rationale
-
-An existing script can save repeated reasoning while preserving the purpose, checks, and approvals of the mastered work.
-
-#### Implications Without Implementation
-
-- On request, show the user a comparison table with matches, differences, and uncertainties before asking for goal confirmation.
-- Follow the Machine of Goals principle of [Automation Under User Control](../machine-of-goals/machine-of-goals-principles.md#principle-automation-under-user-control) when offering a reusable command.
-- Preserve each realization's checks and required permissions when using it through any supported access channel.
-
-#### Boundaries
-
-The user decides whether the goal matches. The realization's execution checks and approvals govern the subsequent run.
-
-#### Anti-Patterns
-
-- Treating search similarity as goal confirmation.
-- Treating confirmation of the goal as permission for every action in a realization.
-
-#### Questions
-
-None identified.
-
-<a id="principle-continuity-of-control"></a>
-
-### principle-continuity-of-control: Preserve Control Across Pauses and Delegation
-
-#### Statement
-
-Preserve the user's ability to inspect, pause, resume, or cancel work across restarts and delegated execution. Keep each result tied to the step and dependencies that produced it.
-
-#### Derived From
-
-- [Durable Work Coordination](./double-software-project-concepts.md#concept-durable-coordination) and [Confidential Delegation](./double-software-project-concepts.md#concept-confidential-delegation).
-- Explicit in idea §§4.6–4.7. Long-running work can pause while independent parts continue.
-
-#### Rationale
-
-Pauses, retries, and remote work change when and where actions occur. Their results and dependencies still belong to the same goal.
-
-#### Implications Without Implementation
-
-- On resumption, account for pending decisions, completed actions, and outstanding delegated work.
-- Preserve the starting context alongside progress, including the state of any [reasoning callback](#principle-reasoning-callback).
-- Coordinate parallel work according to dependencies and reconcile completed results with the overall goal.
-
-#### Boundaries
-
-The principle applies to the coordination of work. Individual executors remain responsible for their assigned tasks.
-
-#### Anti-Patterns
-
-- Resuming work without accounting for completed or pending external actions.
-- Giving a delegated executor responsibility for the overall goal.
 
 #### Questions
 
@@ -225,9 +131,9 @@ Double can preserve the broader goal in the starting context while giving the ex
 
 #### Implications Without Implementation
 
-- Evaluate each shared detail against the needs of the delegated work.
+- Apply [Automation Under User Control](../machine-of-goals/machine-of-goals-principles.md#principle-automation-under-user-control) to determine the actions the user has authorized. Give each executor only the subset needed for its task.
 - Before sending sensitive information to a remote executor, tell the user what information is needed and why. Send it only after the user confirms.
-- Keep permissions scoped to the actions required for that work.
+- Review inputs, results, and metadata separately. A detail needed to verify a result locally may be unnecessary for the remote executor.
 
 #### Boundaries
 
@@ -262,12 +168,12 @@ Isolation constrains the effects that code can produce. A warning makes the resp
 #### Implications Without Implementation
 
 - Apply the same isolation responsibility to local and remote launches managed by Double.
-- Treat scope, revocation, and authorization as part of managed execution.
+- Enforce the limits selected under [Automation Under User Control](../machine-of-goals/machine-of-goals-principles.md#principle-automation-under-user-control) throughout a managed run, including any revocation. Keep the same limits when the caller switches interfaces.
 - Stop a direct launch if the user declines or no affirmative confirmation is available.
 
 #### Boundaries
 
-The warning and confirmation establish consent. The execution environment provides confinement. How to enforce isolation and recognize a direct launch remains open.
+Confirmation establishes consent. The execution environment must still prevent unauthorized effects, even if the program is compromised. The means of isolation and detection of direct launches remain open.
 
 #### Anti-Patterns
 
@@ -278,80 +184,10 @@ The warning and confirmation establish consent. The execution environment provid
 
 None identified.
 
-<a id="principle-trace-actions"></a>
-
-### principle-trace-actions: Make Authorized Actions Traceable
-
-#### Statement
-
-Keep enough evidence to establish which goal and version an action served, where it occurred in the run, and why it was authorized.
-
-#### Derived From
-
-- [Action Evidence and Explainability](./double-software-project-concepts.md#concept-action-evidence) and [Scoped and Revocable Action Authority](./double-software-project-concepts.md#concept-action-authority).
-- Explicit in idea §§4.9–4.10. An explanation of an action depends on evidence of the authorization and execution context.
-
-#### Rationale
-
-A user can review what happened and check whether the action stayed within the authority they granted.
-
-#### Implications Without Implementation
-
-- Preserve the relationship between action evidence, the applicable authorization, and the run.
-- Apply the same user confirmation rule when evidence for reviewing a delegated action requires sending sensitive information to the remote side.
-
-#### Boundaries
-
-The principle leaves the form, retention, and audience of the record to later decisions.
-
-#### Anti-Patterns
-
-- Recording an outcome without retaining why the action was allowed.
-- Copying the full delegated payload into an audit record by default.
-
-#### Questions
-
-None identified.
-
-<a id="principle-validate-machine-evolution"></a>
-
-### principle-validate-machine-evolution: Validate Machine Changes Before Release
-
-#### Statement
-
-Keep project adaptation possible and require evidence and approval before a machine behavior change becomes part of a shared release.
-
-#### Derived From
-
-- [Controlled Process Evolution](./double-software-project-concepts.md#concept-controlled-process-evolution) and [Machine Module](./double-software-project-concepts.md#concept-machine-module).
-- Explicit in idea §§4.1 and 4.10. Local experimentation and shared adoption have different decision boundaries.
-
-#### Rationale
-
-Local use can uncover better ways of working. Validation and approval make changes to shared behavior deliberate and reviewable.
-
-#### Implications Without Implementation
-
-- Evaluate proposed behavior through validation and tests or simulation before release.
-- Preserve the connection between the approved proposal and the resulting version.
-
-#### Boundaries
-
-Double Agent owns the detailed process for changing and releasing machines.
-
-#### Anti-Patterns
-
-- Treating a successful local adaptation as approval for shared release.
-- Publishing changed behavior without evidence of validation.
-
-#### Questions
-
-None identified.
-
 ## 4. Trade-offs and Tensions
 
 - A callback needs enough context for a sound judgment. [Limits on disclosure](#principle-minimum-delegated-context) apply to the material shared with an external agent.
-- [Integrating a program](#principle-realization-provenance) makes it convenient to invoke. [User choice](#principle-confirm-intent-before-reuse) and execution checks still govern its use.
+- A command can be available immediately after integration. [Automation Under User Control](../machine-of-goals/machine-of-goals-principles.md#principle-automation-under-user-control) still applies to every invocation.
 - Confidential delegation limits disclosure, while traceability may require some sensitive context to remain available for review.
 - Standalone execution improves portability and places responsibility for confinement in the user's environment. Managed execution places that responsibility with Double.
 
