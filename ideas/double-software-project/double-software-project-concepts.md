@@ -7,6 +7,9 @@ interaction-language: ru
 artifact-language: en
 publication-path: ideas/double-software-project/double-software-project-concepts.md
 derived-from:
+  - machine-of-goals-concepts
+  - machine-of-ideas-concepts
+  - double-agent-concepts
   - double-software-project
 ---
 
@@ -27,6 +30,16 @@ These concepts describe the proposed software. The current design relies on exte
 A concept describes a relationship or distinction that matters across implementations of Double. Each card identifies its source, role, and limits.
 
 ## 3. Core Concepts
+
+| Application in Double | Concepts defined by the machines |
+| --- | --- |
+| §4.5 · Connect a program to its goal, plan, version, and checks. | [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) |
+| §4.5 · Confirm the goal and let the user select a realization. | [Interactive and Automatic Execution](../machine-of-goals/machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Human Direction](../double-agent/double-agent-concepts.md#concept-human-direction) |
+| §§4.6–4.7 · Resume from recorded progress and reconcile delegated results. | [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization), [Plan Explanation and Control](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-explanation-and-control) |
+| §4.10 · Relate each action to its stage and authorization. | [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record), [Traceability](../machine-of-ideas/machine-of-ideas-concepts.md#concept-traceability) |
+| §4.10 · Review machine changes before a shared release. | [Machine Development](../double-agent/double-agent-concepts.md#concept-machine-development), [Informed Change Agreement](../double-agent/double-agent-concepts.md#concept-informed-change-agreement), [Self-Evolving Working Form](../machine-of-ideas/machine-of-ideas-concepts.md#concept-self-evolving-working-form), [Local and Public Contexts](../double-agent/double-agent-concepts.md#concept-local-public-contexts) |
+
+**Software-specific concepts**
 
 <a id="concept-standalone-and-composable-modules"></a>
 
@@ -77,7 +90,7 @@ When both versions are available, the project-specific version fully replaces th
 
 #### Related Concepts
 
-- [Controlled Process Evolution](#concept-controlled-process-evolution): Module behavior is the subject of controlled evolution.
+- [Machine Development](../double-agent/double-agent-concepts.md#concept-machine-development) covers changes to the behavior supplied by a module.
 
 #### Boundaries
 
@@ -105,6 +118,7 @@ For example, Double can create an artifact from a template, check its structure,
 
 #### Related Concepts
 
+- [Workflow Stage](../machine-of-ideas/machine-of-ideas-concepts.md#concept-workflow-stage) can involve several operations and judgments by the agent.
 - [Machine Module](#concept-machine-module) supplies the operation and its rules.
 - [Reasoning Callback](#concept-reasoning-callback) lets a procedure seek interpretation when the next step depends on it.
 
@@ -163,6 +177,7 @@ A single search can return ideas, goals, knowledge, and executable realizations 
 #### Related Concepts
 
 - [Machine Module](#concept-machine-module): Modules supply access knowledge for discovery.
+- [Registry](../machine-of-ideas/machine-of-ideas-concepts.md#concept-registry) and [Goal Artifact Context](../machine-of-goals/machine-of-goals-concepts.md#concept-goal-artifact-context) guide discovery within their respective machines.
 - [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge) describes the knowledge scopes that inform project context.
 
 #### Boundaries
@@ -192,40 +207,13 @@ An agent can ask Double to look for existing concepts. Double can then ask that 
 #### Related Concepts
 
 - [Context Assembly](#concept-context-assembly) supplies relevant evidence for the question.
-- [Durable Work Coordination](#concept-durable-coordination) associates the reply with the waiting step and the inputs it used.
+- [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record) supplies the stage context against which Double checks a reply.
+- [Human Clarification Loop](../machine-of-ideas/machine-of-ideas-concepts.md#concept-human-clarification-loop) applies when the answer must come from the person.
 - [Human Direction](../double-agent/double-agent-concepts.md#concept-human-direction) governs decisions reserved for the user.
 
 #### Boundaries
 
 The agent supplies an interpretation. The procedure checks whether it still applies. A shell user can use a connected agent or leave the question pending. The transport and session mechanism are open design choices.
-
-#### Questions
-
-None identified.
-
-<a id="concept-intent-linked-realization"></a>
-
-### concept-intent-linked-realization: Intent-Linked Realization
-
-#### Definition
-
-An executable way of carrying out a plan that retains its connection to human intention, expected results, conditions of use, and approval points.
-
-#### Source in Idea
-
-Explicit in §4.5, 7.3, 7.8 of [the source idea](./double-software-project.md#double-software-project).
-
-#### Role in the Idea
-
-Connects understandable work to repeatable execution without equating a different execution form with a different path to the goal.
-
-#### Related Concepts
-
-- [Context Assembly Through Machine-Owned Discovery](#concept-context-assembly): Related goals and plans provide the context needed to interpret a realization.
-
-#### Boundaries
-
-A plan can have several realizations. A runtime module and a standalone script may realize the same plan. Availability, past success, and permission to use a realization are separate matters.
 
 #### Questions
 
@@ -250,7 +238,7 @@ For a workspace setup script, Double keeps the source repository, author, versio
 #### Related Concepts
 
 - [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) describes how mastered work becomes reusable.
-- [Intent-Linked Realization](#concept-intent-linked-realization) explains what the program achieves.
+- [Plan Exchange](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-exchange) covers transferring a goal and its realizations before a selected program becomes a command.
 - [Realization and Access Separation](#concept-realization-access) explains how multiple interfaces can expose one program.
 
 #### Boundaries
@@ -279,68 +267,11 @@ A shell user can run a CLI command and an agent can invoke an MCP tool backed by
 
 #### Related Concepts
 
-- [Intent-Linked Realization](#concept-intent-linked-realization): Access makes a realization available without redefining its purpose.
+- [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) covers executable modules and guiding skills. A Double command can expose the executable part.
 
 #### Boundaries
 
 SKILL and MCP are access or distribution mechanisms, not execution isolation. Independent execution does not remove security requirements. CLI/API details and packaging formats remain undecided.
-
-#### Questions
-
-None identified.
-
-<a id="concept-bounded-autonomy"></a>
-
-### concept-bounded-autonomy: User-Directed Reuse of Mastered Work
-
-#### Definition
-
-Reusing an applicable automatic realization linked to a goal the user confirms, within the user’s agreed limits, with external reasoning available when a step requires it.
-
-#### Source in Idea
-
-Explicit source material comes from sections 4.5, 6, and 8 of [the source idea](./double-software-project.md#double-software-project). The user clarified how Double identifies and confirms the goal before reuse.
-
-#### Role in the Idea
-
-Double finds a candidate goal artifact and asks the user to confirm that it matches their intent. On request, the external agent answers a reasoning request from Double by building a comparison table showing how the artifact matches the user's intent and expected outcomes, where it differs, and where the match is uncertain. The user decides whether to confirm the goal. When several realizations apply, Double ranks them and the user selects one. Reuse can save tokens by avoiding another AI pass to reconstruct the steps.
-
-#### Related Concepts
-
-- [Scoped and Revocable Action Authority](#concept-action-authority): Each launch follows the applicable permissions and approvals.
-
-#### Boundaries
-
-Goal confirmation establishes the intended outcome. The realization’s conditions of use, isolation requirements, permissions, and required approvals still govern execution. Expected token savings remain unmeasured.
-
-#### Questions
-
-None identified.
-
-<a id="concept-durable-coordination"></a>
-
-### concept-durable-coordination: Durable Work Coordination
-
-#### Definition
-
-Maintaining understandable goal-execution state across pauses, restarts, approvals, retries, and related work, including parallel independent parts and dependent results.
-
-#### Source in Idea
-
-Explicit in §3, 4.2, 4.6, 7.4, and 7.9 of [the source idea](./double-software-project.md#double-software-project).
-
-#### Role in the Idea
-
-Double keeps the starting request, project, artifact versions, constraints, and user decisions alongside the current step and intermediate results. After a pause, the procedure can distinguish completed actions from pending decisions and check which dependent steps can proceed.
-
-#### Related Concepts
-
-- [Reasoning Callback](#concept-reasoning-callback) is one reason a step may be waiting.
-- [Intent-Linked Realization](#concept-intent-linked-realization) connects progress to the intended result.
-
-#### Boundaries
-
-A durable execution state is not the plan itself. Persistence alone does not define retry safety, result validity, or an execution engine. Parallel execution does not change the meaning of a path.
 
 #### Questions
 
@@ -364,7 +295,7 @@ Double keeps the overall goal in the originating context. Before sending sensiti
 
 #### Related Concepts
 
-- [Durable Work Coordination](#concept-durable-coordination): Delegated results return to the coordination of the overall goal.
+- [Subgoal and Partial Achievement](../machine-of-goals/machine-of-goals-concepts.md#concept-subgoal-and-partial-achievement) supplies the expected intermediate result when the delegated task corresponds to a subgoal.
 
 #### Boundaries
 
@@ -432,63 +363,7 @@ For direct launches outside Double, the user and their execution environment are
 
 None identified.
 
-<a id="concept-action-evidence"></a>
-
-### concept-action-evidence: Action Evidence and Explainability
-
-#### Definition
-
-Records and verifiable evidence connecting an action to its goal and version, run, stage, and reason for permission.
-
-#### Source in Idea
-
-Explicit in §3, 4.10, 8 of [the source idea](./double-software-project.md#double-software-project).
-
-#### Role in the Idea
-
-Makes performed actions and authority decisions traceable for the person using shared goal programs.
-
-#### Related Concepts
-
-- [Scoped and Revocable Action Authority](#concept-action-authority): Evidence explains why an action was allowed.
-
-#### Boundaries
-
-A permission record alone is not proof that execution stayed within its boundaries or achieved the intended result. Evidence of an action is distinct from evidence of goal completion. A specific audit format is not selected.
-
-#### Questions
-
-None identified.
-
-<a id="concept-controlled-process-evolution"></a>
-
-### concept-controlled-process-evolution: Controlled Process Evolution
-
-#### Definition
-
-Changing Double’s own ways of working through proposal, validation, tests or simulation, approval, and a new version, with room for project adaptation and shared improvements.
-
-#### Source in Idea
-
-Explicit in §4.1, 4.10, 6 of [the source idea](./double-software-project.md#double-software-project).
-
-#### Role in the Idea
-
-Connects extensibility to reproducible and deliberate change, including the use of Double tools to maintain Double itself.
-
-#### Related Concepts
-
-- [Machine Module](#concept-machine-module): Machine implementations carry the behavior that evolves.
-
-#### Boundaries
-
-Self-development is a possibility, not an existing capability or unrestricted permission to self-modify. Local experimentation, sharing, and acceptance into Double are distinct transitions.
-
-#### Questions
-
-None identified.
-
-## 4. Terms and Non-Concepts
+## 4. Supporting Terms and Domain References
 
 | Term or entity | Why it remains supporting material |
 | --- | --- |
@@ -496,7 +371,7 @@ None identified.
 | Idea, Knowledge, Goal, and Flow Machines | Named domains of machine behavior; this idea does not define each machine’s full conceptual model. |
 | CLI, API, MCP, native SKILL, plugins | Interface and compatibility forms supporting domain continuity and access separation. |
 | Search, context, catalog, registry | Operations or organizational structures supporting discovery and context assembly; no schema is selected. |
-| Goal, path, plan, realization, result | Domain vocabulary retained in the intent-linked realization distinction; execution variants do not automatically create new paths. |
+| Goal, path, plan, realization, result | Machine of Goals distinguishes a [Realization Path](../machine-of-goals/machine-of-goals-concepts.md#concept-realization-path) from the forms in which a plan can run. |
 | GitHub, GitLab, public storage, cloud services | Examples of sharing infrastructure; commercial channels remain possible without defining a business model. |
 | Bootstrap; installation; update | Lifecycle operations supporting module availability; the shell-to-CLI sequence is an illustrative installation arrangement. |
 | Token use, energy costs, environmental impact | Expected consequences of reuse requiring measurement, not demonstrated properties. |
