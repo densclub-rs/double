@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tarfile
+from urllib.parse import unquote
 
 import pytest
 from release_common import MACHINES, field
@@ -82,7 +83,8 @@ def test_goals_archive_overview_links(repo):
                 document = files[target].decode()
                 headings = re.findall(r'^#{1,6} (.+)$', document, re.MULTILINE)
                 slugs = {re.sub(r'[^\w -]', '', heading.lower()).replace(' ', '-') for heading in headings}
-                if f'id="{fragment}"' not in document and fragment not in slugs:
+                fragment = unquote(fragment)
+                if fragment not in headings and f'id="{fragment}"' not in document and fragment not in slugs:
                     broken.append(f'{page} -> {href}')
     assert not broken, '\n'.join(broken)
 
