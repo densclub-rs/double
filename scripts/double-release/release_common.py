@@ -57,6 +57,10 @@ def project_knowledge_path(machine, kind, read, exists):
 
     def links(document, origin):
         document = re.sub(r'(?ms)^```.*?^```[^\n]*', '', document)
+        # Mask inline code before scanning for links. Markdown code spans end
+        # at a backtick run of the same length as their opening delimiter.
+        document = re.sub(r'(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)*?(?<!`)\1(?!`)',
+                          ' ', document, flags=re.S)
         for match in re.finditer(r'(?<!!)\[([^\]]*)\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+"[^"]*")?\s*\)', document):
             target = match[2].strip('<>')
             url = urlsplit(target)
