@@ -1,6 +1,7 @@
 ---
 id: double-system-installer
 kind: goal-artifact
+status: stable
 template-id: goal-template
 project-id: double
 produced-by: machine-of-goals/goal-formulation-agent

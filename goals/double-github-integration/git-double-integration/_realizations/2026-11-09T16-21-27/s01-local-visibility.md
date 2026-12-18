@@ -1,6 +1,7 @@
 ---
 id: gitclarity-2026-11-09t16-21-27-s01
 kind: stage-realization
+status: stable
 template-id: stage-realization-template
 project-id: double
 produced-by: machine-of-goals/plan-realization-agent
