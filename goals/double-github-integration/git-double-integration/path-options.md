@@ -1,6 +1,7 @@
 ---
 id: git-double-integration-path-options
 kind: path-options
+status: stable
 template-id: path-options-template
 project-id: double
 produced-by: machine-of-goals/path-discovery-agent

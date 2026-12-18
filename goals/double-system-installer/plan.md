@@ -1,6 +1,7 @@
 ---
 id: doublebootstrap
 kind: plan-model
+status: stable
 template-id: plan-model-template
 project-id: double
 produced-by: machine-of-goals/plan-synthesis-agent
