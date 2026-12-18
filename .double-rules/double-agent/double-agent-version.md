@@ -31,8 +31,6 @@ derived-from:
   - user-required English tag annotations and Telegram announcements on 2026-10-22
 ---
 
-<a id="double-agent-version"></a>
-
 # Double Agent Version
 
 ## Description
@@ -41,4 +39,4 @@ The version assigned to the `double-agent` main module of the Double project.
 
 ## Value
 
-`0.0.18`
+`0.0.19`

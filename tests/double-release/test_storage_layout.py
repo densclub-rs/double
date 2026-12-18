@@ -45,7 +45,7 @@ def test_published_layout_matches_schema_files_and_source_resolution():
             assert metadata['id'] == artifact['id'] == path.stem
             assert metadata['id'] not in ids
             ids.add(metadata['id'])
-            assert f'<a id="{metadata["id"]}"></a>' in text
+            assert any(line.startswith('# ') for line in text.splitlines())
             assert f']({expanded["directory"]}/{artifact["file"]})' in index
             kind = artifact['id'].removeprefix(machine + '-')
             assert project_knowledge_path(machine, kind, read, exists) == path.as_posix()

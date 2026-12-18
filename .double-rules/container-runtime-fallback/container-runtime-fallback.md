@@ -15,8 +15,6 @@ derived-from:
   - user decision on 2026-10-31 to review this rule after one year
 ---
 
-<a id="container-runtime-fallback"></a>
-
 # Container Runtime Fallback
 
 ## Description

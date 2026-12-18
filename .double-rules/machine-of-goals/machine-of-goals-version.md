@@ -61,8 +61,6 @@ derived-from:
   - user approval of successful-command contract and version 0.0.9 on 2026-10-14
 ---
 
-<a id="machine-of-goals-version"></a>
-
 # Machine of Goals Version
 
 ## Description
@@ -72,4 +70,4 @@ project.
 
 ## Value
 
-`0.0.28`
+`0.0.29`

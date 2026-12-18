@@ -4,6 +4,7 @@ These inspect actual workflow outputs, template metadata and producer contracts;
 they do not simulate an execution engine that this repository does not contain.
 """
 from pathlib import Path
+from urllib.parse import unquote
 import re
 
 import pytest
@@ -73,7 +74,8 @@ def test_synthesis_produces_models_only():
     assert model['branch'] == '<branch-name>'
     template = (TEMPLATES / 'plan-model-template.md').read_text()
     assert '<goal-directory>/plan.md' in template
-    assert '<a id="<id>"></a>' in template
+    assert '<a id=' not in template
+    assert '## <Stage ID>: <Short English Name>' in template
 
 
 def test_deferred_review_has_no_executor_output():
@@ -85,7 +87,7 @@ def test_deferred_review_has_no_executor_output():
     presentation = section(WORKFLOW.read_text(), '### Plan Approval Presentation')
     approval_questions = re.findall(r'^> (.+)$', presentation, re.M)
     assert len(approval_questions) == 1
-    assert '[Plan](<current-plan-link>)' in approval_questions[0]
+    assert '[Plan](./plan.md)' in approval_questions[0]
     assert not re.search(r'sha.?256|digest|hash|checksum', approval_questions[0], re.I)
     assert 'internal' in presentation and 'before presenting' in presentation.lower()
     assert 'start deferred' in WORKFLOW.read_text()
@@ -119,7 +121,7 @@ def test_stage_contracts_reference_linked_main_plan_and_capture_conditions():
     stage = shapes('stage-realization-template.md')[0]
     assert stage['plan-artifact'] == '../../plan.md'
     text = (TEMPLATES / 'stage-realization-template.md').read_text()
-    assert '](../../plan.md#stage-' in text
+    assert '](../../plan.md#<stage-id>:%20<name>)' in text
     assert 'Preserve each condition ID' in text and 'do not renumber' in text
     assert 'Capture effective conditions' in text
     assert 'Input State' in text and 'Output State' in text
@@ -192,10 +194,10 @@ def test_template_registry_and_catalog_include_both_contracts():
         assert f'](./{name}.md)' in catalog
     for name in ['goal-template.md', 'path-options-template.md']:
         text = (TEMPLATES / name).read_text()
-        assert './plan.md#' in text
+        assert './plan.md' in text
         assert 'plan-<branch>-v<major>.md' not in text
     goal = (TEMPLATES / 'goal-template.md').read_text()
-    assert './plan.md#<plan-id>' in goal
+    assert './plan.md)' in goal
     assert '| Branch | Review revision | Plan |' in goal
     assert '| <default-branch> |' in goal
     assert '`plan-<id>.md`' in goal
@@ -209,7 +211,7 @@ def test_plan_filename_policy_covers_three_cases_and_one_identity():
     identities = {filename: identity for _, filename, identity in rows}
     assert set(identities) == {'plan.md', 'plan-<id>.md', 'plan<owner_id>.md'}
     assert all('`id: <id>`' in identity for identity in identities.values())
-    assert all('root anchor `<id>`' in identity for identity in identities.values())
+    assert all('root anchor' not in identity for identity in identities.values())
     assert all('plan-id:' not in identity for identity in identities.values())
     assert 'owner-id: <owner_id>' in identities['plan<owner_id>.md']
     normalized = ' '.join(policy.split())
@@ -226,7 +228,7 @@ def test_all_plan_shapes_have_one_contextual_id_matching_the_root_anchor():
         for shape in shapes(template):
             assert shape['id'] == '<id>'
             assert 'plan-id' not in shape and 'plan_id' not in shape
-            assert f'<a id="{shape["id"]}"></a>' in text
+            assert '<a id="' not in text
     contract = section((TEMPLATES / 'plan-model-template.md').read_text(), '## Model Contract')
     assert 'for every new plan' in contract
     assert 'always write it as `id: <id>` in frontmatter' in contract
@@ -285,7 +287,7 @@ def test_preserved_copies_keep_source_identity_and_realizations_reference_it():
     assert 'stage and condition identifiers and anchors' in contract
     assert 'rebase' in contract.lower() and 'without\noverwriting existing files' in contract
     for name in ['goal-template.md', 'realization-template.md']:
-        assert 'plan.md#<plan-id>' in (TEMPLATES / name).read_text()
+        assert 'plan.md)' in (TEMPLATES / name).read_text()
 
 
 @pytest.mark.parametrize('relative', [
@@ -381,10 +383,8 @@ def test_operating_frontmatter_and_static_links():
             assert dest.exists(), (path, target)
             if anchor and dest.is_file():
                 destination = dest.read_text()
-                explicit = re.findall(r'<a id="([^"]+)"', destination)
-                headings = [re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-')
-                            for h in re.findall(r'^#+ (.+)$', destination, re.M)]
-                assert anchor in explicit + headings, (path, target)
+                headings = re.findall(r'^#{1,6} (.+)$', destination, re.M)
+                assert headings.count(unquote(anchor)) == 1, (path, target)
 
 
 def test_retired_execution_artifacts_have_no_current_producer_or_reference():
@@ -431,7 +431,7 @@ def test_manual_progress_has_one_home_and_a_goal_navigation_path():
     assert '_realizations/<YYYY-MM-DDTHH-mm-ss>/realization.md' in text
     assert '| Stage | Type | State | Record | Result |' in text
     goal = (TEMPLATES / 'goal-template.md').read_text()
-    assert './_realizations/<YYYY-MM-DDTHH-mm-ss>/realization.md#<realization-id>' in goal
+    assert './_realizations/<YYYY-MM-DDTHH-mm-ss>/realization.md)' in goal
     assert 'not merely the latest timestamp' in goal
     assert 'no active\nrealization or multiple candidates explicitly' in goal
     assert 'not a dangling link' in text
@@ -556,7 +556,7 @@ def test_substage_fragment_has_nested_conditions_and_resolvable_anchor_pattern()
         'Input Conditions', 'Actions', 'Output Conditions', 'Transitions']
     assert all(level == '#####' for level, name in headings
                if name.startswith('<substage-id>-'))
-    assert '<a id="stage-<normalized-substage-id>"></a>' in child
+    assert '<a id=' not in child
     realization = section((TEMPLATES / 'realization-template.md').read_text(),
                           '## Substage Synchronization')
     child_row = next(line for line in realization.splitlines()
@@ -565,7 +565,7 @@ def test_substage_fragment_has_nested_conditions_and_resolvable_anchor_pattern()
     assert len(cells) == 5
     assert cells[1].strip() == '🔹'
     assert cells[2].strip() == '⚪'
-    assert '#stage-<normalized-substage-id>' in cells[0]
+    assert '#<substage-id>:%20<name>' in cells[0]
 
 
 @pytest.mark.parametrize('step', ['plan-synthesis', 'plan-realization', 'plan-validation'])
@@ -578,8 +578,8 @@ def test_subdivision_entry_surfaces_resolve_to_one_canonical_rule(step, surface)
     else:
         path = ROOT / '.double/prompts' / MACHINE / surface / f'{step}.md'
     text = section(path.read_text(), '## Stage Subdivision')
-    links = re.findall(r'\]\(([^)]+)#stage-subdivision-rule\)', text)
+    links = re.findall(r'\]\(([^)]+)#Stage%20Subdivision%20During%20Execution\)', text)
     assert len(links) == 1
     assert (path.parent / links[0]).resolve() == WORKFLOW.resolve()
-    assert WORKFLOW.read_text().count('<a id="stage-subdivision-rule"></a>') == 1
+    assert len(re.findall(r'^#{1,6} Stage Subdivision During Execution$', WORKFLOW.read_text(), re.M)) == 1
     assert not re.search(r'\bS\d+\b', text)

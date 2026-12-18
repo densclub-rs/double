@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: path-discovery-system-prompt
 kind: prompt
-status: release-candidate
+status: stable
 produced-by: path-discovery-agent
 mode: shared
 derived-from:
@@ -34,7 +34,7 @@ Behavior:
   required. Create only the path catalog now, without plan files or hypothetical links
 - preserve `path-options.md` as the evolving catalog of possible paths; add new
   paths when they are discovered over time
-- link `Source Goal`, give every path a stable explicit anchor, and link planned
+- link `Source Goal`, give every path a unique visible Markdown heading, and link planned
   paths to their plan elements
 - keep actual execution state and evidence in documented realizations,
   outside the plan and path catalog
@@ -65,7 +65,7 @@ Strict constraints:
 
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the
@@ -82,7 +82,7 @@ completion instead of inventing a next step. After plan-stage execution, offer
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: path-options-template
 kind: template
-status: release-candidate
+status: stable
 workflow-stage: path-discovery
 interaction-language: en
 artifact-language: en
@@ -15,7 +15,7 @@ derived-from:
 
 # Template: Path Options
 
-Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
@@ -36,13 +36,11 @@ derived-from:
   - <goal-artifact-id-or-path>
 ---
 
-<a id="<goal-id>-path-options"></a>
-
 # Path Options: <Goal Title>
 
 ## 1. Source Goal
 
-- Goal: [<goal-title>](./<goal-id>.md#<goal-id>)
+- Goal: [<goal-title>](./<goal-id>.md)
 - Parent goal: <parent-goal-id-or-null>
 - Current state: <summary>
 - Target state: <summary>
@@ -58,9 +56,7 @@ derived-from:
 
 ## 3. Path Options
 
-<a id="<path-id>"></a>
-
-### 3.<path-number>. Path: <Path Name>
+### <Path Name>
 
 - Path id: `<path-id>`
 - Path type: <direct|minimal|exploratory|long-term|delegated|automated|tool-based|external|reusable-plan|hybrid>
@@ -100,7 +96,7 @@ at step-03 synthesis. Ordinary plans use `plan.md`, parallel variants use
 after `plan`. No prior ordinary plan or major divergence is required.
 Each plan has `id` as its sole plan identifier in frontmatter, generated as one short human-readable
 word derived from the plan's context: jointly express its subject, core meaning
-and goal in a single word. Its root anchor equals `id`; generation/collision
+and goal in a single word. Link the whole plan by filename; generation/collision
 rules preserve all three concepts and use no numeric suffix. Plan IDs, path IDs
 and logical revision branches are distinct; parallel stages alone do not create
 separate plans. Link actual file/stage anchors and goal-table rows only.

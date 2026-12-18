@@ -6,9 +6,10 @@ status: stable
 
 ## Common Rules
 
-- [Branch selection for new work](new-work-branch/new-work-branch.md#new-work-branch)
+- [Readable Markdown headings and links](markdown-navigation/markdown-navigation.md)
+- [Branch selection for new work](new-work-branch/new-work-branch.md)
 - [Machine artifact storage schema and changelog format](../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md)
-- [Container runtime fallback](container-runtime-fallback/container-runtime-fallback.md#container-runtime-fallback)
+- [Container runtime fallback](container-runtime-fallback/container-runtime-fallback.md)
 
 ## double-agent
 

@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: exported-plan-package-template
 kind: template
-status: release-candidate
+status: stable
 workflow-stage: plan-packaging-export
 interaction-language: en
 artifact-language: en
@@ -15,7 +15,7 @@ derived-from:
 
 # Template: Exported Plan Package
 
-Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 Keep editable models and historical execution plans distinct. Omit optional
 execution links when no realization has started. Import reusable content as a

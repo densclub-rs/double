@@ -1,5 +1,6 @@
 """Cross-machine contract integration checks, not a simulated AI execution engine."""
 from pathlib import Path
+from urllib.parse import unquote, quote
 import re
 
 import pytest
@@ -48,7 +49,7 @@ def test_skill_entry_reaches_its_own_protocol(machine):
     assert len(links) == 1
     target, anchor = links[0].split('#')
     assert (path.parent / target).resolve() == workflow(machine).resolve()
-    assert f'<a id="{anchor}"></a>' in workflow(machine).read_text()
+    assert re.search(rf'^#{{1,6}} {re.escape(unquote(anchor))}$', workflow(machine).read_text(), re.M)
 
 
 @pytest.mark.parametrize('category,kind', [('roles', 'role'), ('modes', 'mode'), ('agents', 'agent'), ('prompts', 'prompt')])
@@ -61,7 +62,7 @@ def test_producer_entries_reach_real_protocol_and_have_no_embedded_defaults(cate
         target, anchor = re.findall(r'\[Style Application Protocol\]\(([^)]+)\)', text)[0].split('#')
         destination = (path.parent / target).resolve()
         assert destination.is_file(), (path, destination)
-        assert f'<a id="{anchor}"></a>' in destination.read_text(), path
+        assert re.search(rf'^#{{1,6}} {re.escape(unquote(anchor))}$', destination.read_text(), re.M), path
         assert '## Basic Style' not in text, path
         assert '## Default Style' not in text, path
 
@@ -111,14 +112,14 @@ def test_rc_project_artifacts_are_linked_consistently():
         text = path.read_text()
         meta = yaml.safe_load(text.split('---', 2)[1])
         assert meta['status'] == 'release-candidate'
-        anchors = re.findall(r'<a id="([^"]+)"></a>', text)
+        anchors = re.findall(r'^### (.+)\n\nID: `(?:concept|principle)-[a-z0-9-]+`$', text, re.M)
         assert len(anchors) == len(set(anchors))
         if path.name != 'double-styles.md':
             for anchor in anchors:
-                assert f'{path.name}#{anchor}' in idea
+                assert f'{path.name}#{quote(anchor, safe="-:,.")}' in idea
         for link in re.findall(r'\]\(([^)]+)\)', text):
             file, _, anchor = link.partition('#')
             destination = path.parent / file if file else path
             assert destination.is_file(), (path, link)
             if anchor:
-                assert f'<a id="{anchor}"></a>' in destination.read_text(), (path, link)
+                assert re.search(rf'^#{{1,6}} {re.escape(unquote(anchor))}$', destination.read_text(), re.M), (path, link)

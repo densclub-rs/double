@@ -33,7 +33,7 @@ By default, I will publish it next to the root idea as
 `<root-idea-id>-concepts.md`. The root idea will be the central navigation
 index: I will create or update `13. Development Artifacts > 13.1 Concepts` with
 a link to the artifact and a complete table linking every concept to its unique
-explicit anchor. The concept artifact will link back to the root idea's explicit
+visible Markdown heading. The concept artifact will link back to the root idea's explicit
 `idea-id` anchor. Relevant sub-ideas may be used as source material for that
 root concept artifact.
 
@@ -82,7 +82,7 @@ and existing user choices; defaults and tool acknowledgements are not consent.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

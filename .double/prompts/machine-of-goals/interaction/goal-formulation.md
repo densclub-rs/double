@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: goal-formulation-interaction-prompt
 kind: prompt
-status: release-candidate
+status: stable
 produced-by: goal-formulation-agent
 mode: shared
 derived-from:
@@ -62,7 +62,7 @@ When a team adopts the machine, offer to reconstruct one recent task or begin a 
 
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the
@@ -79,7 +79,7 @@ completion instead of inventing a next step. After plan-stage execution, offer
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

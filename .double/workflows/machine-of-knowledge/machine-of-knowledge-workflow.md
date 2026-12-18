@@ -15,6 +15,10 @@ derived-from:
 
 # Workflow: Machine of Knowledge
 
+## Markdown source navigation
+
+Give each section one readable heading; never add a separate slug heading or repeat its title in bold. Link whole artifacts by relative filename without a fragment. Use the readable section title as the heading and link to its text, encoding spaces as `%20`. Validate incoming links after a rename. Stable metadata IDs do not require HTML in the source; site publication owns HTML anchors and legacy URL aliases. Preserve historical approval evidence.
+
 ## Project Rules Loading Protocol
 
 Project and group rules are ordinary project knowledge, including facts,
@@ -65,8 +69,6 @@ of Knowledge creates it when the first rule at that level is accepted. It uses
 and `machine-of-goals` headings with ordinary relative links; other machine-id
 headings may be used and unused headings omitted. No agent-specific entry files
 are required.
-
-<a id="style-application-protocol"></a>
 
 ## Style Application Protocol
 
@@ -223,7 +225,7 @@ Machine of Knowledge remains responsible for knowledge artifacts in the selected
 
 - The ordinary knowledge catalog defaults to `./knowledge` in the active user
   project; use the base catalog configured by applicable project rules.
-- The catalog follows the [Double layout naming convention](../../../Double.md#double-layout-naming-convention).
+- The catalog follows the [Double layout naming convention](../../../Double.md#Double%20layout%20naming%20convention).
 - The catalog note is `<knowledge-catalog>/<catalog-name>.md`.
 - Resolve an applicable storage schema before choosing the artifact path.
 - Without a storage schema, ordinary items default to
@@ -233,7 +235,7 @@ Machine of Knowledge remains responsible for knowledge artifacts in the selected
   `.double-rules/double-rules.md` regardless of its selected internal layout.
 - Ids and filenames use `kebab-case`. The default layout uses matching directory
   and filename stems; a storage schema may group distinct artifact files in one
-  subject directory while preserving each artifact's id and root anchor.
+  subject directory while preserving each artifact's id and document identity.
 - Machine operating material remains under `.double/`; it must not be published as knowledge merely because it supports extraction.
 
 If the selected ordinary knowledge catalog does not yet exist, the first knowledge run may create the
@@ -523,7 +525,7 @@ requires the applicable filesystem authorization; never bypass it.
 
 ## Entry Protocol
 
-Apply [Style Application Protocol](#style-application-protocol) after rule loading and role/mode resolution, before substantive work.
+Apply [Style Application Protocol](#Style%20Application%20Protocol) after rule loading and role/mode resolution, before substantive work.
 
 Before extraction, the agent must confirm:
 

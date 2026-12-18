@@ -15,8 +15,6 @@ derived-from:
   - user approval on 2026-11-22 to stabilize and publish the proposed common project rule with a one-year review period
 ---
 
-<a id="new-work-branch"></a>
-
 # Branch Selection for New Work
 
 ## Description

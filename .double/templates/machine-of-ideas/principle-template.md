@@ -16,7 +16,7 @@ derived-from:
 
 # Template: Principles
 
-Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
@@ -38,7 +38,7 @@ derived-from:
 
 # <Idea title>: Principles
 
-Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
+Idea: [<Root Idea Title>](./<root-idea-id>.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -52,13 +52,12 @@ It guides or constrains future decisions, but it is not yet a requirement, task,
 
 ## 3. Core Principles
 
-Each core principle must use a unique stable id, a matching explicit HTML
-anchor, and the stable id in its heading. Links must target the explicit anchor
-so they remain valid when the readable heading title changes.
+Give each principle a unique readable heading and record its stable ID separately.
+Update incoming section links when the heading changes.
 
-<a id="<principle-id>"></a>
+### <Principle Name>
 
-### <principle-id>: <Principle Name>
+ID: `<principle-id>`
 
 #### Statement
 
@@ -66,7 +65,7 @@ A concise normative statement.
 
 #### Derived From
 
-- Source concept(s): [`<Concept Name>`](./<root-idea-id>-concepts.md#<concept-id>)
+- Source concept(s): [`<Concept Name>`](./<root-idea-id>-concepts.md#<concept-heading>)
 - Source relationship, boundary, or tension: `<description>`
 - Source idea support: `<short reference to source idea>`
 - Explicit or inferred: `<explicit|inferred>`

@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: realization-template
 kind: template
-status: release-candidate
+status: stable
 workflow-stage: plan-realization
 interaction-language: en
 artifact-language: en
@@ -15,7 +15,7 @@ derived-from:
 
 # Template: Realization
 
-Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 ## Scope
 
@@ -24,7 +24,7 @@ plan. The timestamped realization and its stage documents are the walkthrough;
 no registration wrapper, additional execution journal, index, evidence manifest
 or validation document is required. A collapsed skill or automated action
 creates none of these Machine of Goals execution records when invoked. See the
-[execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+[execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).
 
 ## Realization Contract
 
@@ -86,7 +86,7 @@ merely to fill its branch field. A preserved historical copy uses `./plan.md` on
 
 ## Substage Synchronization
 
-Apply [Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#stage-subdivision-rule)
+Apply [Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Stage%20Subdivision%20During%20Execution)
 without creating another realization or plan copy. Keep the parent row/record,
 then insert its children immediately below it. Extend the legend with `📦`
 subdivided stage, `🧩` substage and `↳` nesting; repeat `↳` for deeper levels.
@@ -94,8 +94,8 @@ subdivided stage, `🧩` substage and `↳` nesting; repeat `↳` for deeper lev
 ```md
 | Stage | Type | State | Record | Result |
 | --- | --- | --- | --- | --- |
-| 📦 [<parent-stage-id>: <name>](../../plan.md#stage-<normalized-parent-id>) | 🔹 | 🟡 | <existing-parent-record-link> | <preserved-partial-result> |
-| ↳ 🧩 [<substage-id>: <name>](../../plan.md#stage-<normalized-substage-id>) | 🔹 | ⚪ | <record-link-when-created> | <remaining-obligation> |
+| 📦 [<parent-stage-id>: <name>](../../plan.md#<parent-stage-id>:%20<name>) | 🔹 | 🟡 | <existing-parent-record-link> | <preserved-partial-result> |
+| ↳ 🧩 [<substage-id>: <name>](../../plan.md#<substage-id>:%20<name>) | 🔹 | ⚪ | <record-link-when-created> | <remaining-obligation> |
 ```
 
 Use the actual selected plan path, including named variants. State remains a
@@ -137,13 +137,11 @@ predecessor: <previous-realization-path-or-null>
 successor: <next-realization-path-or-null>
 ---
 
-<a id="<realization-id>"></a>
-
 # Realization: <Goal Title> / <Branch>
 
-Goal: [<goal-title>](../../<goal-id>.md#<goal-id>)
-Plan: [<branch>](../../plan.md#<plan-id>)
-Current stage: [<stage-id>: <stage-name>](./<stage-id-lowercase>-<stage-slug>.md#<stage-record-id>)
+Goal: [<goal-title>](../../<goal-id>.md)
+Plan: [<branch>](../../plan.md)
+Current stage: [<stage-id>: <stage-name>](./<stage-id-lowercase>-<stage-slug>.md)
 
 ## Stage Map
 
@@ -162,7 +160,7 @@ Type: 🔹 occasional (few passages); ♾️ recurring (many passages). Qualitat
 ````
 
 Use only emoji in State cells, with their meanings in the legend above, under
-the workflow's [progress rendering rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#realization-progress-emojis).
+the workflow's [progress rendering rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Realization%20Progress%20Emojis).
 New stages start `⚪`; update the marker to the actual recorded state. After
 action use `🟠`, and only after required outputs are accepted use `✅`. Partial,
 blocked, failed and needs-revision outcomes retain their own markers. Outside

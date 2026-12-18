@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: templates-registry
 kind: registry
-status: release-candidate
+status: stable
 ---
 
 # Templates Registry
@@ -42,8 +42,7 @@ outputs and their stable template identifiers.
 - Step 03: create `<goal-directory>/plan.md` from `plan-model-template` by
   default. Every plan has only `id`, a generated short human-readable word
   derived from the plan's context: jointly express its subject, core meaning
-  and goal in a single word. Always write it in frontmatter and use it as the
-  root anchor. Use lowercase English letters only and choose another word
+  and goal in a single word. Always write it in frontmatter and link the whole file without a fragment. Use lowercase English letters only and choose another word
   combining all three concepts on collision. Revisions and frozen copies retain
   the same `id`; paths, revisions/versions and digests identify exact copies.
   Parallel variants use `plan-<id>.md`; author variants use `plan<owner_id>.md`
@@ -71,4 +70,4 @@ outputs and their stable template identifiers.
 A collapsed skill/action is the reusable mechanism itself. Invocation creates
 no Machine of Goals execution artifacts. There are no alternate execution
 shapes or computed plan styles. See the canonical
-[execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+[execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).

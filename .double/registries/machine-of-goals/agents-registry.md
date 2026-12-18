@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: agents-registry
 kind: registry
-status: release-candidate
+status: stable
 ---
 
 # Agents Registry
@@ -38,7 +38,7 @@ status: release-candidate
 
 ## Manual and Interactive Execution Routing
 
-The [Model and Realization Execution Rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#model-and-realization-execution-rule)
+The [Model and Realization Execution Rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)
 governs the documented walkthrough. These producer contracts are authoritative;
 there is no alternate registration or execution-log shape.
 
@@ -56,7 +56,7 @@ authorized start of step 05 creates the realization linked to the main plan with
 The main realization map owns current-stage/progress. Its State cells use only
 emoji, explained by the legend above; do not repeat state names in cells or add
 a duplicate status column. User progress handoffs may add prose labels under the
-canonical [progress rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#realization-progress-emojis).
+canonical [progress rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Realization%20Progress%20Emojis).
 Use 🟠 after action and ✅ only after output acceptance.
 Input checks precede
 action; output checks precede completion. Documentary evidence is offered with

@@ -17,7 +17,7 @@ derived-from:
 
 # Template: Idea
 
-Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
@@ -32,8 +32,6 @@ artifact-language: <language-code-or-name-used-for-this-artifact>
 derived-from:
   - <source-idea-or-conversation>
 ---
-
-<a id="<idea-artifact-id>"></a>
 
 # <Idea title>
 
@@ -112,7 +110,7 @@ Concept artifact: [<Concept Artifact Title>](./<root-idea-id>-concepts.md)
 
 | Concept | Summary |
 | --- | --- |
-| [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-id>) | <one-sentence-description-of-the-concept> |
+| [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-heading>) | <one-sentence-description-of-the-concept> |
 
 ### 13.2 Principles
 
@@ -122,5 +120,5 @@ Principle artifact: [<Principle Artifact Title>](./<root-idea-id>-principles.md)
 
 | Principle | Statement | Related Concepts |
 | --- | --- | --- |
-| [`<principle-id>: <Principle Name>`](./<root-idea-id>-principles.md#<principle-id>) | <concise-normative-statement> | [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-id>) |
+| [`<principle-id>: <Principle Name>`](./<root-idea-id>-principles.md#<principle-heading>) | <concise-normative-statement> | [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-heading>) |
 ```

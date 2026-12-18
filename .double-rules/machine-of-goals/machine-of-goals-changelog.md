@@ -21,8 +21,6 @@ derived-from:
   - git history and local annotated machine tags inspected on 2026-10-28
 ---
 
-<a id="machine-of-goals-changelog"></a>
-
 # machine-of-goals Changelog
 
 ## Description
@@ -30,6 +28,11 @@ derived-from:
 Changes recorded for the `machine-of-goals` module.
 
 ## Value
+
+### 0.0.29 — 2026-12-18
+
+- Promote the Machine of Goals contracts to stable.
+- Link to plans by relative filename and to stages and substages by their full readable Markdown headings. Preserve stage IDs and historical approval evidence.
 
 ### 0.0.28-rc — 2026-12-05
 

@@ -21,8 +21,6 @@ derived-from:
   - user-approved structured-choice interface update on 2026-10-14
 ---
 
-<a id="machine-of-ideas-version"></a>
-
 # Machine of Ideas Version
 
 ## Description
@@ -32,4 +30,4 @@ project.
 
 ## Value
 
-`0.2.11`
+`0.2.12`

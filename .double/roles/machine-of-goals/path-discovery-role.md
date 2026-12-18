@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: path-discovery-role
 kind: role
-status: release-candidate
+status: stable
 derived-from:
   - ../../workflows/machine-of-goals/machine-of-goals-workflow.md
   - ../../../ideas/machine-of-goals/machine-of-goals-principles.md
@@ -39,7 +39,7 @@ realization selections.
   this for synthesis as `plan-<id>.md`; an author's own variant uses
   `plan<owner_id>.md`. No earlier default plan or major divergence is required.
   Discovery does not create plans, assign their short IDs or link uncreated files
-- give every path a stable explicit anchor, link `Source Goal` to the goal
+- give every path a unique visible Markdown heading, link `Source Goal` to the goal
   artifact, and link a planned path to its plan stage or subplan
 - keep `path-options.md` focused on possible paths and allow new paths to be
   added as they are discovered over time
@@ -68,7 +68,7 @@ realization selections.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

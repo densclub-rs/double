@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-synthesis-role
 kind: role
-status: release-candidate
+status: stable
 derived-from:
   - ../../workflows/machine-of-goals/machine-of-goals-workflow.md
   - ../../../ideas/machine-of-goals/machine-of-goals-principles.md
@@ -15,8 +15,8 @@ derived-from:
 
 Own steps `03-plan-synthesis` and `04-plan-review-and-decision`. Synthesize an
 editable transition model, then obtain the user's review decision. Follow the
-canonical [model execution rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#model-and-realization-execution-rule)
-and [all-mode execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+canonical [model execution rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)
+and [all-mode execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).
 Planning/review never owns execution-plan or realization creation.
 
 ## Inputs and Outputs
@@ -30,7 +30,7 @@ Planning/review never owns execution-plan or realization creation.
   jointly express its subject, core meaning and goal in a single word,
   distinguishing it from other variants. Use lowercase English letters only;
   on collision choose another word combining all three concepts, without digits.
-  The plan has only `id`; its root anchor equals that value. Revisions and frozen
+  The plan has only `id`; link the whole plan by filename. Revisions and frozen
   copies retain it; exact paths, revisions/versions and digests identify copies.
   Independent parallel variants use `plan-<id>.md`; an author's variant uses
   `plan<owner_id>.md` with their `owner-id` and no hyphen after `plan`.
@@ -126,7 +126,7 @@ captured conditions and earlier facts; validate observed outputs against them.
 
 ## Stage Subdivision
 
-Follow [Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#stage-subdivision-rule) for any stage, preserving its identity and the same realization.
+Follow [Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Stage%20Subdivision%20During%20Execution) for any stage, preserving its identity and the same realization.
 Use stable `<parent-stage-id>.<child-number>` IDs, nested child descriptions,
 explicit conditions/transitions and `📦` / `↳ 🧩` overview rows. Retain parent
 obligations, check dependency compatibility and increment the same plan revision.
@@ -136,7 +136,7 @@ evidence to plan-realization; keep progress out of the plan.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

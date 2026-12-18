@@ -17,6 +17,10 @@ derived-from:
 
 # Workflow: Machine of Ideas
 
+## Markdown source navigation
+
+Give each section one readable heading; never add a separate slug heading or repeat its title in bold. Link whole artifacts by relative filename without a fragment. Use the readable section title as the heading and link to its text, encoding spaces as `%20`. Validate incoming links after a rename. Stable metadata IDs do not require HTML in the source; site publication owns HTML anchors and legacy URL aliases. Preserve historical approval evidence.
+
 ## Project Rules Loading Protocol
 
 Project and group rules are ordinary project knowledge, including facts,
@@ -67,8 +71,6 @@ of Knowledge creates it when the first rule at that level is accepted. It uses
 and `machine-of-goals` headings with ordinary relative links; other machine-id
 headings may be used and unused headings omitted. No agent-specific entry files
 are required.
-
-<a id="style-application-protocol"></a>
 
 ## Style Application Protocol
 
@@ -256,7 +258,7 @@ portion.
 
 ## Entry Protocol
 
-Apply [Style Application Protocol](#style-application-protocol) after rule loading and role/mode resolution, before substantive work.
+Apply [Style Application Protocol](#Style%20Application%20Protocol) after rule loading and role/mode resolution, before substantive work.
 
 This workflow is the entry point for a universal agent if the user invokes the idea machine without a step already selected.
 
@@ -281,8 +283,6 @@ On startup, the agent should:
    - if the current step should continue, recommend a suitable mode and explain why
 15. For `01-idea-capture`, use the explicitly selected allowed mode, or start in `brainstorm` when the user has not chosen a mode. In the first Idea Capture reply, name the active mode, offer the other allowed modes as optional switches, and continue with the next relevant question about the idea. For other steps, ask the user to choose a mode or accept the recommended/default mode.
 16. Begin executing the step after confirming the target idea, current step, interaction language, artifact language, and selected output template, and resolving the mode according to item 15. Lightweight clarification may begin while entry details are being resolved.
-
-<a id="structured-user-choice-rule"></a>
 
 ## Structured User Choices
 
@@ -357,7 +357,7 @@ If the agent starts from a main idea file, it should inspect the conditional
   likely step is `03-principle-synthesis`
 - both `13.1 Concepts` and `13.2 Principles` exist with their artifact links and
   tables: the first full pass of the machine of ideas is complete
-- the root idea anchor does not match its frontmatter `id`, a derived artifact
+- the backlink targets a different idea file, a derived artifact
   backlink is missing, a linked file or explicit concept or principle anchor is
   missing or duplicated, or a table no longer matches its derived artifact: the
   current state is inconsistent and should be handled in `validation` or
@@ -387,7 +387,7 @@ If the mini-idea develops significant semantic mismatch with the parent idea, th
 
 ## New Idea Status Rule
 
-Root ideas and their descendants follow [Workflow Artifact Maturity](#workflow-artifact-maturity). Idea and mini-idea artifacts do
+Root ideas and their descendants follow [Workflow Artifact Maturity](#Workflow%20Artifact%20Maturity). Idea and mini-idea artifacts do
 not use a separate `Maturity Level` checklist; frontmatter `status` is the
 single source of truth for their document state.
 
@@ -578,8 +578,8 @@ The agent can:
   - create or update `13. Development Artifacts` in the root idea file
   - create or update `13.1 Concepts` with a link to the concept artifact
   - maintain a complete concept table whose concept names link to their unique
-    explicit anchors in the concept artifact
-  - ensure the concept artifact links back to the explicit root idea anchor
+    visible Markdown headings in the concept artifact
+  - ensure the concept artifact links back to the root idea file without a fragment
   - synchronize the table when concepts are added, removed, renamed, or revised
 - template:
   - `.double/templates/machine-of-ideas/concept-template.md`
@@ -631,10 +631,10 @@ The agent can:
   - preserve and synchronize `13.1 Concepts`
   - create or update `13.2 Principles` with a link to the principle artifact
   - maintain a complete principle table whose principle names link to their
-    unique explicit anchors in the principle artifact
+    unique visible Markdown headings in the principle artifact
   - link every related concept in the principle table to its unique explicit
     anchor in the concept artifact
-  - ensure the principle artifact links back to the explicit root idea anchor
+  - ensure the principle artifact links back to the root idea file without a fragment
   - synchronize the table when principles or their concept relations change
 - template:
   - `.double/templates/machine-of-ideas/principle-template.md`
@@ -663,7 +663,7 @@ The agent can:
   - `status`
   - `interaction-language`
   - `artifact-language`
-- stable-anchor: explicit HTML anchor matching frontmatter `id`
+- document-link: relative filename without a fragment; keep `id` in frontmatter
 - required-for:
   - `02-concept-extraction`
 
@@ -675,7 +675,7 @@ The agent can:
   - `status`
   - `interaction-language`
   - `artifact-language`
-- stable-anchor: explicit HTML anchor matching frontmatter `id`
+- document-link: relative filename without a fragment; keep `id` in frontmatter
 - status-source: frontmatter only; do not create a `Maturity Level` section
 
 ### root-idea-artifact
@@ -686,7 +686,7 @@ The agent can:
   - `status`
   - `interaction-language`
   - `artifact-language`
-- stable-anchor: explicit HTML anchor matching frontmatter `id`
+- document-link: relative filename without a fragment; keep `id` in frontmatter
 - may include:
   - relevant sub-ideas as source material
 - required-for:
@@ -706,9 +706,9 @@ The agent can:
 - root-idea-index:
   - concept artifact link
   - complete concept table with links to unique explicit concept anchors
-- backlink: root idea explicit anchor matching the root idea frontmatter `id`
+- backlink: root idea file (without a fragment)
 - stable-units:
-  - every concept id has one matching unique explicit HTML anchor
+  - every concept has a unique readable heading and a separate stable ID
 - source-scope:
   - root idea artifact
   - relevant sub-ideas that belong to the same project
@@ -728,10 +728,10 @@ The agent can:
 - root-idea-index:
   - principle artifact link
   - complete principle table with links to unique explicit principle anchors
-  - related concept links targeting unique explicit anchors in the concept artifact
-- backlink: root idea explicit anchor matching the root idea frontmatter `id`
+  - related concept links targeting unique visible Markdown headings in the concept artifact
+- backlink: root idea file (without a fragment)
 - stable-units:
-  - every principle id has one matching unique explicit HTML anchor
+  - every principle has a unique readable heading and a separate stable ID
 - source-scope:
   - root idea artifact
   - concept artifact formed for the root idea

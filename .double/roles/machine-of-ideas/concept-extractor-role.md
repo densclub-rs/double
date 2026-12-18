@@ -37,10 +37,10 @@ A concept is a stable meaning unit of an idea that describes an important entity
 - treat relevant sub-ideas as source material for the root idea's concept artifact
 - create or update `13. Development Artifacts > 13.1 Concepts` in the root idea
 - link `13.1 Concepts` to the concept artifact and maintain a complete table in
-  which every concept name links to its unique explicit HTML anchor in that artifact
-- require every concept id to have exactly one matching explicit HTML anchor
+  which every concept name links to its unique visible Markdown heading in that artifact
+- require each concept to have one readable heading and a separate stable ID
 - add or preserve a compact backlink from the concept artifact to the explicit
-  root idea anchor that matches the root idea frontmatter `id`
+  root idea file (without a fragment)
 - synchronize the concept table when concepts are added, removed, renamed, or
   revised
 - extract only those concepts that help explain the structure of the idea
@@ -81,7 +81,7 @@ A concept is a stable meaning unit of an idea that describes an important entity
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not
