@@ -34,7 +34,7 @@ if [ "$operation" = publish ]; then
   [ "${VALIDATED_COMMIT:-}" = "$commit" ] && [ "$(git rev-parse HEAD)" = "$commit" ] || { echo 'Validated commit mismatch' >&2; exit 1; }
   command -v gh >/dev/null
 fi
-out="dist/$tag"
+out=".dist/$tag"
 mkdir -p "$out"
 git show "$commit:scripts/double-installer.sh" > "$out/double-installer.sh"
 bash -n "$out/double-installer.sh"
@@ -60,6 +60,6 @@ if printf '%s\n' "$releases" | grep -Fx -- "$tag" >/dev/null; then
 fi
 flags=(--verify-tag --latest=false)
 case "$tag" in *-rc|*-dev) flags+=(--prerelease) ;; esac
-python3 scripts/double-installer-notes.py --tag "$tag" --repository "$repo" --directory dist
+python3 scripts/double-installer-notes.py --tag "$tag" --repository "$repo" --directory .dist
 gh release create "$tag" "$out/double-installer.sh" "$out/SHA256SUMS.txt" \
-  --title "$tag" --notes-file dist/release-notes.md "${flags[@]}"
+  --title "$tag" --notes-file .dist/release-notes.md "${flags[@]}"

@@ -144,7 +144,7 @@ The existing deliverables are the packaging/publication program
 its shared rules [`release_common.py`](../../../scripts/double-release/release_common.py),
 and the [packaging](../../../tests/double-release/test_package.py) and
 [publication](../../../tests/double-release/test_publication.py) tests.
-Package outputs are a machine archive and `SHA256SUMS.txt` under `dist/`.
+Package outputs are a machine archive and `SHA256SUMS.txt` under `.dist/`.
 
 ### Input Conditions
 

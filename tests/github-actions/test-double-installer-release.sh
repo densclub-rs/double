@@ -29,14 +29,14 @@ PY
   git commit -qm "fixture $tag"
   git tag -a "$tag" -m "Double Installer fixture release"
   bash scripts/double-installer-release.sh package --tag "$tag"
-  cmp scripts/double-installer.sh "dist/$tag/double-installer.sh"
-  test "$(bash "dist/$tag/double-installer.sh" --version)" = "double-installer ${tag#double-installer-}"
-  test ! -e "dist/$tag/INSTALL.md"
-  bash "dist/$tag/double-installer.sh" --help > "$fixture/help.txt"
+  cmp scripts/double-installer.sh ".dist/$tag/double-installer.sh"
+  test "$(bash ".dist/$tag/double-installer.sh" --version)" = "double-installer ${tag#double-installer-}"
+  test ! -e ".dist/$tag/INSTALL.md"
+  bash ".dist/$tag/double-installer.sh" --help > "$fixture/help.txt"
   grep -F 'https://github.com/densclub-rs/double/blob/' "$fixture/help.txt" >/dev/null
   grep -F '/knowledge/double-installer/double-installer.md' "$fixture/help.txt" >/dev/null
-  test "$(find "dist/$tag" -type f | wc -l | tr -d ' ')" = 2
-  (cd "dist/$tag"; if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS.txt; else shasum -a 256 -c SHA256SUMS.txt; fi)
+  test "$(find ".dist/$tag" -type f | wc -l | tr -d ' ')" = 2
+  (cd ".dist/$tag"; if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS.txt; else shasum -a 256 -c SHA256SUMS.txt; fi)
 done
 commit=$(git rev-parse HEAD)
 # An incorrect version must not be packaged under a misleading tag.
@@ -49,14 +49,14 @@ grep -F 'Installer version does not match release tag' "$fixture/mismatch.log" >
 printf '\n# uncommitted change\n' >> scripts/double-installer.sh
 bash scripts/double-installer-release.sh package --tag double-installer-0.1.0-rc
 git show "$commit:scripts/double-installer.sh" > expected.sh
-cmp expected.sh dist/double-installer-0.1.0-rc/double-installer.sh
+cmp expected.sh .dist/double-installer-0.1.0-rc/double-installer.sh
 # Reproduce Windows checkout conversion while retaining exact published bytes.
 git -c core.autocrlf=true checkout-index -f --prefix="$fixture/crlf/" -- scripts/double-installer.sh
 if cmp -s "$fixture/crlf/scripts/double-installer.sh" expected.sh; then
   echo 'Expected CRLF checkout fixture' >&2; exit 1
 fi
 git show "$commit:scripts/double-installer.sh" > "$fixture/blob.sh"
-cmp "$fixture/blob.sh" dist/double-installer-0.1.0-rc/double-installer.sh
+cmp "$fixture/blob.sh" .dist/double-installer-0.1.0-rc/double-installer.sh
 reject() { if "$@" > "$fixture/rejected.log" 2>&1; then cat "$fixture/rejected.log"; echo 'Expected failure' >&2; exit 1; fi; }
 # Resolver modes and guards are exercised offline against fixture tags.
 resolve() {
@@ -99,7 +99,7 @@ grep -Fx -- --prerelease "$FAKE_GH_LOG"
 grep -Fx -- --verify-tag "$FAKE_GH_LOG"
 grep -Fx -- --latest=false "$FAKE_GH_LOG"
 if grep -F 'INSTALL.md' "$FAKE_GH_LOG"; then exit 1; fi
-grep -F "blob/$commit/knowledge/double-installer/double-installer.md" dist/release-notes.md
+grep -F "blob/$commit/knowledge/double-installer/double-installer.md" .dist/release-notes.md
 git show "$commit:scripts/double-installer.sh" > scripts/double-installer.sh
 git checkout -q --detach double-installer-0.1.0
 VALIDATED_COMMIT=$(git rev-parse HEAD) bash scripts/double-installer-release.sh publish --tag double-installer-0.1.0

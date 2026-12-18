@@ -559,7 +559,7 @@ readiness checks still apply.
    `--release-tag <tag>`. Inspect the archive/checksum outputs and compare the
    archive inventory to the complete expected machine inventory. Warnings,
    skipped files, no package, or a missing candidate check are not successful
-   release validation. Keep generated `dist/` outputs out of the release
+   release validation. Keep generated `.dist/` outputs out of the release
    commit unless separately required by an approved plan.
 
 ### Telegram Preview and Final Approval
