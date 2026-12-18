@@ -134,8 +134,8 @@ Index links may select a grouped layout such as
 `.double-rules/<machine>/<machine>-version.md`; resolution uses the artifact id
 and link rather than requiring a directory with the same name as the file.
 
-Output is `dist/double-<machine>-<version>-local.tar.gz` and
-`dist/SHA256SUMS.txt`. Repeating the command replaces the same archive;
+Output is `.dist/double-<machine>-<version>-local.tar.gz` and
+`.dist/SHA256SUMS.txt`. Repeating the command replaces the same archive;
 the checksum file describes the latest package.
 
 #### Package a Git tag and publish

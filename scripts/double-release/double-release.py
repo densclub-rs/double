@@ -141,7 +141,7 @@ def package(tag, machine):
     if not selected:
         warning(f"No {STATUSES.get(kind, 'local')} files matched machine '{machine}'; no package or GitHub Release was created.")
         return None
-    directory = Path('dist')
+    directory = Path('.dist')
     directory.mkdir(exist_ok=True)
     archive = directory / f'double-{tag or f"{machine}-{version}-local"}.tar.gz'
     with tarfile.open(archive, 'w:gz') as stream:
@@ -152,7 +152,7 @@ def package(tag, machine):
             stream.addfile(info, io.BytesIO(content))
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (directory / 'SHA256SUMS.txt').write_text(f'{digest}  {archive.name}\n', encoding='utf-8')
-    print(f'Created package: {archive}\nCreated checksums: dist/SHA256SUMS.txt')
+    print(f'Created package: {archive}\nCreated checksums: .dist/SHA256SUMS.txt')
     return archive, kind
 
 
@@ -172,7 +172,7 @@ def publish(tag, archive, kind):
         warning('Approved release notes are unavailable; publication stopped.')
         return
     if gh('view', tag).returncode == 0:
-        if gh('upload', tag, archive, 'dist/SHA256SUMS.txt', '--clobber').returncode:
+        if gh('upload', tag, archive, '.dist/SHA256SUMS.txt', '--clobber').returncode:
             warning(f'GitHub Release upload failed for {tag}.')
             return
         if notes and gh('edit', tag, '--notes-file', notes).returncode:
@@ -181,7 +181,7 @@ def publish(tag, archive, kind):
         flags = ['--prerelease'] if kind in ('dev', 'rc') else []
         if notes:
             flags += ['--notes-file', notes]
-        if gh('create', tag, archive, 'dist/SHA256SUMS.txt', '--title', f'double-{tag}', *flags).returncode:
+        if gh('create', tag, archive, '.dist/SHA256SUMS.txt', '--title', f'double-{tag}', *flags).returncode:
             warning(f'GitHub Release creation failed for {tag}.')
             return
     result = gh('view', tag, '--json', 'url,isDraft', '--jq', 'select(.isDraft == false) | .url')

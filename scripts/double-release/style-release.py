@@ -75,7 +75,7 @@ def publish(version, archive, checksum):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', default='.')
-    parser.add_argument('--output', default='dist/styles')
+    parser.add_argument('--output', default='.dist/styles')
     parser.add_argument('--publish', action='store_true')
     args = parser.parse_args()
     try:

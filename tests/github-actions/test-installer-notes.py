@@ -27,13 +27,13 @@ class InstallerNotes(unittest.TestCase):
             command = ['python3', str(ROOT / 'scripts/double-installer-notes.py'), '--tag',
                        'double-installer-0.1.6-rc', '--repository', 'fixture/repo']
             subprocess.run(command, cwd=tmp, env=env, check=True)
-            message = (root / 'dist/telegram-message.html').read_text()
+            message = (root / '.dist/telegram-message.html').read_text()
             self.assertTrue(message.startswith(html.escape(annotation)))
             self.assertIn(git('rev-parse', 'HEAD'), message)
             action = (root / 'output').read_text().split('message<<')[1].split('\n', 1)[1].rsplit('\n', 2)[0]
             self.assertEqual(html.unescape(action), message.replace('{', '&#123;').replace('}', '&#125;'))
             subprocess.run(command, cwd=tmp, env=env, check=True)
-            self.assertEqual(message, (root / 'dist/telegram-message.html').read_text())
+            self.assertEqual(message, (root / '.dist/telegram-message.html').read_text())
             git('tag', 'double-installer-0.1.7-rc')
             command[3] = 'double-installer-0.1.7-rc'
             result = subprocess.run(command, cwd=tmp, env=env, capture_output=True)

@@ -105,8 +105,9 @@ jobs:
           name: machine-release-validation-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             test-results/release.xml
-            dist/*.tar.gz
-            dist/SHA256SUMS.txt
+            .dist/*.tar.gz
+            .dist/SHA256SUMS.txt
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
 
@@ -125,7 +126,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
           GH_TOKEN: ${{ github.token }}
           VALIDATED_COMMIT: ${{ needs.candidate.outputs.commit }}
-          RELEASE_NOTES_FILE: dist/release-notes.md
+          RELEASE_NOTES_FILE: .dist/release-notes.md
         run: python3 .release-tools/scripts/double-release/double-release.py publish --tag "$RELEASE_TAG"
 
   telegram:

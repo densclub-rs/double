@@ -38,7 +38,7 @@ class LibraryReleaseTests(unittest.TestCase):
         self.folder = write_library(self.root)
 
     def package(self):
-        return release.package(self.root, self.root / 'dist')
+        return release.package(self.root, self.root / '.dist')
 
     def test_deterministic_archive_contains_only_manifested_official_files(self):
         (self.folder / 'custom').mkdir()

@@ -275,7 +275,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag', required=True)
     parser.add_argument('--repository', required=True)
-    parser.add_argument('--directory', default='dist')
+    parser.add_argument('--directory', default='.dist')
     args = parser.parse_args()
     _, _, kind = parse(args.tag)
     entry = approved_changelog(args.tag)

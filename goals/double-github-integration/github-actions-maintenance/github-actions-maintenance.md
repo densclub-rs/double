@@ -178,7 +178,7 @@ with the required evidence and approved release text.
     Reject missing, invalid, broken, conflicting or external-only sources and
     tag/version mismatch. Version mismatch is no longer the only failure case.
   - Add the verified version to distribution copies without modifying source
-    files; produce the archive and `dist/SHA256SUMS.txt` with matching SHA-256.
+    files; produce the archive and `.dist/SHA256SUMS.txt` with matching SHA-256.
   - Local `package --machine` uses current working files, including untracked
     files and all statuses, and a valid local version. It is not tagged-release
     evidence and must never publish.

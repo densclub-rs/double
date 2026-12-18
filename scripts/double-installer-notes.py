@@ -24,7 +24,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag', required=True)
     parser.add_argument('--repository', required=True)
-    parser.add_argument('--directory', default='dist')
+    parser.add_argument('--directory', default='.dist')
     args = parser.parse_args()
     if not re.fullmatch(r'double-installer-\d+\.\d+\.\d+(?:-(?:rc|dev))?', args.tag):
         raise ValueError('Invalid installer tag')
