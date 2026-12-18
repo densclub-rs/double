@@ -16,7 +16,7 @@ derived-from:
 
 # Template: Mini-Idea Artifact
 
-Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 Use this template when the user says they are working on a `mini-idea` or `sub-idea`.
 
@@ -40,8 +40,6 @@ derived-from:
   - <parent-idea-or-conversation>
 ---
 
-<a id="<mini-idea-artifact-id>"></a>
-
 # Mini-Idea: <Short title>
 
 ## 1. Summary
@@ -51,7 +49,7 @@ State how it relates to the parent idea.
 
 ## 2. Main Idea Context
 
-- Main idea: [`<parent-idea-id>`](<parent-idea-artifact-path>#<parent-idea-id>)
+- Main idea: [`<parent-idea-id>`](<parent-idea-artifact-path>)
 - What part of the main idea does this mini-idea clarify, extend, or correct?
 - Why does it still belong inside the main idea?
 

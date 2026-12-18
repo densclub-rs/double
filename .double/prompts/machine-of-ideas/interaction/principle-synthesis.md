@@ -34,8 +34,8 @@ By default, I will publish it next to the root idea as
 `<root-idea-id>-principles.md`. The root idea will remain the central navigation
 index: I will preserve its concept table and create or update
 `13.2 Principles` with a link to the artifact and a complete principle table.
-Every principle will link to its unique explicit anchor, and its related
-concepts will link to their unique explicit anchors in the concept artifact.
+Every principle will link to its unique visible Markdown heading, and its related
+concepts will link to their unique visible Markdown headings in the concept artifact.
 The principle artifact will link back to the root idea's explicit `idea-id`
 anchor. Relevant sub-ideas may be used as source material for that root
 principle artifact.
@@ -78,7 +78,7 @@ and existing user choices; defaults and tool acknowledgements are not consent.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

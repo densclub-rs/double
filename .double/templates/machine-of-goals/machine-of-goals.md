@@ -3,7 +3,7 @@ double-repository: https://github.com/densclub-rs/double
 style: double
 submodule: machine-of-goals
 mindmap-plugin: basic
-status: release-candidate
+status: stable
 ---
 
 # [Machine of Goals](../../workflows/machine-of-goals/machine-of-goals.md)
@@ -30,7 +30,7 @@ frontmatter `template-id`.
 `plan-model-template` defines the editable `plan.md` by default. Every plan
 has only `id`, a generated short human-readable word derived from the plan's
 context: jointly express its subject, core meaning and goal in a single word.
-Always write it in frontmatter and use it as the root anchor. Revisions and
+Always write it in frontmatter and link the whole file without a fragment. Revisions and
 frozen copies retain this `id`; exact paths, revisions/versions and digests
 identify copies. Parallel variants use `plan-<id>.md`; author variants use
 `plan<owner_id>.md`, without a hyphen after `plan`. Other artifacts may reference
@@ -44,6 +44,6 @@ workflow's preservation decision. Documentary evidence is requested first;
 explicit user statements are an identified fallback when unavailable.
 A collapsed skill/action creates no Machine of Goals execution records when
 invoked. See the
-[execution rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#model-and-realization-execution-rule)
-and [execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+[execution rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)
+and [execution boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).
 Existing goal migration is a separate authorized operation.

@@ -22,8 +22,6 @@ derived-from:
   - Markdown values interpretation contract continued on 2026-11-05
 ---
 
-<a id="machine-of-knowledge-version"></a>
-
 # Machine of Knowledge Version
 
 ## Description
@@ -33,4 +31,4 @@ project.
 
 ## Value
 
-`0.0.9`
+`0.0.10`

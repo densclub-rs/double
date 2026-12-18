@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-realization-agent
 kind: agent
-status: release-candidate
+status: stable
 role: plan-realization-role
 workflow: machine-of-goals-workflow
 interaction-language: en
@@ -24,7 +24,7 @@ derived-from:
 
 ## Manual and Interactive Route
 
-Use the canonical [Model and Realization Execution Rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#model-and-realization-execution-rule)
+Use the canonical [Model and Realization Execution Rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)
 for this route. It selects the lightweight model/realization/stage templates
 and governs steps 03–06 as applicable. Existing authorization, language,
 structured-choice, stop-point, and continuation rules remain binding.
@@ -105,7 +105,7 @@ execution records or rewrite historical acceptance as a side effect.
 
 ## Stage Subdivision
 
-Follow [Stage Subdivision During Execution](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#stage-subdivision-rule) for any stage, preserving its identity and the same realization.
+Follow [Stage Subdivision During Execution](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Stage%20Subdivision%20During%20Execution) for any stage, preserving its identity and the same realization.
 Keep the parent's record and prior evidence, append its subdivision/revision
 note and synchronize child rows in the existing map. Use the same directory,
 normalize dotted IDs only for anchors/filenames and link each child record to
@@ -117,7 +117,7 @@ condition-specific checks and validate each child before the next transition.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

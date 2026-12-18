@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: plan-model-template
 kind: template
-status: release-candidate
+status: stable
 workflow-stage: plan-synthesis
 interaction-language: en
 artifact-language: en
@@ -15,7 +15,7 @@ derived-from:
 
 # Template: Plan (Planning)
 
-Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 ## Model Contract
 
@@ -36,15 +36,15 @@ Set the generated artifact’s `status` to the maturity reached by its goal, fol
   writing; regenerate on collision by choosing another word derived from the
   plan's context that still combines all three concepts, never adding digits.
   Keep this sole plan ID across revisions and frozen execution copies.
-  Each independent new plan receives its own ID. The root anchor equals `id`.
+  Each independent new plan receives its own ID. Link the whole plan by filename.
   Do not add a duplicate `plan-id` field to a plan; neither a filename nor
   `owner-id` replaces the mandatory `id`.
 - Step 03 creates an editable ordinary plan as `<goal-directory>/plan.md`,
-  with its generated word as `id` and root anchor. An independent parallel variant
-  uses `plan-<id>.md` and the same word as its ID/anchor. Check ID/filename
+  with its generated word as `id`. An independent parallel variant
+  uses `plan-<id>.md` and the same word as its ID. Check ID/filename
   collisions before creating the variant.
 - An author's own variant uses `plan<owner_id>.md`, `owner-id: <owner_id>` and
-  its own generated word as `id` and root anchor. Use the actual author's safe ID,
+  its own generated word as `id`. Use the actual author's safe ID,
   without a hyphen after `plan`; do not infer it from the goal owner. Omit the
   optional `owner-id` when it does not apply; `id` is always required.
   Do not invent combined suffixes.
@@ -68,7 +68,7 @@ Set the generated artifact’s `status` to the maturity reached by its goal, fol
   the new content before executing it. Approval alone creates no execution files.
 - At authorized step 05 start, create the realization linked to the approved
   main plan; do not create a local copy. Before an incompatible change, follow the workflow's preservation decision rule.
-- Stages have stable IDs (`S01`), anchors (`stage-s01`) and short English names.
+- Stages have stable IDs (`S01`), short English names and links to their full headings.
   Immediately after each stage heading, provide a short description of its
   purpose and intended result, without a separate heading or technical slug.
 - Infer each stage's expected frequency from its purpose and transitions:
@@ -96,7 +96,7 @@ Set the generated artifact’s `status` to the maturity reached by its goal, fol
 
 ## Substage Structure
 
-Apply the workflow's [Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#stage-subdivision-rule)
+Apply the workflow's [Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Stage%20Subdivision%20During%20Execution)
 for any stage. Keep its row and show its children immediately below it:
 
 ```md
@@ -105,17 +105,15 @@ Type: 🔹 occasional (few passages); ♾️ recurring (many passages). Qualitat
 
 | Stage | Type | Input | Output | Next |
 | --- | --- | --- | --- | --- |
-| 📦 [<parent-stage-id>: <parent-name>](#stage-<normalized-parent-id>) | 🔹 | <parent-input> | <parent-output> | <external-transition> |
-| ↳ 🧩 [<parent-stage-id>.1: <child-name>](#stage-<normalized-parent-id>-1) | 🔹 | <child-input> | <child-output> | <explicit-transition> |
-| ↳ 🧩 [<parent-stage-id>.2: <child-name>](#stage-<normalized-parent-id>-2) | 🔹 | <child-input> | <child-output> | <parent-verification> |
+| 📦 [<parent-stage-id>: <parent-name>](#<parent-stage-id>:%20<parent-name>) | 🔹 | <parent-input> | <parent-output> | <external-transition> |
+| ↳ 🧩 [<parent-stage-id>.1: <child-name>](#<parent-stage-id>.1:%20<child-name>) | 🔹 | <child-input> | <child-output> | <explicit-transition> |
+| ↳ 🧩 [<parent-stage-id>.2: <child-name>](#<parent-stage-id>.2:%20<child-name>) | 🔹 | <child-input> | <child-output> | <parent-verification> |
 ```
 
 The parent keeps its own conditions, actions and transitions. Append each child
 inside the parent's stage block, not as another top-level stage:
 
 ```md
-<a id="stage-<normalized-substage-id>"></a>
-
 ### <substage-id>: <Short English Name>
 
 <short-purpose-and-intended-result>
@@ -142,7 +140,7 @@ inside the parent's stage block, not as another top-level stage:
 ```
 
 Generate each substage ID from its actual parent ID and next unused child
-number. Normalize dots to hyphens only for lowercase anchors and filenames;
+number. Normalize dots to hyphens only for filenames;
 conditions and metadata retain dotted IDs. Use structural icons in the table,
 never progress markers. Repeat the nesting rule for deeper refinement, using
 bold condition labels if headings would exceed level six. Parent acceptance
@@ -169,11 +167,9 @@ derived-from:
   - <goal-artifact-path>
 ---
 
-<a id="<id>"></a>
-
 # Plan: <Goal Title> / <Branch>
 
-Goal: [<goal-title>](./<goal-id>.md#<goal-id>)
+Goal: [<goal-title>](./<goal-id>.md)
 
 ## Conditions
 
@@ -201,10 +197,8 @@ Legend: 🔹 occasional (few passages); ♾️ recurring (many passages). Qualit
 
 | Stage | Type | Input | Output | Next |
 | --- | --- | --- | --- | --- |
-| [S01: Prepare Documents](#stage-s01) | 🔹 | <required-state> | <expected-state> | [S02](#stage-s02) |
-| [S02: Submit Application](#stage-s02) | ♾️ | <required-state> | <expected-state> | <stage-link-or-end> |
-
-<a id="stage-<stage-id-lowercase>"></a>
+| [S01: Prepare Documents](#S01:%20Prepare%20Documents) | 🔹 | <required-state> | <expected-state> | [S02](#S02:%20Submit%20Application) |
+| [S02: Submit Application](#S02:%20Submit%20Application) | ♾️ | <required-state> | <expected-state> | <stage-link-or-end> |
 
 ## <Stage ID>: <Short English Name>
 
@@ -235,12 +229,12 @@ Legend: 🔹 occasional (few passages); ♾️ recurring (many passages). Qualit
 ````
 
 The shape above is the default `plan.md`. For `plan-<id>.md` or
-`plan<owner_id>.md`, use the plan's generated `id` as its root anchor and
+`plan<owner_id>.md`, retain the plan's generated `id` in frontmatter and
 adapt optional `owner-id` and actual goal-table links under the contract above.
 Retain the same `id` and logical branch across revisions. Every review,
 realization plan reference identifies the actual
 selected file and anchor, rather than assuming every variant uses `plan.md`.
 
-Repeat stage blocks for actual stages with matching IDs and anchors.
+Repeat stage blocks for actual stages with unique readable headings and matching overview links.
 The sample map rows are examples. Add path/subgoal links in context only when
 needed. A model change never rewrites a plan or facts of an earlier realization.

@@ -19,8 +19,6 @@ derived-from:
   - git history and local annotated machine tags inspected on 2026-10-28
 ---
 
-<a id="double-agent-changelog"></a>
-
 # double-agent Changelog
 
 ## Description
@@ -28,6 +26,10 @@ derived-from:
 Changes recorded for the `double-agent` module.
 
 ## Value
+
+### 0.0.19 — 2026-12-18
+
+- Require one readable Markdown heading per section and verify incoming links after a rename. Leave HTML anchors and legacy URL aliases to site publication.
 
 ### 0.0.18 — 2026-12-04
 

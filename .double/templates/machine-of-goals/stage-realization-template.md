@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: stage-realization-template
 kind: template
-status: release-candidate
+status: stable
 workflow-stage: plan-realization
 interaction-language: en
 artifact-language: en
@@ -17,7 +17,7 @@ derived-from:
 
 # Template: Stage Realization
 
-Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 ## Scope
 
@@ -41,7 +41,7 @@ or a clearly attributed user statement; keep 🟡 until all outputs are accepted
 ## Substage Records
 
 Use this same template for a substage, under the workflow's
-[Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#stage-subdivision-rule).
+[Stage Subdivision During Execution](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Stage%20Subdivision%20During%20Execution).
 Keep the dotted `<substage-id>` as `stage-id` and in condition IDs; replace dots
 with hyphens in lowercase filenames and plan anchors. Keep the same
 `realization-id` and directory. In the body add a contextual Parent stage link
@@ -130,11 +130,9 @@ source-plan-artifact: <originating-plan-path-when-inherited>
 inherited-from: <originating-realization-id-or-null>
 ---
 
-<a id="<stage-record-id>"></a>
-
 # <Stage ID>: <Short English Name>
 
-Plan stage: [<stage-id>](../../plan.md#stage-<stage-id-lowercase>)
+Plan stage: [<stage-id>](../../plan.md#<stage-id>:%20<name>)
 
 ## Input State
 

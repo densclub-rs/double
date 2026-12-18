@@ -174,7 +174,7 @@ steps with explicit approval for every step.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../workflows/double-agent/double-agent-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../workflows/double-agent/double-agent-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

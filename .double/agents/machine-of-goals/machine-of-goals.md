@@ -2,7 +2,7 @@
 style: double
 submodule: machine-of-goals
 mindmap-plugin: basic
-status: release-candidate
+status: stable
 derived-from:
   - ../../workflows/machine-of-goals/machine-of-goals-workflow.md
 ---
@@ -52,7 +52,7 @@ work, imports or exports material, or changes goal or plan execution state.
 
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the

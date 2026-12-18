@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: goal-formulation-role
 kind: role
-status: release-candidate
+status: stable
 derived-from:
   - ../../workflows/machine-of-goals/machine-of-goals-workflow.md
   - ../../../ideas/machine-of-goals/machine-of-goals-principles.md
@@ -63,7 +63,7 @@ choosing a path, plan, implementation, or automation strategy.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

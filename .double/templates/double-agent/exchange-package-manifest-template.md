@@ -28,7 +28,7 @@ brief informational output. The optional `package.public-url` supplies the
 public home-page link; omit the line when absent, and do not invent a URL or
 substitute a Git remote. These existing fields require no schema change.
 
-Follow [Shell Package Informational Entry](../../workflows/double-agent/exchange-package-workflow.md#shell-package-informational-entry):
+Follow [Shell Package Informational Entry](../../workflows/double-agent/exchange-package-workflow.md#Shell%20Package%20Informational%20Entry):
 no arguments and `--help` show the same GNU-style brief help on stdout and exit
 0, including actual supported next actions; `--version` shows the actual package
 identity/version and exits 0. Metadata is literal text. These paths perform no

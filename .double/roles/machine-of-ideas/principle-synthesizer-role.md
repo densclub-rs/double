@@ -38,12 +38,12 @@ A principle is a stable normative ground derived from an idea and its conceptual
 - preserve and synchronize `13.1 Concepts` in the root idea
 - create or update `13. Development Artifacts > 13.2 Principles` in the root idea
 - link `13.2 Principles` to the principle artifact and maintain a complete table
-  in which every principle name links to its unique explicit HTML anchor in that artifact
-- require every principle id to have exactly one matching explicit HTML anchor
+  in which every principle name links to its unique visible Markdown heading in that artifact
+- require each principle to have one readable heading and a separate stable ID
 - link every related concept in the principle table to its unique explicit HTML
   anchor in the concept artifact
 - add or preserve a compact backlink from the principle artifact to the explicit
-  root idea anchor that matches the root idea frontmatter `id`
+  root idea file (without a fragment)
 - synchronize the principle table when principles or their concept relations
   change
 - formulate principles as stable normative grounds
@@ -85,7 +85,7 @@ A principle is a stable normative ground derived from an idea and its conceptual
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

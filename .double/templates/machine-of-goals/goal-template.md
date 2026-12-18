@@ -4,7 +4,7 @@ style: double
 submodule: machine-of-goals
 id: goal-template
 kind: template
-status: release-candidate
+status: stable
 workflow-stage: goal-formulation
 interaction-language: en
 artifact-language: en
@@ -15,7 +15,7 @@ derived-from:
 
 # Template: Goal
 
-Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
@@ -35,8 +35,6 @@ derived-from:
   - <source-conversation-or-artifact>
 ---
 
-<a id="<goal-id>"></a>
-
 # Goal: <Goal Title>
 
 Artifact naming rule: the main goal artifact uses the same base name as the
@@ -46,7 +44,7 @@ goal directory.
 
 A short description of the goal as a desired verifiable state.
 
-When linked to a parent goal: Parent goal: [<parent-goal-title>](../<parent-goal-id>.md#<parent-goal-id>)
+When linked to a parent goal: Parent goal: [<parent-goal-title>](../<parent-goal-id>.md)
 
 ## 2. Subject of the Goal
 
@@ -120,22 +118,22 @@ Describe the state that should exist after successful realization.
 
 ## 11. Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#<goal-id>-path-options)
+Possible paths: [Path options](./path-options.md)
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| <default-branch> | <positive-integer> | [<plan-title>](./plan.md#<plan-id>) |
+| <default-branch> | <positive-integer> | [<plan-title>](./plan.md) |
 
 | Started | Plan | Realization |
 | --- | --- | --- |
-| <actual-start-with-timezone> | [Plan](./plan.md#<plan-id>) | [<realization-label>](./_realizations/<YYYY-MM-DDTHH-mm-ss>/realization.md#<realization-id>) |
+| <actual-start-with-timezone> | [Plan](./plan.md) | [<realization-label>](./_realizations/<YYYY-MM-DDTHH-mm-ss>/realization.md) |
 
 ### Available Automatic Realizations
 
 #### <existing-mechanism-label>
 
 - Mechanism: [<label>](<existing-mechanism-path>)
-- Plan and assessed revision: [<plan-title>](./plan.md#<plan-id>), <revision>
+- Plan and assessed revision: [<plan-title>](./plan.md), <revision>
 - Coverage: <specific-stages-transitions-or-operations>
 - Boundaries and manual remainder: <uncovered-work-and-compatibility-limits>
 - Usage, inputs and dependencies: [<instructions>](<existing-instructions-path>)
@@ -148,7 +146,7 @@ Possible paths: [Path options](./path-options.md#<goal-id>-path-options)
 
 | Plan | Type | Realization | Documentation |
 | --- | --- | --- | --- |
-| [<plan-title>](./plan.md#<plan-id>) | <Manual\|Automatic> | [<label>](<existing-realization-path>) | [<label>](<existing-documentation-path>) or — |
+| [<plan-title>](./plan.md) | <Manual\|Automatic> | [<label>](<existing-realization-path>) | [<label>](<existing-documentation-path>) or — |
 
 ```
 
@@ -158,11 +156,11 @@ The plan table records every actual plan's `id`, branch, review revision and
 file/anchor. The ordinary editable filename is `plan.md`.
 Every plan has `id` as its sole plan identifier in frontmatter, generated as one short
 human-readable word derived from the plan's context: jointly express its
-subject, core meaning and goal in a single word. The root anchor equals `id`.
+subject, core meaning and goal in a single word. Link the whole plan by filename.
 The sample row links ordinary `plan.md#<plan-id>`; include it only when that file
 exists, substituting the actual plan's `id`. Parallel variants use `plan-<id>.md`;
 author variants use `plan<owner_id>.md`, without a hyphen after `plan`. Each plan
-uses its own generated word as its root anchor regardless of filename. A goal
+uses its own generated word as its ID regardless of filename. A goal
 may start with parallel variants and have no ordinary plan. Preserve every
 actual row/file; ordinary revisions keep the same `id`, branch and filename.
 Do not add hypothetical rows or infer a new file from branch metadata.

@@ -129,7 +129,7 @@ explicitly select one.
    offer to start it separately if there is no match.
 2. Identify the shared integration destination and base revision. Resume
    the participant's selected session or prepare a new isolated working
-   copy using [Location of new working copies](#location-of-new-working-copies).
+   copy using [Location of new working copies](#Location%20of%20new%20working%20copies).
    Record the work ID, session ID, participant, area of work, and
    base revision.
 3. Show visible activity and potential overlap before artifact editing.

@@ -1,6 +1,6 @@
 ---
 name: machine-of-goals
-status: release-candidate
+status: stable
 description: >
   Use this skill when the user wants to formulate, clarify, inspect, plan,
   realize, validate, import, export, split, or continue a goal through the
@@ -153,7 +153,7 @@ for every new plan and always write it in frontmatter. The word must be derived
 from the plan's context: jointly express its subject, core meaning and goal in
 a single word, distinguishing it from other variants. Use lowercase English
 letters only; on collision choose another word combining all three concepts.
-The plan has only `id`; its root anchor equals that value. Revisions and frozen
+The plan has only `id`; link the whole plan by filename. Revisions and frozen
 copies retain it, with exact paths, revisions/versions and digests identifying
 copies. `plan-id` in a referencing artifact points to this plan `id`; it is not
 an additional identity field on the plan. Independent parallel variants use
@@ -182,7 +182,7 @@ only with separate explicit consent. New realizations link the new main plan.
 A collapsed skill/action creates no Machine of Goals execution record when
 invoked; follow its applicable checks, permissions and stop points.
 Do not require executor files to finish review. See the canonical
-[all-mode boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+[all-mode boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).
 
 ## Structured User Choices
 
@@ -325,7 +325,7 @@ and never establish receiving-environment validity or invoke/create a mechanism.
 
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the
@@ -349,7 +349,7 @@ silently skip unusable sources and use the nearest usable scope.
 
 ## Style Entry
 
-After project-rule loading, follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol).
+After project-rule loading, follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol).
 Resolve the current role and mode and read the selected global style before
 substantive work, including each new task in an existing chat. This skill does
 not embed behavioral defaults; do not confuse document classification metadata

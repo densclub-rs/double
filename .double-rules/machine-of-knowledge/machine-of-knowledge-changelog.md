@@ -19,8 +19,6 @@ derived-from:
   - git history and local annotated machine tags inspected on 2026-10-28
 ---
 
-<a id="machine-of-knowledge-changelog"></a>
-
 # machine-of-knowledge Changelog
 
 ## Description
@@ -28,6 +26,10 @@ derived-from:
 Changes recorded for the `machine-of-knowledge` module.
 
 ## Value
+
+### 0.0.10 — 2026-12-18
+
+- Link to knowledge artifacts by filename and to sections by readable Markdown heading. Keep frontmatter IDs independent of navigation.
 
 ### 0.0.9 — 2026-11-23
 

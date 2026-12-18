@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: machine-of-goals-workflow
 kind: workflow
-status: release-candidate
+status: stable
 interaction-language: en
 artifact-language: en
 derived-from:
@@ -64,8 +64,6 @@ of Knowledge creates it when the first rule at that level is accepted. It uses
 and `machine-of-goals` headings with ordinary relative links; other machine-id
 headings may be used and unused headings omitted. No agent-specific entry files
 are required.
-
-<a id="style-application-protocol"></a>
 
 ## Style Application Protocol
 
@@ -357,8 +355,6 @@ steps, asks for a narrow answer only, or the current state is blocked and no
 meaningful workflow movement is available. In that case, the agent should say
 what information or decision would unblock the workflow.
 
-<a id="step-completion-handoff-rule"></a>
-
 ## Step Completion and Continuation
 
 After completing a workflow step or a plan stage, the responsible agent must
@@ -408,8 +404,6 @@ to continue to `<end>`. Export remains optional.
 The narrow-answer exceptions in Active Workflow Guidance apply to inspection
 or explanation requests, not to the handoff after an actually completed step
 or plan stage.
-
-<a id="structured-user-choice-rule"></a>
 
 ## Structured User Choices
 
@@ -467,8 +461,6 @@ The first draft assumes these cross-step modes. Draft contracts are defined in
 - `import`: adapt an existing goal, plan, or reusable analog into this context
 - `export`: package a goal, plan, runbook, specification, workflow, or checklist
 
-<a id="model-and-realization-execution-rule"></a>
-
 ## Model and Realization Execution Rule
 
 This rule governs documented manual and interactive realizations. Use
@@ -486,9 +478,9 @@ Existing user artifacts remain historical; do not silently convert them.
   retain this name. Technical kinds, template IDs, provenance and storage
   context express their different roles; do not rename the document `Plan Model`.
 - By default, keep the editable plan at `<goal-directory>/plan.md`. Its sole
-  identifier is the generated word in `id`, also used as the root anchor.
+  identifier is the generated word in `id`.
   Independent parallel variants use `plan-<id>.md`; an author's own variant
-  uses `plan<owner_id>.md`. Apply the [filename rule](#logical-plan-branches)
+  uses `plan<owner_id>.md`. Apply the [filename rule](#Logical%20Branches%20and%20Plan%20Filenames)
   when synthesizing each plan, including when discovery already identifies
   the need for parallel variants. Ordinary revisions retain file, `id` and branch.
   Always generate and record one short human-readable word as `id` in frontmatter
@@ -498,7 +490,7 @@ Existing user artifacts remain historical; do not silently convert them.
   `plan-revision` for review. A model revision is not an execution plan version.
   The actual SHA-256 digest identifies the exact reviewed file content;
   a name or revision alone cannot.
-- Stages have stable IDs such as `S01`, anchors such as `stage-s01`, and short
+- Stages have stable IDs such as `S01`, and short
   English names. Immediately below each stage heading, briefly describe its
   purpose and intended result; omit technical slugs from the plan. State required
   inputs, intended actions, expected
@@ -525,8 +517,6 @@ Existing user artifacts remain historical; do not silently convert them.
   remain deferred indefinitely without creating an execution plan or realization.
   Existing explicit sequence authorization remains valid only for its exact scope.
 
-<a id="plan-approval-presentation"></a>
-
 ### Plan Approval Presentation
 
 Apply this presentation rule to every execution mode. Link the actual current
@@ -535,7 +525,7 @@ Explain the selected path/entry and execution boundaries in ordinary language.
 The user approves the current file contents, not a hash or technical identifier.
 For example:
 
-> Do you approve the current contents of [Plan](<current-plan-link>), the selected path and execution boundaries?
+> Do you approve the current contents of `[Plan](./plan.md)`, the selected path and execution boundaries?
 
 Use the interaction language and existing Yes / No choice contract. Do not put
 a checksum in the question, its title, suggested answers or normal review
@@ -552,17 +542,15 @@ plan link and request renewed content approval. If the decision or baseline
 cannot be recovered, review the current linked contents again without asking
 the user to supply a checksum. This rule creates no extra approval artifact.
 
-<a id="logical-plan-branches"></a>
-
 ### Logical Branches and Plan Filenames
 
 Choose the editable plan's filename when synthesizing it:
 
 | Case | Filename | Identity |
 | --- | --- | --- |
-| Ordinary plan | `plan.md` | `id: <id>`, root anchor `<id>` |
-| Independent parallel variant for the same goal | `plan-<id>.md` | `id: <id>`, root anchor `<id>` |
-| An author's own variant | `plan<owner_id>.md` | `id: <id>`, root anchor `<id>`, `owner-id: <owner_id>` |
+| Ordinary plan | `plan.md` | `id: <id>` |
+| Independent parallel variant for the same goal | `plan-<id>.md` | `id: <id>` |
+| An author's own variant | `plan<owner_id>.md` | `id: <id>`, `owner-id: <owner_id>` |
 
 Generate one short human-readable word as `id` for every new plan, unique within
 the goal directory across all plan filenames. The word must be derived from
@@ -584,7 +572,7 @@ not the goal owner's ID by default; there is no hyphen between `plan` and
 `owner_id`. Do not overwrite another variant on a filename collision; resolve
 ownership/naming first. Do not invent a combined parallel/owner suffix convention.
 
-The plan has one identity field, `id`, and its root anchor equals that value.
+The plan has one identity field, `id`.
 Do not add `plan-id` or `plan_id` as another identity field on a plan.
 Preserved historical copies retain the source plan's id and root anchor.
 Their path and source revision identify their provenance. If the source lacks
@@ -593,7 +581,7 @@ an id, resolve it before review and execution.
 Other artifacts, such as realizations and exported packages,
 keep their own `id`. Their `plan-id` is a reference to the selected plan's `id`,
 not another identity field on the plan. Links to plans use the actual file
-path and its `#<id>` root anchor; stage links keep their stable stage anchors.
+path and no fragment; stage links target visible headings.
 
 Path discovery may identify from the outset that independent variants need
 separate plans. Record that in `path-options.md`; synthesize each actual variant
@@ -610,8 +598,8 @@ hypothetical links or infer a new plan from a mode change or new realization.
 Existing user filenames and IDs are not silently migrated.
 
 Each variant needs exact-content review and authorized step-05 start before a
-realization. Approval and provenance link the actual selected file and id
-anchor; never fall back to `plan.md` for a named variant.
+realization. Approval and provenance link the actual selected file;
+never fall back to `plan.md` for a named variant.
 
 ### Start and Resume
 
@@ -697,8 +685,6 @@ and continuation handoff on every passage.
    accepted, with a concise result and confirmation basis in the main document.
    Goal closure need not create an export or another validation artifact.
 
-<a id="realization-progress-emojis"></a>
-
 ### Realization Progress Emojis
 
 In the timestamped realization's Stage Map, each State cell contains only a
@@ -735,8 +721,6 @@ stage outcomes, not new metadata keys or permissions. Preserve existing textual
 frontmatter `execution-status` values and `current-stage`. Progress lives in realization
 and stage records; never add it to the main plan or preserved historical copy.
 
-<a id="stage-subdivision-rule"></a>
-
 ### Stage Subdivision During Execution
 
 Subdivision refines any existing stage into smaller verifiable substages while
@@ -765,11 +749,10 @@ unmappable, stop treating it as subdivision and use Model Change and Succession.
   accordingly; beyond Markdown's sixth heading level use bold condition labels
   instead of invalid heading levels. Never flatten child descriptions into peers
   of the parent or put their required conditions only in the overview table.
-- Keep the dotted substage ID in headings, metadata and condition IDs:
-  `<substage-id>-I01` and `<substage-id>-O01`. For links and filenames replace
-  dots in its lowercase ID with hyphens: `stage-<normalized-substage-id>` and
-  `<normalized-substage-id>-<short-english-stage-slug>.md`. Use explicit HTML
-  anchors, not renderer-generated heading anchors. Preserve existing parent
+- Keep the dotted substage ID in display labels, metadata and condition IDs:
+  `<substage-id>-I01` and `<substage-id>-O01`. For filenames only, replace
+  dots in the lowercase ID with hyphens:
+  `<normalized-substage-id>-<short-english-stage-slug>.md`. Use a visible Markdown heading equal to the section fragment. Preserve existing parent
   links and created record filenames; check collisions before creating files.
 - Define dependencies, entry, exits, conditional paths and parent integration
   explicitly. Do not assume siblings are sequential merely from numbering.
@@ -903,8 +886,6 @@ Never delete earlier versions automatically. Cleanup or conversion of existing
 user artifacts requires separately authorized scope. Collapsing a method into a
 skill or automated action is optional and never an incidental effect of stage
 execution.
-
-<a id="plan-model-execution-boundary"></a>
 
 ## Plan Model and Execution Plan Boundary
 
@@ -1098,10 +1079,7 @@ Subgoals link their parent context; exported packages link their selected source
 artifacts and evidence. A collapsed skill/action may be referenced in context
 without creating a proxy realization record for its invocation.
 
-Artifacts and addressable plan elements use stable explicit HTML anchors. An
-artifact anchor matches its frontmatter `id`; path, realization, and stage
-anchors use their stable ids. Cross-artifact fragment links target these
-explicit anchors rather than renderer-generated heading slugs.
+Source navigation must work before publication. Give each section one readable heading; never add a separate slug heading or repeat its title in bold. Link whole documents by relative filename without a fragment. For sections and subsections, use one readable Markdown heading and link to its text, encoding spaces as `%20`. Keep artifact IDs in metadata. Check incoming links on rename. Generate HTML anchors and legacy URL aliases only during site publication; never require raw HTML in authored documents.
 
 A goal, subgoal, plan, subplan, path, or realization from another project may
 be used without Plan Exchange by declaring a direct reference at the point of
@@ -1125,8 +1103,6 @@ packaged.
 
 
 
-<a id="plan-revision-history-rule"></a>
-
 ## Plan Revision History Rule
 
 Editable revisions retain the same file, id and branch and increment the review
@@ -1134,8 +1110,6 @@ revision. Renew approval before future action. Follow Model Change and Successio
 before any incompatible edit; compatible edits do not create a local copy. At start,
 a realization links the actual approved main plan. Its captured stage facts
 preserve the original conditions used for observed actions and validation.
-
-<a id="stage-contract-rule"></a>
 
 ## Stage Contract Rule
 
@@ -1151,9 +1125,6 @@ successor's conditions and dependencies. Never relabel an inherited action as
 newly performed or invent missing historical contracts. Final goal validation
 also checks the applicable goal criteria; historical stage acceptance alone
 does not establish current goal achievement.
-
-<a id="successful-command-reuse-rule"></a>
-<a id="successful-commands-for-reuse-and-automation"></a>
 
 ### Commands and Output in Documented Realizations
 
@@ -1274,7 +1245,7 @@ Both input and output verification request documentary evidence with an
 explicit user-statement fallback. Output validation precedes the next plan
 stage. Use the existing continuation handoff, preserving already supplied
 sequence authorization. The authoritative details are in the
-[Model and Realization Execution Rule](#model-and-realization-execution-rule).
+[Model and Realization Execution Rule](#Model%20and%20Realization%20Execution%20Rule).
 
 
 

@@ -16,7 +16,7 @@ derived-from:
 
 # Template: Concepts
 
-Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#workflow-artifact-maturity).
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
@@ -37,7 +37,7 @@ derived-from:
 
 # <Idea title>: Concepts
 
-Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
+Idea: [<Root Idea Title>](./<root-idea-id>.md)
 
 ## 1. Conceptual Summary
 
@@ -52,13 +52,11 @@ It is not yet a principle, requirement, task, or design decision.
 
 ## 3. Core Concepts
 
-Each core concept must use a unique stable id, a matching explicit HTML anchor,
-and the stable id in its heading. Links must target the explicit anchor so they
-remain valid when the readable heading title changes.
+Give each concept a unique readable heading and record its stable ID separately. Link to the heading text and update incoming links when the title changes.
 
-<a id="<concept-id>"></a>
+### <Concept Name>
 
-### <concept-id>: <Concept Name>
+ID: `<concept-id>`
 
 #### Definition
 
@@ -76,9 +74,9 @@ A concise definition of the concept in this idea.
 
 #### Related Concepts
 
-- Depends on: [`<related-concept-id>`](#<related-concept-id>)
-- Conflicts or tensions: [`<other-concept-id>`](#<other-concept-id>)
-- Other relations: [`<another-concept-id>`](#<another-concept-id>): <short-relationship-note>
+- Depends on: [`<related-concept-id>`](#<related-concept-heading>)
+- Conflicts or tensions: [`<other-concept-id>`](#<other-concept-heading>)
+- Other relations: [`<another-concept-id>`](#<another-concept-heading>): <short-relationship-note>
 
 #### Boundaries
 

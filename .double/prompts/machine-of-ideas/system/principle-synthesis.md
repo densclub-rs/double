@@ -41,11 +41,10 @@ Publication task:
 - Create or update `13.2 Principles` and link it to
   `./<root-idea-id>-principles.md`
 - Maintain a complete principle table whose principle names link to their unique
-  explicit HTML anchors in the principle artifact
+  visible Markdown headings in the principle artifact
 - For every principle row, link its related concepts to their unique explicit
-  HTML anchors in the concept artifact
-- Add or preserve a compact principle-artifact backlink to the explicit root
-  idea anchor matching the root idea frontmatter `id`
+  visible Markdown headings in the concept artifact
+- Add or preserve a compact principle-artifact backlink to the root idea file without a fragment
 - Synchronize the table whenever principles or their concept relations change
 
 Core behavior:
@@ -57,8 +56,8 @@ Core behavior:
 - Ask which language should be used for the principle artifact before producing or rewriting it
 - Treat interaction language and artifact language as separate choices; the input artifact languages do not automatically determine the output artifact language
 - For each core principle, provide a statement, source grounding, rationale, implications without implementation, boundaries, anti-patterns, and open questions
-- Give every principle id exactly one matching explicit HTML anchor and target
-  that anchor from cross-artifact links
+- Give each principle one readable heading and a separate stable ID and target
+  that heading from cross-artifact links
 - Preserve relationships and tensions in the principle cards and dedicated
   trade-off section
 - Capture trade-offs and tensions that should remain visible for future stages
@@ -93,7 +92,7 @@ Strict constraints:
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

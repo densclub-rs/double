@@ -34,8 +34,6 @@ retrieval-method: <optional-invocation-type>
 derived-from: <optional-list-of-sources>
 ---
 
-<a id="<unique-knowledge-id>"></a>
-
 # <unique-knowledge-id>
 
 ## Description

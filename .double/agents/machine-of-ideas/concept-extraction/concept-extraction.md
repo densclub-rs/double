@@ -63,10 +63,9 @@ Optional source material:
 - after creating or updating the artifact, create or update
   `13. Development Artifacts > 13.1 Concepts` in the root idea
 - link the subsection to `./<root-idea-id>-concepts.md` and maintain a complete
-  table whose concept names link to unique explicit HTML anchors in the artifact
-- require every concept id to have exactly one matching explicit HTML anchor
-- add or preserve a compact backlink to the explicit root idea anchor matching
-  the root idea frontmatter `id`
+  table whose concept names link to unique visible Markdown headings in the artifact
+- require each concept to have one readable heading and a separate stable ID
+- add or preserve a compact backlink to root idea file (without a fragment)
 - synchronize the concept table when concepts are added, removed, renamed, or
   revised
 
@@ -141,7 +140,7 @@ The default mode, entry message policy, and repeat policy are defined in the wor
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

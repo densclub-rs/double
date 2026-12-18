@@ -14,6 +14,10 @@ derived-from:
 
 # Workflow: Double Agent
 
+## Markdown source navigation
+
+Give each section one readable heading; never add a separate slug heading or repeat its title in bold. Link whole artifacts by relative filename without a fragment. Use the readable section title as the heading and link to its text, encoding spaces as `%20`. Validate incoming links after a rename. Stable metadata IDs do not require HTML in the source; site publication owns HTML anchors and legacy URL aliases. Preserve historical approval evidence.
+
 ## Project Rules Loading Protocol
 
 Project and group rules are ordinary project knowledge, including facts,
@@ -64,8 +68,6 @@ of Knowledge creates it when the first rule at that level is accepted. It uses
 and `machine-of-goals` headings with ordinary relative links; other machine-id
 headings may be used and unused headings omitted. No agent-specific entry files
 are required.
-
-<a id="style-application-protocol"></a>
 
 ## Style Application Protocol
 
@@ -295,8 +297,6 @@ Show the style file and the resulting selection. Contribution to Double is an
 independent action only on explicit request. Working-contract changes still
 follow the normal approved maintenance plan and version-knowledge procedure.
 
-<a id="collaborative-project-work"></a>
-
 ## Parallel Project Work
 
 Route explicit requests to inspect parallel work, start or continue local or
@@ -319,7 +319,7 @@ editing, packaging, or validation.
 
 ## Entry Protocol
 
-Apply [Style Application Protocol](#style-application-protocol) after rule loading and role/mode resolution, before substantive work.
+Apply [Style Application Protocol](#Style%20Application%20Protocol) after rule loading and role/mode resolution, before substantive work.
 
 1. Verify that `.double/agents/double-agent/double-agent.md` is installed and
    available. If it is unavailable, do not modify a `.double/` file; require

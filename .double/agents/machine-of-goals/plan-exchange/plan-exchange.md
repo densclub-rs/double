@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-exchange-agent
 kind: agent
-status: release-candidate
+status: stable
 optional: true
 role: plan-exchange-role
 workflow: machine-of-goals-workflow
@@ -97,7 +97,7 @@ creates or invokes a mechanism and does not verify the receiving environment.
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not

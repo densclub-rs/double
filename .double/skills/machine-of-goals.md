@@ -5,8 +5,8 @@ mindmap-plugin: basic
 status: stable
 ---
 
-# [Machine of Goals](../../.double.md)
+# [Machine of Goals](../.double.md)
 
-## [Entry Point](../skills.md)
+## [Entry Point](./skills.md)
 
-- [SKILL](./SKILL.md)
+- [SKILL](./machine-of-goals/SKILL.md)

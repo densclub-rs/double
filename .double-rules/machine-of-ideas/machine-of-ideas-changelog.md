@@ -19,8 +19,6 @@ derived-from:
   - git history and local annotated machine tags inspected on 2026-10-28
 ---
 
-<a id="machine-of-ideas-changelog"></a>
-
 # machine-of-ideas Changelog
 
 ## Description
@@ -28,6 +26,10 @@ derived-from:
 Changes recorded for the `machine-of-ideas` module.
 
 ## Value
+
+### 0.2.12 — 2026-12-18
+
+- Give each concept and principle one readable heading, record its stable ID separately, and update incoming links when the heading changes.
 
 ### 0.2.11 — 2026-12-05
 

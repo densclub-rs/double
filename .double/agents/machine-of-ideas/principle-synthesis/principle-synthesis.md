@@ -66,11 +66,10 @@ Optional source material:
 - create or update `13.2 Principles` and link it to
   `./<root-idea-id>-principles.md`
 - maintain a complete principle table whose principle names link to unique
-  explicit HTML anchors in the artifact and whose related concepts link to
-  unique explicit HTML anchors in the concept artifact
-- require every principle id to have exactly one matching explicit HTML anchor
-- add or preserve a compact backlink to the explicit root idea anchor matching
-  the root idea frontmatter `id`
+  visible Markdown headings in the artifact and whose related concepts link to
+  unique visible Markdown headings in the concept artifact
+- require each principle to have one readable heading and a separate stable ID
+- add or preserve a compact backlink to root idea file (without a fragment)
 - synchronize the table when principles or their concept relations change
 
 ## Supported Modes
@@ -151,7 +150,7 @@ The step is considered complete when a `principle-artifact` has been created in 
 
 ## Role, Mode, and Style Boundary
 
-Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#style-application-protocol)
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
 at task entry and when the role changes. Responsibilities, mandatory mode
 conditions, artifact contracts, permissions, and workflow transitions remain
 binding. Behavioral defaults live only in the selected global style; do not
