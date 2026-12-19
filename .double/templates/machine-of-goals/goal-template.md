@@ -118,6 +118,8 @@ Describe the state that should exist after successful realization.
 
 ## 11. Goals Artifacts
 
+Link each confirmed immediate subgoal by title to its goal artifact, once across this goal's plans. Reuse existing subgoal links; keep candidates separate.
+
 Possible paths: [Path options](./path-options.md)
 
 | Branch | Review revision | Plan |

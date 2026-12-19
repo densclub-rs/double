@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-05
+observed-at: 2026-12-19
 ttl: one month
 derived-from:
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -26,6 +26,10 @@ derived-from:
 Changes recorded for the `machine-of-ideas` module.
 
 ## Value
+
+### 0.2.13 — 2026-12-19
+
+- Link each confirmed immediate sub-idea from its parent idea and keep the link current when the sub-idea moves, changes parent, or becomes independent.
 
 ### 0.2.12 — 2026-12-18
 

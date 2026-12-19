@@ -69,6 +69,8 @@ Git for Windows; WSL is not required.
 
 - [Podman krunkit Fix](./podman-krunkit-fix/podman-krunkit-fix.md)
   — optional environment preparation when Podman is selected and needs repair.
+- [Double Installer Validation](./double-installer-validation/double-installer-validation.md)
+  — subgoal for validating the installer.
 
 - [Double GitHub Integration](../double-github-integration/double-github-integration.md)
   — related goal referencing this installer goal as a candidate integration.
