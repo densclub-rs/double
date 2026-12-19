@@ -13,7 +13,7 @@ derived-from:
 
 # Concept Artifact: Double Agent
 
-Idea: [Double Agent](./double-agent.md#double-agent)
+Idea: [Double Agent](./double-agent.md)
 
 ## 1. Conceptual Summary
 
@@ -25,8 +25,9 @@ A concept is a stable meaning unit of an idea. It can describe an entity, relati
 
 ## 3. Core Concepts
 
-<a id="concept-active-assistance"></a>
-### concept-active-assistance: Active Assistance
+### Active Assistance
+
+ID: `concept-active-assistance`
 
 #### Definition
 
@@ -42,9 +43,9 @@ Explains the assistant's availability beyond executing requested changes.
 
 #### Related Concepts
 
-- [Human Direction](#concept-human-direction): assistance supports a person's decisions.
-- [Machine Development](#concept-machine-development): one area of assistance.
-- [Scoped Project Knowledge](#concept-scoped-project-knowledge): project and group rules are an example of project work.
+- [Human Direction](#Human%20Direction): assistance supports a person's decisions.
+- [Machine Development](#Machine%20Development): one area of assistance.
+- [Scoped Project Knowledge](#Project%20and%20Group%20Knowledge): project and group rules are an example of project work.
 
 #### Boundaries
 
@@ -54,8 +55,9 @@ Broad support is an aim, not a claim that every activity is currently implemente
 
 None identified.
 
-<a id="concept-human-direction"></a>
-### concept-human-direction: Human Direction
+### Human Direction
+
+ID: `concept-human-direction`
 
 #### Definition
 
@@ -71,9 +73,9 @@ Clarifies the relationship between active assistance and human control.
 
 #### Related Concepts
 
-- [Active Assistance](#concept-active-assistance): advice and action support human direction.
-- [Informed Change Agreement](#concept-informed-change-agreement): findings inform a decision before agreement.
-- [Local and Public Contexts](#concept-local-public-contexts): decisions have different contexts.
+- [Active Assistance](#Active%20Assistance): advice and action support human direction.
+- [Informed Change Agreement](#Informed%20Change%20Agreement): findings inform a decision before agreement.
+- [Local and Public Contexts](#Local%20and%20Public%20Contexts): decisions have different contexts.
 
 #### Boundaries
 
@@ -83,8 +85,9 @@ Human direction does not eliminate the role of project members in considering a 
 
 None identified.
 
-<a id="concept-machine-development"></a>
-### concept-machine-development: Machine Development
+### Machine Development
+
+ID: `concept-machine-development`
 
 #### Definition
 
@@ -100,9 +103,9 @@ Identifies a substantial area of assistance and the subject of the idea's analys
 
 #### Related Concepts
 
-- [Formalized Analysis](#concept-formalized-analysis): examines the subject of development.
-- [Consistency Across Three Areas](#concept-two-dimensions-consistency): gives analysis its three reference areas.
-- [Local and Public Contexts](#concept-local-public-contexts): development can lead to a local machine or a public contribution.
+- [Formalized Analysis](#Formalized%20Analysis%20and%20Experience): examines the subject of development.
+- [Consistency Across Three Areas](#Consistency%20Across%20Three%20Areas): gives analysis its three reference areas.
+- [Local and Public Contexts](#Local%20and%20Public%20Contexts): development can lead to a local machine or a public contribution.
 
 #### Boundaries
 
@@ -112,8 +115,9 @@ The concept is not a particular workflow, machine architecture, or claim that su
 
 None identified.
 
-<a id="concept-formalized-analysis"></a>
-### concept-formalized-analysis: Formalized Analysis and Experience
+### Formalized Analysis and Experience
+
+ID: `concept-formalized-analysis`
 
 #### Definition
 
@@ -129,9 +133,9 @@ Explains how prior experience can inform development and make potential problems
 
 #### Related Concepts
 
-- [Machine Development](#concept-machine-development): provides the subject of analysis.
-- [Consistency Across Three Areas](#concept-two-dimensions-consistency): identifies what the analysis examines.
-- [Informed Change Agreement](#concept-informed-change-agreement): connects findings to the person's decision.
+- [Machine Development](#Machine%20Development): provides the subject of analysis.
+- [Consistency Across Three Areas](#Consistency%20Across%20Three%20Areas): identifies what the analysis examines.
+- [Informed Change Agreement](#Informed%20Change%20Agreement): connects findings to the person's decision.
 
 #### Boundaries
 
@@ -141,8 +145,9 @@ Formalism does not guarantee discovery of every problem or prescribe a specific 
 
 None identified.
 
-<a id="concept-two-dimensions-consistency"></a>
-### concept-two-dimensions-consistency: Consistency Across Three Areas
+### Consistency Across Three Areas
+
+ID: `concept-two-dimensions-consistency`
 
 #### Definition
 
@@ -158,9 +163,9 @@ Distinguishes alignment with foundational ideas, internal conceptual consistency
 
 #### Related Concepts
 
-- [Formalized Analysis](#concept-formalized-analysis): examines the three areas.
-- [Informed Change Agreement](#concept-informed-change-agreement): findings are presented with the plan.
-- [Local and Public Contexts](#concept-local-public-contexts): the implications depend on context.
+- [Formalized Analysis](#Formalized%20Analysis%20and%20Experience): examines the three areas.
+- [Informed Change Agreement](#Informed%20Change%20Agreement): findings are presented with the plan.
+- [Local and Public Contexts](#Local%20and%20Public%20Contexts): the implications depend on context.
 
 #### Boundaries
 
@@ -170,8 +175,9 @@ The three areas are not interchangeable. The idea does not prescribe a rigid pub
 
 None identified.
 
-<a id="concept-informed-change-agreement"></a>
-### concept-informed-change-agreement: Informed Change Agreement
+### Informed Change Agreement
+
+ID: `concept-informed-change-agreement`
 
 #### Definition
 
@@ -187,9 +193,9 @@ Explains how analysis informs a decision before work is agreed.
 
 #### Related Concepts
 
-- [Formalized Analysis](#concept-formalized-analysis): supplies findings.
-- [Human Direction](#concept-human-direction): the person decides how to respond.
-- [Consistency Across Three Areas](#concept-two-dimensions-consistency): defines the three areas of validation.
+- [Formalized Analysis](#Formalized%20Analysis%20and%20Experience): supplies findings.
+- [Human Direction](#Human%20Direction): the person decides how to respond.
+- [Consistency Across Three Areas](#Consistency%20Across%20Three%20Areas): defines the three areas of validation.
 
 #### Boundaries
 
@@ -199,8 +205,9 @@ This is not an automatic rejection of a local change or a detailed approval proc
 
 None identified.
 
-<a id="concept-local-public-contexts"></a>
-### concept-local-public-contexts: Local and Public Contexts
+### Local and Public Contexts
+
+ID: `concept-local-public-contexts`
 
 #### Definition
 
@@ -216,8 +223,8 @@ Explains how local freedom and the public project's shared foundation coexist.
 
 #### Related Concepts
 
-- [Human Direction](#concept-human-direction): the person directs local work.
-- [Consistency Across Three Areas](#concept-two-dimensions-consistency): the dimensions have distinct public-contribution implications.
+- [Human Direction](#Human%20Direction): the person directs local work.
+- [Consistency Across Three Areas](#Consistency%20Across%20Three%20Areas): the dimensions have distinct public-contribution implications.
 
 #### Boundaries
 
@@ -227,8 +234,9 @@ This distinction does not predetermine project members' judgment about every int
 
 None identified.
 
-<a id="concept-scoped-project-knowledge"></a>
-### concept-scoped-project-knowledge: Project and Group Knowledge
+### Project and Group Knowledge
+
+ID: `concept-scoped-project-knowledge`
 
 #### Definition
 
@@ -244,8 +252,8 @@ Distinguishes knowledge applicable to an individual project from knowledge share
 
 #### Related Concepts
 
-- [Active Assistance](#concept-active-assistance): working with these rules is an example of supported work.
-- [Formalized Analysis](#concept-formalized-analysis): accumulated knowledge informs work, although this idea does not specify how these rules are used for machine analysis.
+- [Active Assistance](#Active%20Assistance): working with these rules is an example of supported work.
+- [Formalized Analysis](#Formalized%20Analysis%20and%20Experience): accumulated knowledge informs work, although this idea does not specify how these rules are used for machine analysis.
 
 #### Boundaries
 
@@ -255,8 +263,9 @@ The concept does not itself prescribe storage or conflict handling. The subseque
 
 None at the conceptual level.
 
-<a id="concept-parallel-project-work"></a>
-### concept-parallel-project-work: Parallel Project Work
+### Parallel Project Work
+
+ID: `concept-parallel-project-work`
 
 #### Definition
 
@@ -272,10 +281,10 @@ Provides a common lifecycle for preparing work, seeing available actions, updati
 
 #### Related Concepts
 
-- [Collaborative Work](#concept-collaborative-work) adds shared coordination and participant visibility.
-- [Work Session](#concept-work-session) relates a participant and their working copy to a work item.
-- [Contribution](#concept-contribution) identifies changes considered for a selected integration target.
-- [Human Direction](#concept-human-direction) governs decisions about selection, integration, and publication.
+- [Collaborative Work](#Collaborative%20Work) adds shared coordination and participant visibility.
+- [Work Session](#Work%20Session) relates a participant and their working copy to a work item.
+- [Contribution](#Contribution) identifies changes considered for a selected integration target.
+- [Human Direction](#Human%20Direction) governs decisions about selection, integration, and publication.
 
 #### Boundaries
 
@@ -285,8 +294,9 @@ Double Agent coordinates work and integration. The owning machine governs the ar
 
 None at the conceptual level.
 
-<a id="concept-collaborative-work"></a>
-### concept-collaborative-work: Collaborative Work
+### Collaborative Work
+
+ID: `concept-collaborative-work`
 
 #### Definition
 
@@ -302,8 +312,8 @@ Gives participants a common reference when they coordinate work from different l
 
 #### Related Concepts
 
-- [Active Assistance](#concept-active-assistance) includes preparing and coordinating this work.
-- [Work Session](#concept-work-session) connects a participant to the undertaking.
+- [Active Assistance](#Active%20Assistance) includes preparing and coordinating this work.
+- [Work Session](#Work%20Session) connects a participant to the undertaking.
 
 #### Boundaries
 
@@ -313,8 +323,9 @@ The project defines visibility and decision authority. The owning machine govern
 
 None at the conceptual level.
 
-<a id="concept-work-session"></a>
-### concept-work-session: Work Session
+### Work Session
+
+ID: `concept-work-session`
 
 #### Definition
 
@@ -330,9 +341,9 @@ Makes possible overlap visible early and lets participants work independently fr
 
 #### Related Concepts
 
-- [Parallel Project Work](#concept-parallel-project-work) can have several independent local sessions.
-- [Collaborative Work](#concept-collaborative-work) may have several sessions for one shared work item.
-- A [Contribution](#concept-contribution) carries changes from a session into shared review.
+- [Parallel Project Work](#Parallel%20Project%20Work) can have several independent local sessions.
+- [Collaborative Work](#Collaborative%20Work) may have several sessions for one shared work item.
+- A [Contribution](#Contribution) carries changes from a session into shared review.
 
 #### Boundaries
 
@@ -342,8 +353,9 @@ An active session describes intended or ongoing work. A contribution represents 
 
 None at the conceptual level.
 
-<a id="concept-contribution"></a>
-### concept-contribution: Contribution
+### Contribution
+
+ID: `concept-contribution`
 
 #### Definition
 
@@ -359,8 +371,8 @@ Lets Double Agent coordinate integration while preserving the participant's work
 
 #### Related Concepts
 
-- [Work Session](#concept-work-session) provides the context in which the changes were made.
-- [Parallel Project Work](#concept-parallel-project-work) identifies the work and integration context in which changes are evaluated.
+- [Work Session](#Work%20Session) provides the context in which the changes were made.
+- [Parallel Project Work](#Parallel%20Project%20Work) identifies the work and integration context in which changes are evaluated.
 
 #### Boundaries
 

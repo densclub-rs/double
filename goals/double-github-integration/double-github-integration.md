@@ -14,8 +14,6 @@ derived-from:
   - ../../Double.md
 ---
 
-<a id="double-github-integration"></a>
-
 # Goal: Double GitHub Integration
 
 ## 1. Summary
@@ -63,7 +61,7 @@ subgoals are not yet fully established.
   subgoal and room for additional focused subgoals.
 
 - On 2026-11-06, the user accepted the maintenance subgoal's
-  [local and hosted validation evidence](./github-actions-maintenance/github-actions-maintenance.md#release-validation-2026-11-06)
+  [local and hosted validation evidence](./github-actions-maintenance/github-actions-maintenance.md#Accepted%20Validation%20Evidence%20—%202026-11-06)
   for the existing release automation. The linked record states the checks,
   source run/release, retention settings and remaining evidence limitations.
   This does not establish completion of the broader GitHub integration goal.
@@ -74,7 +72,7 @@ Both required directories exist, and the release tooling/workflow have no local
 changes from this verification. The maintenance subgoal's accepted evidence
 supports minimal success for the current release-infrastructure scope.
 The user accepted that scope as achieved on 2026-11-06. Future release
-extensions belong to [maintenance S05](./github-actions-maintenance/plan.md#stage-s05)
+extensions belong to [maintenance S05](./github-actions-maintenance/plan.md#S05:%20Evolve%20Release%20Functionality)
 and return to the parent for integration review.
 This does not close site publishing or broader GitHub project integration:
 those concerns appear in the Summary but have no target criteria in this branch.
@@ -89,21 +87,21 @@ workspaces.
 
 ### Existing related goals or subgoals
 
-- [Git Double Integration](./git-double-integration/git-double-integration.md#git-double-integration)
+- [Git Double Integration](./git-double-integration/git-double-integration.md)
   — subgoal for an agent-facing Git integration covering local document visibility,
   machine versions, local/remote tags and GitHub Releases,
   backed by the existing `scripts/git-double`, its tests and documentation.
 
 - `double-general-installer` — candidate; not imported into this goal. It
   depends on a stable GitHub source and release/distribution conventions.
-- [GitHub Actions Maintenance](./github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance)
+- [GitHub Actions Maintenance](./github-actions-maintenance/github-actions-maintenance.md)
   — imported accepted subgoal for creating and maintaining Double GitHub
   Actions workflows.
 
 ## 5. Target State
 
 The parent also owns the local contributor-to-Git boundary through
-[Git Double Integration](./git-double-integration/git-double-integration.md#git-double-integration):
+[Git Double Integration](./git-double-integration/git-double-integration.md):
 document maturity informs local visibility, and agents inspect machine versions,
 local release tags, remote tags and GitHub Releases through a documented interface
 with scoped permissions. Contributors retain explicit control of mutations. The existing release branch remains independently
@@ -117,13 +115,13 @@ maintenance, are defined by the `github-actions-maintenance` subgoal.
     rules
   - `scripts/` exists and is available for release and validation scripts
   - GitHub Actions rules and a workflow for maintaining them, fully defined by
-    [maintenance subgoal](./github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance),
+    [maintenance subgoal](./github-actions-maintenance/github-actions-maintenance.md),
     with validated outputs returned to the parent
 
 ## 6. Success Criteria
 
 The criteria below describe the established release scope. The additional
-[Git Double Integration](./git-double-integration/git-double-integration.md#git-double-integration)
+[Git Double Integration](./git-double-integration/git-double-integration.md)
 scope is assessed against its own success criteria; the parent's release
 validation does not establish that this local Git integration is complete.
 
@@ -180,8 +178,8 @@ None currently.
 
 ## 11. Machine of Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#double-github-integration-path-options)
+Possible paths: [Path options](./path-options.md)
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| release-infrastructure | 4 | [githubbridge](./plan.md#githubbridge) |
+| release-infrastructure | 5 | [githubbridge](./plan.md) |

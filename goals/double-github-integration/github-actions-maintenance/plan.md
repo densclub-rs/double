@@ -9,17 +9,15 @@ interaction-language: ru
 artifact-language: en
 goal-id: github-actions-maintenance
 branch: release-maintenance
-plan-revision: 4
+plan-revision: 5
 derived-from:
   - ./github-actions-maintenance.md
   - ./path-options.md
 ---
 
-<a id="releaseguard"></a>
-
 # Plan: GitHub Actions Maintenance / release-maintenance
 
-Goal: [GitHub Actions Maintenance](./github-actions-maintenance.md#github-actions-maintenance)
+Goal: [GitHub Actions Maintenance](./github-actions-maintenance.md)
 
 ## Conditions
 
@@ -44,11 +42,11 @@ Goal: [GitHub Actions Maintenance](./github-actions-maintenance.md#github-action
 
 ## Selection and Control Boundaries
 
-- Included path: [Shared release program](./path-options.md#shared-script-workflow-adapter).
+- Included path: [Shared release program](./path-options.md#Path:%20Shared%20Release%20Program%20with%20Workflow%20Adapter).
   Embedded workflow logic remains an unselected alternative; a composite action
   is deferred. The shared program favors local tests and one contract over
   workflow-only convenience. Python is the current implementation language.
-- Entry: [S01](#stage-s01). Parent context: [parent S03](../plan.md#stage-s03).
+- Entry: [S01](#S01:%20Specify%20Release%20Contract). Parent context: [parent S03](../plan.md#S03:%20Validate%20Maintenance%20Subgoal).
   Return after S04 with contract, local checks and hosted evidence; the parent
   then validates its S03 and completes its branch.
 - Explain each stage and obtain the required start approval. Local parsing,
@@ -67,7 +65,7 @@ Goal: [GitHub Actions Maintenance](./github-actions-maintenance.md#github-action
 
 ## Ongoing Functional Evolution
 
-[S05](#stage-s05) is the persistent entry for user-requested extensions after
+[S05](#S05:%20Evolve%20Release%20Functionality) is the persistent entry for user-requested extensions after
 the initial release baseline. It is dormant without a concrete request, not
 an endless execution. Each return adds only requested substages under S05;
 keep their stable IDs and condition IDs and preserve earlier work/evidence.
@@ -78,20 +76,18 @@ maintenance; it does not exhaust the goal or authorize another extension.
 
 | Stage | Input | Output | Next |
 | --- | --- | --- | --- |
-| [S01: Specify Release Contract](#stage-s01) | S01-I01, S01-I02 | S01-O01 | [S02](#stage-s02) |
-| [S02: Validate Local Packaging](#stage-s02) | S02-I01, S02-I02 | S02-O01, S02-O02 | [S03](#stage-s03) |
-| [S03: Validate Workflow Adapter](#stage-s03) | S03-I01, S03-I02 | S03-O01 | [S04](#stage-s04) |
-| [S04: Validate Hosted Operation](#stage-s04) | S04-I01, S04-I02 | S04-O01, S04-O02 | End baseline; [S05](#stage-s05) on a new request |
-| [S05: Evolve Release Functionality](#stage-s05) | S05-I01, S05-I02 | S05-O01, S05-O02 | Return to maintenance; re-enter S05 on a new request |
-
-<a id="stage-s01"></a>
+| [S01: Specify Release Contract](#S01:%20Specify%20Release%20Contract) | S01-I01, S01-I02 | S01-O01 | [S02](#S02:%20Validate%20Local%20Packaging) |
+| [S02: Validate Local Packaging](#S02:%20Validate%20Local%20Packaging) | S02-I01, S02-I02 | S02-O01, S02-O02 | [S03](#S03:%20Validate%20Workflow%20Adapter) |
+| [S03: Validate Workflow Adapter](#S03:%20Validate%20Workflow%20Adapter) | S03-I01, S03-I02 | S03-O01 | [S04](#S04:%20Validate%20Hosted%20Operation) |
+| [S04: Validate Hosted Operation](#S04:%20Validate%20Hosted%20Operation) | S04-I01, S04-I02 | S04-O01, S04-O02 | End baseline; [S05](#S05:%20Evolve%20Release%20Functionality) on a new request |
+| [S05: Evolve Release Functionality](#S05:%20Evolve%20Release%20Functionality) | S05-I01, S05-I02 | S05-O01, S05-O02 | Return to maintenance; re-enter S05 on a new request |
 
 ## S01: Specify Release Contract
 
 Define a reviewable contract for local packaging and GitHub publication,
 including version provenance, validation requirements and control boundaries.
 
-The contract is expressed in the [goal requirements](./github-actions-maintenance.md#github-actions-maintenance),
+The contract is expressed in the [goal requirements](./github-actions-maintenance.md),
 the CLI in [`double-release.py`](../../../scripts/double-release/double-release.py),
 the shared tag/version rules in [`release_common.py`](../../../scripts/double-release/release_common.py),
 and the [release validation instructions](../../../tests/double-release/README.md).
@@ -100,7 +96,7 @@ and the [release validation instructions](../../../tests/double-release/README.m
 
 #### S01-I01: Goal and Tooling Available
 
-- Read the [goal](./github-actions-maintenance.md#github-actions-maintenance),
+- Read the [goal](./github-actions-maintenance.md),
   [release program](../../../scripts/double-release/double-release.py),
   [shared rules](../../../scripts/double-release/release_common.py),
   [notes generator](../../../scripts/double-release/double-release-notes.py), and
@@ -108,7 +104,7 @@ and the [release validation instructions](../../../tests/double-release/README.m
 
 #### S01-I02: Version Sources Identified
 
-- Inspect the [version/changelog storage contract](../../../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md#machine-version-and-changelog-locations)
+- Inspect the [version/changelog storage contract](../../../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md)
   and the candidate tree sources. Reject ambiguous or unreproducible sources.
 
 ### Actions
@@ -131,8 +127,6 @@ and the [release validation instructions](../../../tests/double-release/README.m
 - The goal requirements are mapped to the CLI, workflow and local/hosted checks.
 - Obtain repository-owner review of the contract and test specification before S02.
 - Include stable, rc, dev, no-match, invalid-source and version-mismatch cases.
-
-<a id="stage-s02"></a>
 
 ## S02: Validate Local Packaging
 
@@ -183,8 +177,6 @@ Package outputs are a machine archive and `SHA256SUMS.txt` under `.dist/`.
 - Verify source files remain unchanged and invalid-source/mismatch/no-match
   fixtures have the specified failure or warning outcomes.
 
-<a id="stage-s03"></a>
-
 ## S03: Validate Workflow Adapter
 
 Verify that GitHub Actions applies the reviewed release contract to the exact
@@ -228,8 +220,6 @@ and the [workflow](../../../tests/double-release/test_workflow.py) and
 - Establish that tag/manual dispatch share the checked candidate and contract.
 - Document rerun risks, especially duplicate notifications and asset replacement.
 
-<a id="stage-s04"></a>
-
 ## S04: Validate Hosted Operation
 
 Verify the candidate’s hosted behavior using attributable run and artifact
@@ -239,7 +229,7 @@ The concrete evidence artifacts are [hosted run 42243821307](https://github.com/
 and the [machine-of-ideas 0.2.8 release](https://github.com/densclub-rs/double/releases/tag/machine-of-ideas-0.2.8),
 including its archive and `SHA256SUMS.txt`. Their inspection and acceptance
 basis, retention and limitations are recorded in the
-[goal’s validation evidence](./github-actions-maintenance.md#release-validation-2026-11-06).
+[goal’s validation evidence](./github-actions-maintenance.md#Accepted%20Validation%20Evidence%20—%202026-11-06).
 
 ### Input Conditions
 
@@ -280,10 +270,8 @@ basis, retention and limitations are recorded in the
 #### S04-O02: Parent Handoff Ready
 
 - Return S01 contract, S02 local/package evidence, S03 adapter checks and
-  S04 hosted evidence to [parent S03](../plan.md#stage-s03).
+  S04 hosted evidence to [parent S03](../plan.md#S03:%20Validate%20Maintenance%20Subgoal).
 - Confirm the goal success criteria and any remaining limitations explicitly.
-
-<a id="stage-s05"></a>
 
 ## S05: Evolve Release Functionality
 

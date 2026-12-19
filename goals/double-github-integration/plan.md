@@ -9,17 +9,15 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-github-integration
 branch: release-infrastructure
-plan-revision: 4
+plan-revision: 5
 derived-from:
   - ./double-github-integration.md
   - ./path-options.md
 ---
 
-<a id="githubbridge"></a>
-
 # Plan: Double GitHub Integration / release-infrastructure
 
-Goal: [Double GitHub Integration](./double-github-integration.md#double-github-integration)
+Goal: [Double GitHub Integration](./double-github-integration.md)
 
 ## Conditions
 
@@ -41,9 +39,9 @@ Goal: [Double GitHub Integration](./double-github-integration.md#double-github-i
 
 ## Selection and Control Boundaries
 
-- Included path: [GitHub release infrastructure](./path-options.md#github-actions-release-infrastructure).
-- Entry: [S01](#stage-s01). Existing directories satisfy the corresponding checks.
-- Later functional extensions belong to [subgoal S05](./github-actions-maintenance/plan.md#stage-s05);
+- Included path: [GitHub release infrastructure](./path-options.md#Path:%20GitHub%20Actions%20Release%20Infrastructure).
+- Entry: [S01](#S01:%20Ensure%20Workflow%20Directory). Existing directories satisfy the corresponding checks.
+- Later functional extensions belong to [subgoal S05](./github-actions-maintenance/plan.md#S05:%20Evolve%20Release%20Functionality);
   retain this parent as the integration boundary rather than duplicating extension stages.
 - Scope: parent coordination and directory prerequisites; release implementation
   and its detailed checks belong to the maintenance subgoal.
@@ -60,11 +58,9 @@ Goal: [Double GitHub Integration](./double-github-integration.md#double-github-i
 
 | Stage | Input | Output | Next |
 | --- | --- | --- | --- |
-| [S01: Ensure Workflow Directory](#stage-s01) | S01-I01 | S01-O01 | [S02](#stage-s02) |
-| [S02: Ensure Scripts Directory](#stage-s02) | S02-I01 | S02-O01 | [S03](#stage-s03) |
-| [S03: Validate Maintenance Subgoal](#stage-s03) | S03-I01, S03-I02 | S03-O01 | End |
-
-<a id="stage-s01"></a>
+| [S01: Ensure Workflow Directory](#S01:%20Ensure%20Workflow%20Directory) | S01-I01 | S01-O01 | [S02](#S02:%20Ensure%20Scripts%20Directory) |
+| [S02: Ensure Scripts Directory](#S02:%20Ensure%20Scripts%20Directory) | S02-I01 | S02-O01 | [S03](#S03:%20Validate%20Maintenance%20Subgoal) |
+| [S03: Validate Maintenance Subgoal](#S03:%20Validate%20Maintenance%20Subgoal) | S03-I01, S03-I02 | S03-O01 | End |
 
 ## S01: Ensure Workflow Directory
 
@@ -92,8 +88,6 @@ which houses the repository’s workflow definitions.
 - Verify [workflow directory](../../.github/workflows/) exists as a directory.
 - Inspect the diff to establish that existing workflow content was preserved.
 
-<a id="stage-s02"></a>
-
 ## S02: Ensure Scripts Directory
 
 Ensure that the repository has a usable scripts directory while preserving
@@ -120,16 +114,14 @@ Release-specific programs live in its [`double-release/`](../../scripts/double-r
 - Verify [scripts directory](../../scripts/) exists as a directory.
 - Inspect the diff to establish that existing tools were preserved.
 
-<a id="stage-s03"></a>
-
 ## S03: Validate Maintenance Subgoal
 
 Coordinate the release-maintenance subgoal and verify its returned contract,
 local checks and hosted evidence against the parent goal’s success criteria.
 
-The linked deliverables are the [maintenance goal](./github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance),
-its [plan](./github-actions-maintenance/plan.md#releaseguard), and the
-[accepted validation evidence](./github-actions-maintenance/github-actions-maintenance.md#release-validation-2026-11-06).
+The linked deliverables are the [maintenance goal](./github-actions-maintenance/github-actions-maintenance.md),
+its [plan](./github-actions-maintenance/plan.md), and the
+[accepted validation evidence](./github-actions-maintenance/github-actions-maintenance.md#Accepted%20Validation%20Evidence%20—%202026-11-06).
 The subgoal owns the release programs, workflow and tests described in its stages.
 
 ### Input Conditions
@@ -140,18 +132,18 @@ The subgoal owns the release programs, workflow and tests described in its stage
 
 #### S03-I02: Subgoal Interface Available
 
-- Read the [maintenance goal](./github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance)
-  and [plan](./github-actions-maintenance/plan.md#releaseguard).
+- Read the [maintenance goal](./github-actions-maintenance/github-actions-maintenance.md)
+  and [plan](./github-actions-maintenance/plan.md).
 - Confirm entry at its S01 and exit at S04, and review its current control boundaries.
 
 ### Actions
 
 - Pass the workflow/scripts directories and their existing content to
-  [subgoal S01](./github-actions-maintenance/plan.md#stage-s01).
+  [subgoal S01](./github-actions-maintenance/plan.md#S01:%20Specify%20Release%20Contract).
 - Follow the subgoal's review, execution and validation boundaries. Reuse prior
   evidence only when it applies to the candidate being assessed.
 - Obtain the contract, local test/package evidence, adapter checks and hosted
-  evidence from [subgoal S04](./github-actions-maintenance/plan.md#stage-s04).
+  evidence from [subgoal S04](./github-actions-maintenance/plan.md#S04:%20Validate%20Hosted%20Operation).
 - Return to parent S03, compare the outputs to the parent success criteria,
   and stop for revision if the interface or evidence is insufficient.
 
@@ -162,5 +154,5 @@ The subgoal owns the release programs, workflow and tests described in its stage
 - Establish subgoal S04-O01 and S04-O02 using linked evidence.
 - Confirm all S01–S04 checks of the subgoal support the parent target state.
 - After parent validation, the current release scope is complete. Later requested
-  extensions enter [subgoal S05](./github-actions-maintenance/plan.md#stage-s05)
+  extensions enter [subgoal S05](./github-actions-maintenance/plan.md#S05:%20Evolve%20Release%20Functionality)
   and return their validated outputs to this stage for integration review.

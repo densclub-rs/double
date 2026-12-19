@@ -13,8 +13,6 @@ derived-from:
   - ../double-installer/double-installer.md
 ---
 
-<a id="double-system-installer"></a>
-
 # Goal: Double System Installer
 
 ## 1. Summary
@@ -190,8 +188,8 @@ remain research and planning details.
 
 ## 11. Machine of Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#double-system-installer-path-options).
+Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 2 | [Double System Installer plan](./plan.md#doublebootstrap) |
+| main | 3 | [Double System Installer plan](./plan.md) |

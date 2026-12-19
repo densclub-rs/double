@@ -15,8 +15,6 @@ derived-from:
   - ../double-github-integration.md
 ---
 
-<a id="github-actions-maintenance"></a>
-
 # Goal: GitHub Actions Maintenance
 
 ## 1. Summary
@@ -64,8 +62,6 @@ for the existing automation, within the scope recorded below.
 - `validation_only=true` skips notes, publication and announcements.
 - Python tooling replaced the former shell tooling in commit `bcc07d9`.
   Installer releases remain an independent subsystem.
-
-<a id="release-validation-2026-11-06"></a>
 
 ### Accepted Validation Evidence — 2026-11-06
 
@@ -141,7 +137,7 @@ strengthen assurance but were not performed. Broader high-quality claims, such
 as ease of future maintenance, are not independently certified by this check.
 
 The user confirmed minimal success for the current release baseline. The goal
-remains open for ongoing functional evolution through [S05](./plan.md#stage-s05). New release candidates still need their normal
+remains open for ongoing functional evolution through [S05](./plan.md#S05:%20Evolve%20Release%20Functionality). New release candidates still need their normal
 checks; this assessment grants no publication or notification authority.
 
 ### Relevant environment
@@ -151,7 +147,7 @@ optional Telegram configuration for the separate announcement job.
 
 ### Existing related goals or subgoals
 
-- Parent: [Double GitHub Integration](../double-github-integration.md#double-github-integration).
+- Parent: [Double GitHub Integration](../double-github-integration.md).
 - No child goals are required for the current scope.
 
 ## 5. Target State
@@ -174,7 +170,7 @@ with the required evidence and approved release text.
     produces neither an empty package nor a release.
   - Resolve version knowledge reproducibly inside the candidate tree using
     indexed project rules, with the historical knowledge path only when allowed.
-    Follow the [version-source contract](../../../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md#machine-version-and-changelog-locations).
+    Follow the [version-source contract](../../../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md).
     Reject missing, invalid, broken, conflicting or external-only sources and
     tag/version mismatch. Version mismatch is no longer the only failure case.
   - Add the verified version to distribution copies without modifying source
@@ -274,8 +270,8 @@ None currently.
 
 ## 11. Machine of Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#github-actions-maintenance-path-options)
+Possible paths: [Path options](./path-options.md)
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| release-maintenance | 4 | [releaseguard](./plan.md#releaseguard) |
+| release-maintenance | 5 | [releaseguard](./plan.md) |

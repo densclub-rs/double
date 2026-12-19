@@ -26,13 +26,11 @@ derived-from:
   - user approval of independent stable releases of the whole style library on 2026-11-23
 ---
 
-<a id="double-styles"></a>
-
 # Idea: Double Styles
 
 ## 1. Summary
 
-A style is a named, reusable resource containing recommendations for an AI agent to act in a particular way, shaping machine behavior through preferences such as communication formality, search depth, and the breadth of alternative analysis. Roles define responsibility, modes define the purpose and mandatory conditions of current work, and styles define behavioral recommendations. The default Double style is centralized in `styles/double.md`; project rules can select a different style that replaces it completely.
+A style is a named, reusable resource containing recommendations for an AI agent to act in a particular way, shaping machine behavior through preferences such as communication formality, search depth, and the breadth of alternative analysis. Roles define responsibility, modes define the purpose and mandatory conditions of current work, and styles define behavioral recommendations. The project’s `styles/` registry contains the [default Double style](../../styles/double.md). Project rules can select a different style that replaces it completely.
 
 Double Agent helps users define styles directly in the global catalog and connect them through project rules. Styles can remain personal indefinitely; contributing them to Double is optional.
 
@@ -40,7 +38,7 @@ Double Agent helps users define styles directly in the global catalog and connec
 
 The earlier idea explored styles as reusable ways of working that might select or replace a complete workflow. The discussion on 2026-11-22 clarified the immediate purpose: users need control over how existing machines and their roles behave, without copying or replacing those roles.
 
-[Project rules](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge) already provide a way to direct machine behavior in a particular project. Styles add a portable, independently maintained library of behavioral preferences that project rules can reference. Users maintain styles globally and select them for each project through its rules. A new style motivated by project work is created directly in the global catalog.
+[Project rules](../double-agent/double-agent-concepts.md#Project%20and%20Group%20Knowledge) already provide a way to direct machine behavior in a particular project. Styles add a portable, independently maintained library of behavioral preferences that project rules can reference. Users maintain styles globally and select them for each project through its rules. A new style motivated by project work is created directly in the global catalog.
 
 The original workflow-oriented interpretation remains historical context. The current idea focuses on recommendations about agent behavior. Changing workflow stages or mandatory actions is outside this style model.
 
@@ -251,8 +249,8 @@ Concept artifact: [Double Styles: Concepts](./double-styles-concepts.md)
 
 | Concept | Summary |
 | --- | --- |
-| [Style](./double-styles-concepts.md#concept-style) | Reusable behavioral recommendations separate from role and mode obligations. |
-| [Style Selection](./double-styles-concepts.md#concept-style-selection) | Rule-based association of one style with a project, machine, or role context. |
+| [Style](./double-styles-concepts.md#Style) | Reusable behavioral recommendations separate from role and mode obligations. |
+| [Style Selection](./double-styles-concepts.md#Style%20Selection) | Rule-based association of one style with a project, machine, or role context. |
 
 ### 13.2 Principles
 
@@ -260,7 +258,7 @@ Principle artifact: [Double Styles: Principles](./double-styles-principles.md)
 
 | Principle | Statement | Related Concepts |
 | --- | --- | --- |
-| [Vary Behavior, Preserve Responsibility](./double-styles-principles.md#principle-preserve-role-responsibility) | Change behavioral preferences while preserving role and mode obligations. | [Style](./double-styles-concepts.md#concept-style) |
-| [Select One Style Through Rules](./double-styles-principles.md#principle-select-one-style) | Select one style for the context without mixing styles. | [Style Selection](./double-styles-concepts.md#concept-style-selection) |
-| [Keep User Styles Independent](./double-styles-principles.md#principle-independent-style-ownership) | Give user overrides independent names and preserve them across official updates. | [Style](./double-styles-concepts.md#concept-style), [Style Selection](./double-styles-concepts.md#concept-style-selection) |
-| [Apply Current Content or Reveal Fallback](./double-styles-principles.md#principle-current-style-or-visible-baseline) | Apply current installed content or warn and automatically use basic behavior. | [Style Selection](./double-styles-concepts.md#concept-style-selection) |
+| [Vary Behavior, Preserve Responsibility](./double-styles-principles.md#Vary%20Behavior,%20Preserve%20Responsibility) | Change behavioral preferences while preserving role and mode obligations. | [Style](./double-styles-concepts.md#Style) |
+| [Select One Style Through Rules](./double-styles-principles.md#Select%20One%20Style%20Through%20Rules) | Select one style for the context without mixing styles. | [Style Selection](./double-styles-concepts.md#Style%20Selection) |
+| [Keep User Styles Independent](./double-styles-principles.md#Keep%20User%20Styles%20Independent) | Give user overrides independent names and preserve them across official updates. | [Style](./double-styles-concepts.md#Style), [Style Selection](./double-styles-concepts.md#Style%20Selection) |
+| [Apply Current Content or Reveal Fallback](./double-styles-principles.md#Apply%20Current%20Content%20or%20Reveal%20Fallback) | Apply current installed content or warn and automatically use basic behavior. | [Style Selection](./double-styles-concepts.md#Style%20Selection) |

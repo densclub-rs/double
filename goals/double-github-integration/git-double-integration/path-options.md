@@ -17,14 +17,12 @@ derived-from:
   - ../../../scripts/scripts.md
 ---
 
-<a id="git-double-integration-path-options"></a>
-
 # Path Options: Git Double Integration
 
 ## 1. Source Goal
 
-- Goal: [Git Double Integration](./git-double-integration.md#git-double-integration).
-- Parent: [Double GitHub Integration](../double-github-integration.md#double-github-integration).
+- Goal: [Git Double Integration](./git-double-integration.md).
+- Parent: [Double GitHub Integration](../double-github-integration.md).
 - Current state: local visibility commands exist; version/tag/Release inspection is absent.
 - Target: unified inspection, preserved visibility behavior, indexed usage rules
   and verified narrow executor permissions.
@@ -40,8 +38,6 @@ derived-from:
 
 ## 3. Path Options
 
-<a id="incremental-extension"></a>
-
 ### 3.1. Path: Incremental Extension
 
 - Path id: `incremental-extension`; type: `direct`.
@@ -52,10 +48,8 @@ derived-from:
 - Cost: medium; value: high; unknowns: exact CLI/schema/transport design.
 - Reuse: existing visibility implementation, tests and release source contracts.
 - Lifecycle: included-in-plan.
-- Plan element: [gitclarity](./plan.md#gitclarity), with contract design at [S03](./plan.md#stage-s03).
+- Plan element: [gitclarity](./plan.md), with contract design at [S03](./plan.md#S03:%20Inspection%20Contract).
 - Recommendation: include-in-plan; selection remains subject to review.
-
-<a id="composed-facade"></a>
 
 ### 3.2. Path: Composed Facade
 
@@ -73,8 +67,8 @@ derived-from:
 
 | Path | Fit | Cost | Risk | Uncertainty | Expected Value | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Incremental extension](#incremental-extension) | High | Medium | Medium | Medium | High | Proposed plan |
-| [Composed facade](#composed-facade) | High | Medium–high | Medium–high | Medium | Medium | Alternative |
+| [Incremental extension](#3.1.%20Path:%20Incremental%20Extension) | High | Medium | Medium | Medium | High | Proposed plan |
+| [Composed facade](#3.2.%20Path:%20Composed%20Facade) | High | Medium–high | Medium–high | Medium | Medium | Alternative |
 
 ## 5. Rejected or Deferred Paths
 

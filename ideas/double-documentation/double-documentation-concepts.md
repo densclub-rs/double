@@ -19,16 +19,16 @@ derived-from:
 
 # Double Documentation: Concepts
 
-Idea: [Double Documentation](./double-documentation.md#double-documentation)
+Idea: [Double Documentation](./double-documentation.md)
 
 ## Machine of Goals
 
-### [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model)
+### [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#Plan%20as%20Transition%20Model)
 
-### [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record)
+### [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#Stage%20Execution%20Record)
 
-### [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria)
+### [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#Success%20Criteria)
 
-### [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization)
+### [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Documented%20Plan%20Realization)
 
-### [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#concept-shared-execution-experience)
+### [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#Shared%20Execution%20Experience)

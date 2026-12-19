@@ -13,8 +13,6 @@ derived-from:
   - ../../ideas/double-software-project/double-software-project.md
 ---
 
-<a id="double-installer"></a>
-
 # Goal: Minimal Double Bash Installer
 
 ## 1. Summary
@@ -69,13 +67,13 @@ Git for Windows; WSL is not required.
 
 ### Existing related goals or subgoals
 
-- [Podman krunkit Fix](./podman-krunkit-fix/podman-krunkit-fix.md#podman-krunkit-fix)
+- [Podman krunkit Fix](./podman-krunkit-fix/podman-krunkit-fix.md)
   — optional environment preparation when Podman is selected and needs repair.
 
-- [Double GitHub Integration](../double-github-integration/double-github-integration.md#double-github-integration)
+- [Double GitHub Integration](../double-github-integration/double-github-integration.md)
   — related goal referencing this installer goal as a candidate integration.
   This artifact is a main goal, not an accepted subgoal of that goal.
-- [GitHub Actions Maintenance](../double-github-integration/github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance)
+- [GitHub Actions Maintenance](../double-github-integration/github-actions-maintenance/github-actions-maintenance.md)
   — related release-packaging and publication goal supplying the distribution
   surface consumed by the installer.
 - [Double Software Project](../../ideas/double-software-project/double-software-project.md)
@@ -105,7 +103,7 @@ Git for Windows; WSL is not required.
   its boundaries and interaction with updates must remain explicit.
 - The release catalog, backups, and installation registry share the per-user
   state directory `~/.local/state/double` across all integrated projects,
-  as preserved in [Double State Directory](../../knowledge/double-state-directory/double-state-directory.md#double-state-directory).
+  as preserved in [Double State Directory](../../knowledge/double-state-directory/double-state-directory.md).
   On Windows, `~` is resolved by the Git Bash environment.
 - Users can initialize or update the Machine of Ideas, Machine of Goals,
   and other supported Double machines or supplied artifacts in specified
@@ -277,11 +275,11 @@ explicit permission; unattended operations require prior explicit permission.
 
 ## 11. Machine of Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#double-installer-path-options).
+Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 16 | [Plan](./plan.md#installdouble) |
+| main | 17 | [Plan](./plan.md) |
 
 ## Installer Integration Requirements
 

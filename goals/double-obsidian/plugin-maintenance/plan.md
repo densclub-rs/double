@@ -11,16 +11,14 @@ interaction-language: ru
 artifact-language: en
 goal-id: plugin-maintenance
 branch: catalog
-plan-revision: 1
+plan-revision: 8
 derived-from:
   - ./plugin-maintenance.md
 ---
 
-<a id="upkeep"></a>
-
 # Plan: Maintain Obsidian Plugins for Double / catalog
 
-[Maintenance goal](./plugin-maintenance.md#plugin-maintenance) · [Plugin catalog](./plugin-catalog.md#plugin-catalog)
+[Maintenance goal](./plugin-maintenance.md)
 
 ## Conditions
 
@@ -28,7 +26,7 @@ Enter with a functioning Obsidian CLI and an initialized Obsidian vault at the D
 
 ## Selection and Control Boundaries
 
-Start each maintenance cycle at S01. The catalog is the plan's maintained Markdown deliverable. It carries plugin descriptions, selection decisions and user assessments across runs. Only explicitly selected changes apply to the project vault.
+Start each maintenance cycle at S01. The temporary catalog preserves prior decisions and feedback. Searches can start with any user request, including tasks with no catalog entry. Only explicitly selected changes apply to the project vault.
 
 ## Stages
 
@@ -36,12 +34,12 @@ Start each maintenance cycle at S01. The catalog is the plan's maintained Markdo
 
 | Stage | Type | Input | Output | Next |
 | --- | --- | --- | --- | --- |
-| [S01 Verify the Vault](#stage-s01) | ♾️ | Project checkout and running Obsidian | Confirmed CLI and vault path | S02 |
-| [S02 Select Plugins](#stage-s02) | ♾️ | Catalog, inventory and user needs | Agreed changes by plugin | S03 |
-| [S03 Apply Changes](#stage-s03) | ♾️ | Selected changes | Verified installation state | S04 |
-| [S04 Collect User Feedback](#stage-s04) | ♾️ | Configured vault and representative tasks | User observations and ratings in the catalog | End or revisit S02 |
-
-<a id="stage-s01"></a>
+| [S01 Verify the Vault](#S01:%20Verify%20the%20Vault) | ♾️ | Project checkout and running Obsidian | Confirmed CLI and vault path | S02 |
+| [S02 Find and Select Plugins](#S02:%20Find%20and%20Select%20Plugins) | ♾️ | User request and vault inventory | Recommendation and user decision | S03, refine or stop |
+| 📦 [S03 Maintain Selected Plugins](#S03:%20Maintain%20Selected%20Plugins) | ♾️ | Selected operations | Verified plugin states | S04 |
+| ↳ 🧩 [S03.1 Folder notes](#S03.1:%20Folder%20notes) | ♾️ | Selected folder navigation task | Verified Folder notes state | Return to S03 |
+| ↳ 🧩 [S03.2 Folders to Graph](#S03.2:%20Folders%20to%20Graph) | ♾️ | Selected graph filtering task | Visible project folders and verified exclusions | Return to S03 |
+| [S04 Collect User Feedback](#S04:%20Collect%20User%20Feedback) | ♾️ | Configured vault and representative tasks | User observations and ratings in the catalog | End or revisit S02 |
 
 ## S01: Verify the Vault
 
@@ -67,35 +65,37 @@ Identify the vault before changing any plugin state.
 
 - Continue to S02 on a match. Stop and report a missing prerequisite or a different vault path.
 
-<a id="stage-s02"></a>
+## S02: Find and Select Plugins
 
-## S02: Select Plugins
-
-Review the catalog against actual project tasks and the current inventory.
+Find a way to accomplish the user’s task in Obsidian. Keep the vault unchanged during discovery and selection.
 
 ### Input Conditions
 
-#### S02-I01: Current inventory
+#### S02-I01: User request and current inventory
 
-- S01 identifies the target vault. The catalog and any previous user assessments are available.
+- S01 identifies the vault and its installed plugins. The user describes a task, a limitation or a specific maintenance request. A plugin name is optional.
 
 ### Actions
 
-- Review candidates with the user. Maintain each plugin’s description, source, selection and task. Agree which named plugins to keep, install, update, disable or remove. Record selections and retain deferred candidates.
+1. **Define the check.** Translate the request into a concrete action and an observable result in the project. Clarify only constraints that affect the choice. For example, if the user wants folder nodes in the built-in graph, a separate tree view alone does not satisfy the request.
+2. **Check existing options.** Inspect core features, installed plugins and their settings. Consult prior feedback if useful. For a specific update, reconfiguration, disable or removal request, confirm the plugin and intended outcome and skip the search unless the user needs a replacement.
+3. **Search for candidates.** When the current setup falls short, search the Obsidian community plugin directory by task and related terms. Check each promising plugin’s documentation, repository and recent issues for supported behavior, maintenance activity and limitations. Include plugins absent from the temporary catalog.
+4. **Compare and recommend.** Present a short list with source links, how each option meets the check, relevant dependencies, file changes, external data transfers and any behavior that still needs testing. Recommend the best fit and explain the trade-offs. If no option meets the request, identify the gap.
+5. **Confirm the decision.** Ask the user which option to pursue and what operation to perform unless already explicit. Keep selection separate from permission to install or change the vault.
+6. **Prepare the selected work.** For each newly selected plugin, create a subgoal and reusable plan under `<plugin-id>/`, link the subgoal in section 11 of the maintenance goal and add its S03 substage. Reuse existing subgoals on later runs. While the catalog remains, link selected entries to their goals and plans. Leave unselected candidates without subgoals.
 
 ### Output Conditions
 
-#### S02-O01: Explicit selection
+#### S02-O01: Decision against the user’s task
 
-- Each requested change identifies a plugin and the desired outcome. An unlisted plugin or optional candidate alone implies no change.
+- The user can see the proposed solution, the check that will demonstrate success and any unresolved limitations. Each approved change identifies the plugin, operation and corresponding subgoal.
 
 ### Transitions
 
-- Continue to S03 with the agreed selection.
+- Continue to S03 only for explicitly authorized operations. If the user selected a plugin for later, stop after preparing its subgoal and plan.
+- Repeat S02 when the user refines the request. If the existing setup suffices, no suitable option is found or the user declines changes, stop without modifying the vault.
 
-<a id="stage-s03"></a>
-
-## S03: Apply Changes
+## S03: Maintain Selected Plugins
 
 Bring the named plugins to the selected state and verify the result.
 
@@ -107,20 +107,69 @@ Bring the named plugins to the selected state and verify the result.
 
 ### Actions
 
-- Inspect current state first. Use supported CLI commands to install, enable, disable or uninstall as appropriate. For an update, check the installed CLI’s capabilities and use Obsidian’s community plugin updater when needed. Built-in plugins can be enabled or disabled and are versioned with Obsidian.
+- Run only the substages selected in S02, in the owner’s chosen order. Each plugin plan defines its settings and functional check.
+- Inspect current state first. Use supported CLI commands to install, enable, disable or uninstall as appropriate. For an update, check the installed CLI’s capabilities and use Obsidian’s community plugin updater when needed. Built-in plugins can be enabled or disabled.
+- As part of installing each plugin, apply the settings agreed for its Double task. For an existing plugin, compare its current settings with the agreed values and recheck them after an update. Reopen the plugin and exercise the configured behavior before requesting user feedback.
 - Re-read inventory after each change. On a partial failure, identify the affected plugin and recheck its state before retrying.
 
 ### Output Conditions
 
 #### S03-O01: Verified state
 
-- The inventory confirms the intended presence, enabled state and available version information for each selected plugin. Unresolved discrepancies are identified.
+- The inventory confirms the expected installation and activation state for each selected plugin. The effective settings match the agreed values for each configured plugin. Unresolved discrepancies are identified.
 
 ### Transitions
 
 - Resolve discrepancies before treating an operation as successful. Continue to S04 to validate the resulting user experience.
 
-<a id="stage-s04"></a>
+### S03.1: Folder notes
+
+Maintain [folder navigation](./folder-notes/folder-notes.md) for the selected vault.
+
+#### Input Conditions
+
+##### S03.1-I01: Selected operation
+
+- S02 specifies a Folder notes operation and the owner identifies a folder with an existing same-name note.
+
+#### Actions
+
+- Follow the [Folder notes plan](./folder-notes/plan.md) with the verified vault and sample folder.
+
+#### Output Conditions
+
+##### S03.1-O01: Checked navigation
+
+- The plugin state, settings and navigation result are available for S04. Report any failed check.
+
+#### Transitions
+
+- Return to S03 for remaining selections or proceed through S03 to S04.
+
+### S03.2: Folders to Graph
+
+Show the Double folder hierarchy without including tooling directories or synthetic parent-directory nodes.
+
+#### Input Conditions
+
+##### S03.2-I01: Selected vault and operation
+
+- Confirm the Double vault and the selected operation for `folders2graph`.
+
+#### Actions
+
+- Verify the plugin is enabled. For an authorized configuration change, set `showFolderNodes: true`, `showHeadingNodes: false`, `folderFilterMode: exclude` and `folderFilterHideFiles: true`.
+- Include `tests`, `scripts`, `.dist`, `_media`, `.double`, `.github` and `..` in `folderFilterList`. The `..` entry excludes synthetic branches generated from relative links such as `../../../tests`. Preserve unrelated settings.
+
+#### Output Conditions
+
+##### S03.2-O01: Filtered graph
+
+- Refresh the global graph and inspect its displayed node IDs. Check every path segment, including `..`, rather than only the first directory. None of the excluded segments should appear; `goals/double-obsidian` and its subgoal folders should remain visible.
+
+#### Transitions
+
+- Return to S03; use S04 for the owner's assessment of the graph.
 
 ## S04: Collect User Feedback
 
@@ -134,7 +183,7 @@ Have the user perform the corresponding Double task and assess the outcome.
 
 ### Actions
 
-- Ask the user to perform the task and report what worked, what failed, and their assessment. Append the date, tested versions, relevant settings, result, user feedback and rating to the plugin catalog.
+- Ask the user to perform the task and report what worked, what failed, and their assessment. Append the date, relevant settings, result, user feedback and any volunteered rating to the plugin catalog.
 
 ### Output Conditions
 

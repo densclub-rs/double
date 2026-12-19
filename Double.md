@@ -4,7 +4,7 @@ status: stable
 
 # Double
 
-See the [README](README.md#installation) for installation instructions.
+See the [README](README.md#Installation) for installation instructions.
 
 >
 > **The program that does not exist… *yet* !**
@@ -19,7 +19,7 @@ Here outlines the core ideas that serve as shared rules and community-endorsed c
 If you do not agree with the ideas and concepts below, you have two options:
 
 1. Do not participate in the **Double** project and try to implement your ideas as a separate project.
-2. Present your ideas as described in the [Ideas](#ideas) section and, together with other contributors, help the project evolve by merging individual knowledge and concepts into the **Double** knowledge space.
+2. Present your ideas as described in the [Ideas](#Ideas) section and, together with other contributors, help the project evolve by merging individual knowledge and concepts into the **Double** knowledge space.
 
 
 ## Grand Idea
@@ -47,8 +47,6 @@ Despite the presence of many files in the project directory, ***at the very begi
 
 Ideas are the most general concepts and principles to develop and grow **Double** project. They should describe a philosophy behind a technical solution accepted for the project.
 
-<a id="double-layout-naming-convention"></a>
-
 ### Double layout naming convention
 
 * use [kebab case](https://en.wikipedia.org/wiki/Letter_case#Kebab_case) for naming
@@ -74,7 +72,7 @@ Keep all ideas in the [ideas](ideas/ideas.md) directory.
 
 ## Participants
 
-As mentioned in the [Grand Idea](#grand-idea), the **Double** project is intended to grow within a community of enthusiasts. So, ***at the very beginning***, one more thing is required: a place to keep personal contributions to the project.
+As mentioned in the [Grand Idea](#Grand%20Idea), the **Double** project is intended to grow within a community of enthusiasts. So, ***at the very beginning***, one more thing is required: a place to keep personal contributions to the project.
 
 The [people](people/people.md) directory is that place.
 
@@ -85,10 +83,10 @@ This is **the starting point** for any other Double-based project.
 
 There are only these core concepts:
 
-1. [General Considerations](#general-considerations)
-2. [Grand Idea](#grand-idea)
-3. [Double Layout Naming Convention](#double-layout-naming-convention)
-4. [Ideas' Catalog](#ideas)
-5. [Supposed Community Catalog](#participants)
+1. [General Considerations](#General%20Considerations)
+2. [Grand Idea](#Grand%20Idea)
+3. [Double Layout Naming Convention](#Double%20layout%20naming%20convention)
+4. [Ideas' Catalog](#Ideas)
+5. [Supposed Community Catalog](#Participants)
 6. <a id="very-beginning-md-format">Present the most of knowledge and information in the Markdown format</a>
 7. <a id="very-beginning-language">Main project language is English</a>

@@ -14,8 +14,6 @@ derived-from:
   - user instruction in conversation on 2026-10-15
 ---
 
-<a id="double-installer-validation"></a>
-
 # Goal: Local and Cross-Platform CI Validation of Double Installer
 
 ## Summary
@@ -26,8 +24,8 @@ Own validation and installer release execution separately from parent lifecycle 
 
 ## Parent Integration
 
-Parent [Double Installer](../double-installer.md#double-installer) delegates
-[S06](../plan.md#stage-s06) to this [plan](./plan.md#installproof).
+Parent [Double Installer](../double-installer.md) delegates
+[S06](../plan.md#S06:%20Validate%20and%20document%20the%20installer) to this [plan](./plan.md).
 Input: the current installer candidate, applicable scenarios and selected
 validation environments. Output: test results, platform coverage, candidate
 identity, release-gate status and explicit gaps. If publication is authorized,
@@ -66,8 +64,8 @@ availability, release-gate integration and smoke tag without reducing coverage.
 
 ## Machine of Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#double-installer-validation-path-options).
+Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 7 | [Plan](./plan.md#installproof) |
+| main | 8 | [Plan](./plan.md) |

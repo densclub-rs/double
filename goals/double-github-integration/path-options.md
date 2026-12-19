@@ -14,13 +14,11 @@ derived-from:
   - ./github-actions-maintenance/path-options.md
 ---
 
-<a id="double-github-integration-path-options"></a>
-
 # Path Options: Double GitHub Integration
 
 ## 1. Source Goal
 
-- Goal: [Double GitHub Integration](./double-github-integration.md#double-github-integration)
+- Goal: [Double GitHub Integration](./double-github-integration.md)
 - Current state: the repository has release infrastructure to preserve and maintain.
 - Target state: required directories exist and the maintenance subgoal satisfies its checks.
 - Success criteria: parent directory checks and the subgoal's S01–S04 criteria pass.
@@ -29,16 +27,14 @@ derived-from:
 ## 2. Discovery Scope
 
 - Mode: `research`
-- Sources inspected: [source goal](./double-github-integration.md#double-github-integration),
-  [maintenance goal](./github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance),
-  and [maintenance paths](./github-actions-maintenance/path-options.md#github-actions-maintenance-path-options).
+- Sources inspected: [source goal](./double-github-integration.md),
+  [maintenance goal](./github-actions-maintenance/github-actions-maintenance.md),
+  and [maintenance paths](./github-actions-maintenance/path-options.md).
 - Existing analogs checked: the repository's release-maintenance structure.
 - Known limitations of discovery: this catalog covers release infrastructure;
   site publishing and other GitHub concerns remain outside the current plan.
 
 ## 3. Path Options
-
-<a id="github-actions-release-infrastructure"></a>
 
 ### Path: GitHub Actions Release Infrastructure
 
@@ -56,15 +52,15 @@ derived-from:
 - Reuse / import opportunity: reuse the local maintenance subplan.
 - Lifecycle: included-in-plan
 - Recommendation: include-in-plan
-- Plan element: [S03: Validate Maintenance Subgoal](./plan.md#stage-s03)
-- Delegated subgoal: [GitHub Actions Maintenance](./github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance)
-- Delegated plan: [GitHub Actions Maintenance plan](./github-actions-maintenance/plan.md#releaseguard)
+- Plan element: [S03: Validate Maintenance Subgoal](./plan.md#S03:%20Validate%20Maintenance%20Subgoal)
+- Delegated subgoal: [GitHub Actions Maintenance](./github-actions-maintenance/github-actions-maintenance.md)
+- Delegated plan: [GitHub Actions Maintenance plan](./github-actions-maintenance/plan.md)
 
 ## 4. Comparison
 
 | Path | Fit | Cost | Risk | Uncertainty | Expected Value | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [GitHub Actions Release Infrastructure](#github-actions-release-infrastructure) | high | medium | medium | low | high | include-in-plan |
+| [GitHub Actions Release Infrastructure](#Path:%20GitHub%20Actions%20Release%20Infrastructure) | high | medium | medium | low | high | include-in-plan |
 
 ## 5. Rejected or Deferred Paths
 

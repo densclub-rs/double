@@ -15,7 +15,7 @@ derived-from:
 
 # Double Styles: Concepts
 
-Idea: [Double Styles](./double-styles.md#double-styles)
+Idea: [Double Styles](./double-styles.md)
 
 ## 1. Conceptual Summary
 
@@ -27,9 +27,9 @@ A concept is a stable meaning unit: an entity, relationship, or distinction, rat
 
 ## 3. Core Concepts
 
-<a id="concept-style"></a>
+### Style
 
-### concept-style: Style
+ID: `concept-style`
 
 #### Definition
 
@@ -45,10 +45,10 @@ Makes behavioral preferences reusable independently of a project or a machine's 
 
 #### Related Concepts
 
-- [Role](../machine-of-ideas/machine-of-ideas-concepts.md#concept-role): supplies responsibilities, not behavioral defaults.
-- [Mode](../machine-of-ideas/machine-of-ideas-concepts.md#concept-mode): supplies the current execution purpose and mandatory conditions.
-- [Style Selection](#concept-style-selection): determines where the recommendations apply.
-- [Active Assistance](../double-agent/double-agent-concepts.md#concept-active-assistance): Double Agent helps define and connect styles.
+- [Role](../machine-of-ideas/machine-of-ideas-concepts.md#Role): supplies responsibilities, not behavioral defaults.
+- [Mode](../machine-of-ideas/machine-of-ideas-concepts.md#Mode): supplies the current execution purpose and mandatory conditions.
+- [Style Selection](#Style%20Selection): determines where the recommendations apply.
+- [Active Assistance](../double-agent/double-agent-concepts.md#Active%20Assistance): Double Agent helps define and connect styles.
 
 #### Boundaries
 
@@ -58,9 +58,9 @@ A style is guidance, not a replacement workflow or a mandatory machine-compatibi
 
 None at the conceptual level. Working contracts identify resources by catalog-relative Markdown paths.
 
-<a id="concept-style-selection"></a>
+### Style Selection
 
-### concept-style-selection: Style Selection
+ID: `concept-style-selection`
 
 #### Definition
 
@@ -76,10 +76,10 @@ Explains how shared resources produce context-specific behavior without copies o
 
 #### Related Concepts
 
-- [Style](#concept-style): the selected recommendations.
-- [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge): existing rules carry the selection.
-- [Role](../machine-of-ideas/machine-of-ideas-concepts.md#concept-role): provides the responsibility context.
-- [Mode](../machine-of-ideas/machine-of-ideas-concepts.md#concept-mode): supplies the execution context without changing style selection by itself.
+- [Style](#Style): the selected recommendations.
+- [Project and Group Knowledge](../double-agent/double-agent-concepts.md#Project%20and%20Group%20Knowledge): existing rules carry the selection.
+- [Role](../machine-of-ideas/machine-of-ideas-concepts.md#Role): provides the responsibility context.
+- [Mode](../machine-of-ideas/machine-of-ideas-concepts.md#Mode): supplies the execution context without changing style selection by itself.
 
 #### Boundaries
 
@@ -95,10 +95,10 @@ Existing concepts are reused rather than defined again:
 
 | Existing concept | Use here |
 | --- | --- |
-| [Role](../machine-of-ideas/machine-of-ideas-concepts.md#concept-role) | Responsibility model independent of behavioral defaults. |
-| [Mode](../machine-of-ideas/machine-of-ideas-concepts.md#concept-mode) | Execution lens whose essential purpose and conditions remain binding. |
-| [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge) | Rules that select styles and their scope. |
-| [Active Assistance](../double-agent/double-agent-concepts.md#concept-active-assistance) | Double Agent's help with defining and connecting styles. |
+| [Role](../machine-of-ideas/machine-of-ideas-concepts.md#Role) | Responsibility model independent of behavioral defaults. |
+| [Mode](../machine-of-ideas/machine-of-ideas-concepts.md#Mode) | Execution lens whose essential purpose and conditions remain binding. |
+| [Project and Group Knowledge](../double-agent/double-agent-concepts.md#Project%20and%20Group%20Knowledge) | Rules that select styles and their scope. |
+| [Active Assistance](../double-agent/double-agent-concepts.md#Active%20Assistance) | Double Agent's help with defining and connecting styles. |
 
 The global catalog, `custom/`, Markdown files, `double-installer`, rereading, warnings, and optional pull requests are storage forms, tools, mechanisms, or actions. They do not need separate concepts for this idea.
 

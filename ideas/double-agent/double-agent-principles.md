@@ -14,7 +14,7 @@ derived-from:
 
 # Principle Artifact: Double Agent
 
-Idea: [Double Agent](./double-agent.md#double-agent)
+Idea: [Double Agent](./double-agent.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -26,8 +26,9 @@ A principle is a stable normative ground derived from an idea and its conceptual
 
 ## 3. Core Principles
 
-<a id="principle-active-human-assistance"></a>
-### principle-active-human-assistance: Active Assistance Under Human Direction
+### Active Assistance Under Human Direction
+
+ID: `principle-active-human-assistance`
 
 #### Statement
 
@@ -35,7 +36,7 @@ Support people actively across as wide a range of project work with Double as po
 
 #### Derived From
 
-- Concepts: [Active Assistance](./double-agent-concepts.md#concept-active-assistance), [Human Direction](./double-agent-concepts.md#concept-human-direction).
+- Concepts: [Active Assistance](./double-agent-concepts.md#Active%20Assistance), [Human Direction](./double-agent-concepts.md#Human%20Direction).
 - Source relationship: advice and agreed action serve a person's direction.
 - Idea: sections 1 and 4; explicit.
 
@@ -62,8 +63,9 @@ Breadth is an aspiration, not a claim that every activity is supported today.
 
 None identified.
 
-<a id="principle-learned-machine-development"></a>
-### principle-learned-machine-development: Develop Machines With Accumulated Experience
+### Develop Machines With Accumulated Experience
+
+ID: `principle-learned-machine-development`
 
 #### Statement
 
@@ -71,7 +73,7 @@ Bring explicit analysis and accumulated knowledge to creating and developing mac
 
 #### Derived From
 
-- Concepts: [Machine Development](./double-agent-concepts.md#concept-machine-development), [Formalized Analysis and Experience](./double-agent-concepts.md#concept-formalized-analysis).
+- Concepts: [Machine Development](./double-agent-concepts.md#Machine%20Development), [Formalized Analysis and Experience](./double-agent-concepts.md#Formalized%20Analysis%20and%20Experience).
 - Source relationship: formalism makes experience useful in development.
 - Idea: sections 3, 4, and 6; explicit.
 
@@ -97,8 +99,9 @@ The principle does not prescribe a method or guarantee that all mistakes will be
 
 None identified.
 
-<a id="principle-two-consistency-dimensions"></a>
-### principle-two-consistency-dimensions: Examine Three Areas of Consistency
+### Examine Three Areas of Consistency
+
+ID: `principle-two-consistency-dimensions`
 
 #### Statement
 
@@ -106,7 +109,7 @@ Assess machine development against Double's foundational ideas, the machine's ow
 
 #### Derived From
 
-- Concepts: [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency), [Formalized Analysis and Experience](./double-agent-concepts.md#concept-formalized-analysis).
+- Concepts: [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas), [Formalized Analysis and Experience](./double-agent-concepts.md#Formalized%20Analysis%20and%20Experience).
 - Source relationship: foundational, machine-internal, and inter-machine consistency are complementary.
 - Idea: section 4; explicit.
 
@@ -131,8 +134,9 @@ The principle does not fix a judgment for every inter-machine inconsistency.
 
 None identified.
 
-<a id="principle-informed-plan-agreement"></a>
-### principle-informed-plan-agreement: Reveal Findings Before Plan Agreement
+### Reveal Findings Before Plan Agreement
+
+ID: `principle-informed-plan-agreement`
 
 #### Statement
 
@@ -140,7 +144,7 @@ Validate proposed machine changes before seeking agreement on their plan, presen
 
 #### Derived From
 
-- Concepts: [Informed Change Agreement](./double-agent-concepts.md#concept-informed-change-agreement), [Human Direction](./double-agent-concepts.md#concept-human-direction), [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency).
+- Concepts: [Informed Change Agreement](./double-agent-concepts.md#Informed%20Change%20Agreement), [Human Direction](./double-agent-concepts.md#Human%20Direction), [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas).
 - Source relationship: analysis precedes an informed human decision.
 - Idea: section 4; explicit.
 
@@ -167,8 +171,9 @@ This does not make every finding an unconditional block on local work.
 
 None identified.
 
-<a id="principle-local-and-public-boundaries"></a>
-### principle-local-and-public-boundaries: Respect Local Choice and Public Foundations
+### Respect Local Choice and Public Foundations
+
+ID: `principle-local-and-public-boundaries`
 
 #### Statement
 
@@ -176,7 +181,7 @@ Respect the person's choice to continue with a local machine despite a foundatio
 
 #### Derived From
 
-- Concepts: [Local and Public Contexts](./double-agent-concepts.md#concept-local-public-contexts), [Human Direction](./double-agent-concepts.md#concept-human-direction), [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency).
+- Concepts: [Local and Public Contexts](./double-agent-concepts.md#Local%20and%20Public%20Contexts), [Human Direction](./double-agent-concepts.md#Human%20Direction), [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas).
 - Source relationship: local choice and public participation have distinct boundaries.
 - Idea: section 4; explicit.
 
@@ -202,8 +207,9 @@ This does not specify a public contribution procedure or impose a fixed outcome 
 
 None identified.
 
-<a id="principle-scoped-rules-as-knowledge"></a>
-### principle-scoped-rules-as-knowledge: Treat Project and Group Rules as Scoped Knowledge
+### Treat Project and Group Rules as Scoped Knowledge
+
+ID: `principle-scoped-rules-as-knowledge`
 
 #### Statement
 
@@ -211,7 +217,7 @@ Represent project and group rules as knowledge associated with their respective 
 
 #### Derived From
 
-- Concepts: [Project and Group Knowledge](./double-agent-concepts.md#concept-scoped-project-knowledge), [Active Assistance](./double-agent-concepts.md#concept-active-assistance).
+- Concepts: [Project and Group Knowledge](./double-agent-concepts.md#Project%20and%20Group%20Knowledge), [Active Assistance](./double-agent-concepts.md#Active%20Assistance).
 - Source relationship: project-specific and shared group knowledge support project activity; directory hierarchy connects a project to its group.
 - Idea: section 4 and notes; representation and scope are explicit. Group location and precedence follow the user's clarification of this principle.
 
@@ -240,8 +246,9 @@ Each level uses `.double-rules/` and its index. Strict reproducible release-vers
 
 None identified at the principle level.
 
-<a id="principle-explicit-collaborative-entry"></a>
-### principle-explicit-collaborative-entry: Enter Collaborative Work Explicitly
+### Enter Collaborative Work Explicitly
+
+ID: `principle-explicit-collaborative-entry`
 
 #### Statement
 
@@ -249,9 +256,9 @@ Start or continue collaborative work at a participant's explicit request. Make r
 
 #### Derived From
 
-- [Collaborative Work](./double-agent-concepts.md#concept-collaborative-work)
-- [Work Session](./double-agent-concepts.md#concept-work-session)
-- [Human Direction](./double-agent-concepts.md#concept-human-direction)
+- [Collaborative Work](./double-agent-concepts.md#Collaborative%20Work)
+- [Work Session](./double-agent-concepts.md#Work%20Session)
+- [Human Direction](./double-agent-concepts.md#Human%20Direction)
 - Idea section 4.1 and the collaborative goal example in section 7.
 
 #### Rationale
@@ -278,8 +285,9 @@ An overlap can prompt a conversation. Any restriction on proceeding comes from p
 
 None identified at the principle level.
 
-<a id="principle-integrate-checked-contributions"></a>
-### principle-integrate-checked-contributions: Integrate Checked Contributions
+### Integrate Checked Contributions
+
+ID: `principle-integrate-checked-contributions`
 
 #### Statement
 
@@ -287,9 +295,9 @@ Check the selected contributions together against the current integration target
 
 #### Derived From
 
-- [Contribution](./double-agent-concepts.md#concept-contribution)
-- [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work)
-- [Human Direction](./double-agent-concepts.md#concept-human-direction)
+- [Contribution](./double-agent-concepts.md#Contribution)
+- [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work)
+- [Human Direction](./double-agent-concepts.md#Human%20Direction)
 - Idea section 4.1 and the goal evidence example in section 7.
 
 #### Rationale
@@ -316,8 +324,9 @@ Double Agent coordinates integration. Specialized machines apply the checks for 
 
 None identified at the principle level.
 
-<a id="principle-guide-parallel-work-from-state"></a>
-### principle-guide-parallel-work-from-state: Guide Parallel Work From Its State
+### Guide Parallel Work From Its State
+
+ID: `principle-guide-parallel-work-from-state`
 
 #### Statement
 
@@ -325,8 +334,8 @@ Enter local parallel work on explicit request. Inspect the current state and off
 
 #### Derived From
 
-- [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work)
-- [Work Session](./double-agent-concepts.md#concept-work-session)
+- [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work)
+- [Work Session](./double-agent-concepts.md#Work%20Session)
 - Idea section 4.1 and the two parallel-work examples in section 7.
 
 #### Rationale
@@ -352,8 +361,9 @@ The same coordination lifecycle supports both modes. Collaborative entry also ap
 
 None identified at the principle level.
 
-<a id="principle-separate-integration-and-publication"></a>
-### principle-separate-integration-and-publication: Separate Integration and Publication Decisions
+### Separate Integration and Publication Decisions
+
+ID: `principle-separate-integration-and-publication`
 
 #### Statement
 
@@ -361,9 +371,9 @@ Keep contribution selection, local integration, remote publication, and release 
 
 #### Derived From
 
-- [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work)
-- [Contribution](./double-agent-concepts.md#concept-contribution)
-- [Human Direction](./double-agent-concepts.md#concept-human-direction)
+- [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work)
+- [Contribution](./double-agent-concepts.md#Contribution)
+- [Human Direction](./double-agent-concepts.md#Human%20Direction)
 - Idea section 4.1 and the selective local integration example in section 7.
 
 #### Rationale

@@ -13,13 +13,11 @@ derived-from:
   - ./double-installer.md
 ---
 
-<a id="double-installer-path-options"></a>
-
 # Path Options: Minimal Double Bash Installer
 
 ## 1. Source Goal
 
-- Goal: [Double Installer](./double-installer.md#double-installer).
+- Goal: [Double Installer](./double-installer.md).
 - Current state: the installer and registry exist; their current behavior and
   compatibility with the target state need reassessment before refactoring.
 - Target state: one Bash installer manages release downloads, machine
@@ -85,8 +83,6 @@ planning:
 - Coordinate bootstrap-owned executable placement and cleanup ownership with
   the owner of installer distribution; do not expand this goal into bootstrap development.
 
-<a id="path-direct-release-api"></a>
-
 ## 3. Path Options
 
 ### 3.1. Path: Direct Release API Consumer
@@ -109,11 +105,9 @@ planning:
   policy, and cross-platform behavior are planning and validation work.
 - Reuse / import opportunity: consume the current release contract unchanged.
 - Lifecycle: included-in-plan.
-- Plan element: [Direct API branch S02A](./plan.md#stage-s02a).
+- Plan element: [Direct API branch S02A](./plan.md#S02A:%20Consume%20releases%20through%20the%20direct%20API).
 - Recommendation: include-in-plan as the recommended first-version candidate,
   subject to later user review and selection.
-
-<a id="path-github-cli-consumer"></a>
 
 ### 3.2. Path: GitHub CLI Release Consumer
 
@@ -136,15 +130,15 @@ planning:
 - Reuse / import opportunity: reuse an existing GitHub CLI installation;
   publication permissions are not required to consume public releases.
 - Lifecycle: included-in-plan.
-- Plan element: [GitHub CLI branch S02B](./plan.md#stage-s02b).
+- Plan element: [GitHub CLI branch S02B](./plan.md#S02B:%20Consume%20releases%20through%20GitHub%20CLI).
 - Recommendation: keep-as-alternative.
 
 ## 4. Comparison
 
 | Path | Fit | Cost | Risk | Uncertainty | Expected Value | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Direct API](#path-direct-release-api) | High | Medium | Medium | Medium | High | Recommend for first version |
-| [GitHub CLI](#path-github-cli-consumer) | High | Medium | Medium | Medium | Medium–high | Keep as alternative |
+| [Direct API](#3.%20Path%20Options) | High | Medium | Medium | Medium | High | Recommend for first version |
+| [GitHub CLI](#3.2.%20Path:%20GitHub%20CLI%20Release%20Consumer) | High | Medium | Medium | Medium | Medium–high | Keep as alternative |
 
 The direct API candidate favors low adoption friction; the GitHub CLI
 candidate favors reuse of a dedicated client. Neither choice removes the main

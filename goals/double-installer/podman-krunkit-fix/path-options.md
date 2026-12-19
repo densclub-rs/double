@@ -14,15 +14,13 @@ derived-from:
   - ./podman-krunkit-fix.md
 ---
 
-<a id="podman-krunkit-fix-path-options"></a>
-
 # Path Options: Startable Podman VM
 
 ## 1. Source Goal
 
-- Goal: [Podman krunkit Fix](./podman-krunkit-fix.md#podman-krunkit-fix).
-- Parent: [Double Installer](../double-installer.md#double-installer),
-  [S05R](../plan.md#stage-s05r), before S06.
+- Goal: [Podman krunkit Fix](./podman-krunkit-fix.md).
+- Parent: [Double Installer](../double-installer.md),
+  [S05R](../plan.md#S05R:%20Prepare%20the%20Linux%20validation%20environment), before S06.
 - Input: installed Podman; output: a VM with successful startup/running-state evidence.
 - Reuse: standalone or referenced by other plans; inspect each host/machine anew.
 - Constraints: preserve existing data; no unreviewed VM deletion/recreation.
@@ -41,8 +39,6 @@ derived-from:
 
 ## 3. Path Options
 
-<a id="path-restore-libkrun"></a>
-
 ### 3.1. Restore the Existing libkrun Runtime
 
 - Path id: `path-restore-libkrun`; type: minimal.
@@ -60,10 +56,8 @@ derived-from:
   resolve by read-only inspection and validation in the reviewed realization.
 - Reuse: diagnose first on every invocation; no-op success for a suitable
   already-running VM; install only when needed and authorized.
-- Lifecycle: included-in-plan; plan element: [Restore libkrun](./plan.md#stage-s02a).
+- Lifecycle: included-in-plan; plan element: [Restore libkrun](./plan.md#S02A:%20Restore%20the%20libkrun%20runtime).
 - Recommendation: include-in-plan as a candidate when preserving the existing VM is feasible.
-
-<a id="path-applehv"></a>
 
 ### 3.2. Use an applehv Machine
 
@@ -83,15 +77,15 @@ derived-from:
   these need validation before reporting success.
 - Reuse: machine name/provider are invocation context; preserve caller-owned
   defaults and data unless a separate change is explicitly selected.
-- Lifecycle: included-in-plan; plan element: [Prepare applehv](./plan.md#stage-s02b).
+- Lifecycle: included-in-plan; plan element: [Prepare applehv](./plan.md#S02B:%20Prepare%20an%20applehv%20machine).
 - Recommendation: keep-as-alternative when applehv is supported.
 
 ## 4. Comparison
 
 | Path | Fit | Cost | Risk | Uncertainty | Value | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Restore libkrun](#path-restore-libkrun) | High | Low–medium | Medium | Medium | Existing VM preserved | First candidate |
-| [applehv](#path-applehv) | High | Medium | Medium | Medium | Alternative startable VM | Alternative |
+| [Restore libkrun](#3.1.%20Restore%20the%20Existing%20libkrun%20Runtime) | High | Low–medium | Medium | Medium | Existing VM preserved | First candidate |
+| [applehv](#3.2.%20Use%20an%20applehv%20Machine) | High | Medium | Medium | Medium | Alternative startable VM | Alternative |
 
 Both paths require host-specific diagnosis and explicit selection before action.
 

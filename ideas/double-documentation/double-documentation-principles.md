@@ -20,12 +20,12 @@ derived-from:
 
 # Double Documentation: Principles
 
-Idea: [Double Documentation](./double-documentation.md#double-documentation)
+Idea: [Double Documentation](./double-documentation.md)
 
 ## Machine of Goals
 
-### [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#principle-preserve-documented-execution)
+### [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#Preserve%20Execution%20as%20Evidence%20and%20Documentation)
 
-### [Plan as an Understandable Transition Graph](../machine-of-goals/machine-of-goals-principles.md#principle-plan-as-an-understandable-transition-graph)
+### [Plan as an Understandable Transition Graph](../machine-of-goals/machine-of-goals-principles.md#Plan%20as%20an%20Understandable%20Transition%20Graph)
 
-### [Use Divergence to Refine Shared Models](../machine-of-goals/machine-of-goals-principles.md#principle-use-divergence-to-refine-shared-models)
+### [Use Divergence to Refine Shared Models](../machine-of-goals/machine-of-goals-principles.md#Use%20Divergence%20to%20Refine%20Shared%20Models)

@@ -16,7 +16,7 @@ derived-from:
 
 # Concept Artifact: Machine of Ideas
 
-Idea: [Machine of Ideas](./machine-of-ideas.md#machine-of-ideas)
+Idea: [Machine of Ideas](./machine-of-ideas.md)
 
 ## 1. Conceptual Summary
 
@@ -36,9 +36,9 @@ It is not yet a principle, requirement, task, design decision, architecture, or 
 
 ## 3. Core Concepts
 
-<a id="concept-idea-machine"></a>
+### Idea of Machine
 
-### concept-idea-machine: Idea of Machine
+ID: `concept-idea-machine`
 
 #### Definition
 
@@ -55,9 +55,9 @@ This is the umbrella concept that gives the other concepts their place. It expla
 
 #### Related Concepts
 
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-idea-artifact`](#concept-idea-artifact-idea-artifact)
-- Other relations: [`concept-self-evolving-working-form`](#concept-self-evolving-working-form-self-evolving-working-form)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-idea-artifact`](#Idea%20Artifact)
+- Other relations: [`concept-self-evolving-working-form`](#Self-Evolving%20Working%20Form)
 
 #### Boundaries
 
@@ -69,9 +69,9 @@ This is the umbrella concept that gives the other concepts their place. It expla
 
 No open questions are currently recorded.
 
-<a id="concept-idea-artifact"></a>
+### Idea Artifact
 
-### concept-idea-artifact: Idea Artifact
+ID: `concept-idea-artifact`
 
 #### Definition
 
@@ -88,9 +88,9 @@ It is the first stable public form of the idea and a source for later conceptual
 
 #### Related Concepts
 
-- Other relations: [`concept-idea-machine`](#concept-idea-machine)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
+- Other relations: [`concept-idea-machine`](#Idea%20of%20Machine)
+- Other relations: [`concept-traceability`](#Traceability)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
 
 #### Boundaries
 
@@ -102,9 +102,9 @@ It is the first stable public form of the idea and a source for later conceptual
 
 No open questions are currently recorded.
 
-<a id="concept-mini-idea"></a>
+### Mini Idea
 
-### concept-mini-idea: Mini Idea
+ID: `concept-mini-idea`
 
 #### Definition
 
@@ -122,10 +122,10 @@ It gives the machine a light but traceable form for working on one aspect of an 
 
 #### Related Concepts
 
-- Other relations: [`concept-idea-artifact`](#concept-idea-artifact-idea-artifact)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
-- Other relations: [`concept-human-clarification-loop`](#concept-human-clarification-loop-human-clarification-loop)
+- Other relations: [`concept-idea-artifact`](#Idea%20Artifact)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-traceability`](#Traceability)
+- Other relations: [`concept-human-clarification-loop`](#Human%20Clarification%20Loop)
 
 #### Boundaries
 
@@ -139,9 +139,9 @@ It gives the machine a light but traceable form for working on one aspect of an 
 
 No open questions are currently recorded.
 
-<a id="concept-workflow-stage"></a>
+### Workflow Stage
 
-### concept-workflow-stage: Workflow Stage
+ID: `concept-workflow-stage`
 
 #### Definition
 
@@ -158,9 +158,9 @@ It makes the machine reproducible by distinguishing what kind of work is happeni
 
 #### Related Concepts
 
-- Other relations: [`concept-stage-agent`](#concept-stage-agent-stage-agent)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-transition-condition`](#concept-transition-condition-transition-condition)
+- Other relations: [`concept-stage-agent`](#Stage%20Agent)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-transition-condition`](#Transition%20Condition)
 
 #### Boundaries
 
@@ -172,9 +172,9 @@ It makes the machine reproducible by distinguishing what kind of work is happeni
 
 No open questions are currently recorded.
 
-<a id="concept-stage-agent"></a>
+### Stage Agent
 
-### concept-stage-agent: Stage Agent
+ID: `concept-stage-agent`
 
 #### Definition
 
@@ -191,9 +191,9 @@ It is the operational performer of a stage. The agent executes a stage, but does
 
 #### Related Concepts
 
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-role`](#concept-role-role)
-- Other relations: [`concept-mode`](#concept-mode-mode)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-role`](#Role)
+- Other relations: [`concept-mode`](#Mode)
 
 #### Boundaries
 
@@ -205,9 +205,9 @@ It is the operational performer of a stage. The agent executes a stage, but does
 
 No open questions are currently recorded.
 
-<a id="concept-role"></a>
+### Role
 
-### concept-role: Role
+ID: `concept-role`
 
 #### Definition
 
@@ -224,9 +224,9 @@ It separates an agent's responsibility model from a particular mode or execution
 
 #### Related Concepts
 
-- Other relations: [`concept-stage-agent`](#concept-stage-agent-stage-agent)
-- Other relations: [`concept-mode`](#concept-mode-mode)
-- Other relations: [`concept-boundary-discipline`](#concept-boundary-discipline-boundary-discipline)
+- Other relations: [`concept-stage-agent`](#Stage%20Agent)
+- Other relations: [`concept-mode`](#Mode)
+- Other relations: [`concept-boundary-discipline`](#Boundary%20Discipline)
 
 #### Boundaries
 
@@ -238,9 +238,9 @@ It separates an agent's responsibility model from a particular mode or execution
 
 No open questions are currently recorded.
 
-<a id="concept-mode"></a>
+### Mode
 
-### concept-mode: Mode
+ID: `concept-mode`
 
 #### Definition
 
@@ -257,9 +257,9 @@ It lets the same stage be performed with different cognitive or service behavior
 
 #### Related Concepts
 
-- Other relations: [`concept-stage-agent`](#concept-stage-agent-stage-agent)
-- Other relations: [`concept-role`](#concept-role-role)
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
+- Other relations: [`concept-stage-agent`](#Stage%20Agent)
+- Other relations: [`concept-role`](#Role)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
 
 #### Boundaries
 
@@ -271,9 +271,9 @@ It lets the same stage be performed with different cognitive or service behavior
 
 No open questions are currently recorded.
 
-<a id="concept-multilingual-artifact-form"></a>
+### Multilingual Artifact Form
 
-### concept-multilingual-artifact-form: Multilingual Artifact Form
+ID: `concept-multilingual-artifact-form`
 
 #### Definition
 
@@ -290,10 +290,10 @@ It allows the machine to preserve the living context of thought in the user's na
 
 #### Related Concepts
 
-- Other relations: [`concept-human-clarification-loop`](#concept-human-clarification-loop-human-clarification-loop)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-idea-artifact`](#concept-idea-artifact-idea-artifact)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
+- Other relations: [`concept-human-clarification-loop`](#Human%20Clarification%20Loop)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-idea-artifact`](#Idea%20Artifact)
+- Other relations: [`concept-traceability`](#Traceability)
 
 #### Boundaries
 
@@ -306,9 +306,9 @@ It allows the machine to preserve the living context of thought in the user's na
 
 No open questions are currently recorded.
 
-<a id="concept-artifact-contract"></a>
+### Artifact Contract
 
-### concept-artifact-contract: Artifact Contract
+ID: `concept-artifact-contract`
 
 #### Definition
 
@@ -325,9 +325,9 @@ It makes stage outputs comparable, reusable, and discoverable from their source 
 
 #### Related Concepts
 
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
-- Other relations: [`concept-idea-artifact`](#concept-idea-artifact-idea-artifact)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-traceability`](#Traceability)
+- Other relations: [`concept-idea-artifact`](#Idea%20Artifact)
 
 #### Boundaries
 
@@ -339,9 +339,9 @@ It makes stage outputs comparable, reusable, and discoverable from their source 
 
 No open questions are currently recorded.
 
-<a id="concept-registry"></a>
+### Registry
 
-### concept-registry: Registry
+ID: `concept-registry`
 
 #### Definition
 
@@ -358,9 +358,9 @@ Registries make the machine loadable by agents and understandable to humans. The
 
 #### Related Concepts
 
-- Other relations: [`concept-operational-workspace`](#concept-operational-workspace-operational-workspace)
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-stage-agent`](#concept-stage-agent-stage-agent)
+- Other relations: [`concept-operational-workspace`](#Operational%20Workspace)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-stage-agent`](#Stage%20Agent)
 
 #### Boundaries
 
@@ -372,9 +372,9 @@ Registries make the machine loadable by agents and understandable to humans. The
 
 No open questions are currently recorded.
 
-<a id="concept-operational-workspace"></a>
+### Operational Workspace
 
-### concept-operational-workspace: Operational Workspace
+ID: `concept-operational-workspace`
 
 #### Definition
 
@@ -391,9 +391,9 @@ It names the operational side of the machine apart from human-facing project doc
 
 #### Related Concepts
 
-- Other relations: [`concept-project-documentation-layer`](#concept-project-documentation-layer-project-documentation-layer)
-- Other relations: [`concept-registry`](#concept-registry-registry)
-- Other relations: [`concept-self-evolving-working-form`](#concept-self-evolving-working-form-self-evolving-working-form)
+- Other relations: [`concept-project-documentation-layer`](#Project%20Documentation%20Layer)
+- Other relations: [`concept-registry`](#Registry)
+- Other relations: [`concept-self-evolving-working-form`](#Self-Evolving%20Working%20Form)
 
 #### Boundaries
 
@@ -405,9 +405,9 @@ It names the operational side of the machine apart from human-facing project doc
 
 No open questions are currently recorded.
 
-<a id="concept-project-documentation-layer"></a>
+### Project Documentation Layer
 
-### concept-project-documentation-layer: Project Documentation Layer
+ID: `concept-project-documentation-layer`
 
 #### Definition
 
@@ -424,9 +424,9 @@ It names the human-facing side of the machine where meaning, origin, and develop
 
 #### Related Concepts
 
-- Other relations: [`concept-operational-workspace`](#concept-operational-workspace-operational-workspace)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
+- Other relations: [`concept-operational-workspace`](#Operational%20Workspace)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-traceability`](#Traceability)
 
 #### Boundaries
 
@@ -437,9 +437,9 @@ It names the human-facing side of the machine where meaning, origin, and develop
 
 No open questions are currently recorded.
 
-<a id="concept-traceability"></a>
+### Traceability
 
-### concept-traceability: Traceability
+ID: `concept-traceability`
 
 #### Definition
 
@@ -456,9 +456,9 @@ It names the continuity by which later work remains understandable as derived fr
 
 #### Related Concepts
 
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-boundary-discipline`](#concept-boundary-discipline-boundary-discipline)
-- Other relations: [`concept-self-evolving-working-form`](#concept-self-evolving-working-form-self-evolving-working-form)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-boundary-discipline`](#Boundary%20Discipline)
+- Other relations: [`concept-self-evolving-working-form`](#Self-Evolving%20Working%20Form)
 
 #### Boundaries
 
@@ -470,9 +470,9 @@ It names the continuity by which later work remains understandable as derived fr
 
 No open questions are currently recorded.
 
-<a id="concept-boundary-discipline"></a>
+### Boundary Discipline
 
-### concept-boundary-discipline: Boundary Discipline
+ID: `concept-boundary-discipline`
 
 #### Definition
 
@@ -489,9 +489,9 @@ It names the conceptual distinction between layers of work, especially between u
 
 #### Related Concepts
 
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-role`](#concept-role-role)
-- Other relations: [`concept-transition-condition`](#concept-transition-condition-transition-condition)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-role`](#Role)
+- Other relations: [`concept-transition-condition`](#Transition%20Condition)
 
 #### Boundaries
 
@@ -503,9 +503,9 @@ It names the conceptual distinction between layers of work, especially between u
 
 No open questions are currently recorded.
 
-<a id="concept-transition-condition"></a>
+### Transition Condition
 
-### concept-transition-condition: Transition Condition
+ID: `concept-transition-condition`
 
 #### Definition
 
@@ -522,9 +522,9 @@ It turns the workflow from a loose sequence into a controlled process. A stage c
 
 #### Related Concepts
 
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-boundary-discipline`](#concept-boundary-discipline-boundary-discipline)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-boundary-discipline`](#Boundary%20Discipline)
 
 #### Boundaries
 
@@ -536,9 +536,9 @@ It turns the workflow from a loose sequence into a controlled process. A stage c
 
 No open questions are currently recorded.
 
-<a id="concept-self-evolving-working-form"></a>
+### Self-Evolving Working Form
 
-### concept-self-evolving-working-form: Self-Evolving Working Form
+ID: `concept-self-evolving-working-form`
 
 #### Definition
 
@@ -555,9 +555,9 @@ It explains why the machine is not only a fixed template pipeline.
 
 #### Related Concepts
 
-- Other relations: [`concept-idea-machine`](#concept-idea-machine)
-- Other relations: [`concept-operational-workspace`](#concept-operational-workspace-operational-workspace)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
+- Other relations: [`concept-idea-machine`](#Idea%20of%20Machine)
+- Other relations: [`concept-operational-workspace`](#Operational%20Workspace)
+- Other relations: [`concept-traceability`](#Traceability)
 
 #### Boundaries
 
@@ -569,9 +569,9 @@ It explains why the machine is not only a fixed template pipeline.
 
 No open questions are currently recorded.
 
-<a id="concept-human-clarification-loop"></a>
+### Human Clarification Loop
 
-### concept-human-clarification-loop: Human Clarification Loop
+ID: `concept-human-clarification-loop`
 
 #### Definition
 
@@ -589,10 +589,10 @@ It keeps the machine from treating missing context as something the agent should
 
 #### Related Concepts
 
-- Other relations: [`concept-workflow-stage`](#concept-workflow-stage-workflow-stage)
-- Other relations: [`concept-idea-artifact`](#concept-idea-artifact-idea-artifact)
-- Other relations: [`concept-artifact-contract`](#concept-artifact-contract-artifact-contract)
-- Other relations: [`concept-traceability`](#concept-traceability-traceability)
+- Other relations: [`concept-workflow-stage`](#Workflow%20Stage)
+- Other relations: [`concept-idea-artifact`](#Idea%20Artifact)
+- Other relations: [`concept-artifact-contract`](#Artifact%20Contract)
+- Other relations: [`concept-traceability`](#Traceability)
 
 #### Boundaries
 

@@ -10,8 +10,6 @@ derived-from:
   - ideas/machine-of-ideas/concept-extraction/concept-extraction.md
 ---
 
-<a id="principle-synthesis"></a>
-
 # Idea: Principle Synthesis
 
 ![Principle Synthesis](../../../_media/machine-of-ideas/principle-synthesis-illustration.png)
@@ -111,7 +109,7 @@ A preliminary structure for a principle artifact:
 ```md
 # Principle Artifact: <Title>
 
-Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
+Idea: [<Root Idea Title>](./<root-idea-id>.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -119,9 +117,9 @@ Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
 
 ## 3. Core Principles
 
-<a id="<principle-id>"></a>
+### <Principle Name>
 
-### <principle-id>: <Principle Name>
+ID: `<principle-id>`
 
 #### Statement
 

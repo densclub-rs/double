@@ -15,8 +15,6 @@ derived-from:
   - .double/agents/
 ---
 
-<a id="double-main-modules"></a>
-
 # Main Double Modules
 
 ## Description

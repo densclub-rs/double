@@ -9,17 +9,15 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-system-installer
 branch: main
-plan-revision: 2
+plan-revision: 3
 derived-from:
   - ./double-system-installer.md
   - ./path-options.md
 ---
 
-<a id="doublebootstrap"></a>
-
 # Plan: Double System Installer / main
 
-Goal: [Double System Installer](./double-system-installer.md#double-system-installer)
+Goal: [Double System Installer](./double-system-installer.md)
 
 ## Model
 
@@ -30,8 +28,8 @@ Goal: [Double System Installer](./double-system-installer.md#double-system-insta
 
 ## Selection and Control Boundaries
 
-- Recommended path: [published release asset](./path-options.md#release-asset-bootstrap), using existing installer packaging. [Versioned bundle](./path-options.md#versioned-bundle-bootstrap) and [pinned repository source](./path-options.md#repository-source-bootstrap) remain alternatives requiring model revision before their execution.
-- Entry stage: [S01](#stage-s01). Each subsequent stage requires accepted output of its predecessor.
+- Recommended path: [published release asset](./path-options.md#3.1.%20Path:%20Bootstrap%20from%20a%20published%20release%20asset), using existing installer packaging. [Versioned bundle](./path-options.md#3.2.%20Path:%20Bootstrap%20from%20a%20versioned%20distribution%20bundle) and [pinned repository source](./path-options.md#3.3.%20Path:%20Bootstrap%20from%20a%20pinned%20repository%20source) remain alternatives requiring model revision before their execution.
+- Entry stage: [S01](#S01:%20Define%20Distribution%20Contract). Each subsequent stage requires accepted output of its predecessor.
 - First iteration covers Linux and macOS, both user and system scopes. Windows Git Bash support, its system-wide path, PATH handling and platform evidence belong to a second iteration; do not claim the overall goal fully achieved until those requirements are verified and accepted.
 - The previous realization's S01 decisions and evidence remain historical; check their applicability against this revision before reusing them. Unconfirmed outputs do not become accepted merely through succession.
 - Resolve release selection, hosting, installation locations, permissions, dependencies, integrity and replacement semantics in S01; present material choices for user decision. If these decisions materially change this model, revise and review it before further action.
@@ -42,12 +40,10 @@ Goal: [Double System Installer](./double-system-installer.md#double-system-insta
 
 | Stage | Input | Output | Next |
 | --- | --- | --- | --- |
-| [S01: Define Distribution Contract](#stage-s01) | Goal and release evidence | Reviewed distribution and installation decisions | [S02](#stage-s02) |
-| [S02: Implement Bootstrap](#stage-s02) | Accepted contract | Bootstrap and documentation | [S03](#stage-s03) |
-| [S03: Validate Installation](#stage-s03) | Bootstrap and test environments | Platform and failure evidence | [S04](#stage-s04) |
-| [S04: Prepare Distribution](#stage-s04) | Accepted validation evidence | Reviewable publication package and goal assessment | End |
-
-<a id="stage-s01"></a>
+| [S01: Define Distribution Contract](#S01:%20Define%20Distribution%20Contract) | Goal and release evidence | Reviewed distribution and installation decisions | [S02](#S02:%20Implement%20Bootstrap) |
+| [S02: Implement Bootstrap](#S02:%20Implement%20Bootstrap) | Accepted contract | Bootstrap and documentation | [S03](#S03:%20Validate%20Installation) |
+| [S03: Validate Installation](#S03:%20Validate%20Installation) | Bootstrap and test environments | Platform and failure evidence | [S04](#S04:%20Prepare%20Distribution) |
+| [S04: Prepare Distribution](#S04:%20Prepare%20Distribution) | Accepted validation evidence | Reviewable publication package and goal assessment | End |
 
 ## S01: Define Distribution Contract
 
@@ -67,8 +63,6 @@ Inspect release and hosting options and define the initial artifact selection, i
 - S01-O01: A coherent, user-decided first-iteration contract covers release selection, hosting, tools, integrity, both scopes on Linux and macOS, replacement, failure reporting and separate invocation, and records Windows as deferred; check decisions and sources in the stage record.
 - S01-O02: The contract fits the goal and approved model, or a material change is returned to model revision and review; compare it with the linked goal and model.
 
-<a id="stage-s02"></a>
-
 ## S02: Implement Bootstrap
 
 Stage slug: `implement-bootstrap`
@@ -87,8 +81,6 @@ Implement the bootstrap and appropriate release integration against the accepted
 - S02-O01: Source and documentation implement the accepted contract, including separate invocation; inspect changes against S01 and the goal.
 - S02-O02: Relevant automated tests pass or outstanding failures are recorded; inspect test commands and results.
 
-<a id="stage-s03"></a>
-
 ## S03: Validate Installation
 
 Stage slug: `validate-installation`
@@ -106,8 +98,6 @@ Exercise documented bootstrap and separate invocation for user and system scopes
 
 - S03-O01: Evidence demonstrates the documented flow, separate invocation and both scopes on Linux and macOS, or explicitly identifies missing evidence; record Windows as deferred and review results against the goal criteria.
 - S03-O02: Error and safety behaviors are checked and any failures or limitations are recorded; inspect test and observation results.
-
-<a id="stage-s04"></a>
 
 ## S04: Prepare Distribution
 
