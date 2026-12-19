@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-11-23
+observed-at: 2026-12-20
 ttl: one month
 derived-from:
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -26,6 +26,10 @@ derived-from:
 Changes recorded for the `machine-of-knowledge` module.
 
 ## Value
+
+### 0.0.11 — 2026-12-20
+
+- Store style IDs in project rules and keep plan-specific choices separate from standing preferences.
 
 ### 0.0.10 — 2026-12-18
 

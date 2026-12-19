@@ -14,6 +14,8 @@ derived-from:
 
 ## 1. Summary
 
+For [style selection](../double-styles/double-styles.md#Discovery%20and%20plan%20selection), project knowledge records the scope and style ID of a standing preference, including personal styles. Choosing a style for one plan leaves that rule intact. Independent knowledge work resumes with its own applicable rules.
+
 Machine of Knowledge is a simple Double machine that helps extract knowledge and preserve it as an artifact. It follows the common concepts of Machine of Ideas while adding only the distinctions and metadata needed to work with static and dynamic knowledge. Knowledge belonging to the Double project remains available to everyone free of charge for the entire lifetime of the project.
 
 ## 2. Context / Origin

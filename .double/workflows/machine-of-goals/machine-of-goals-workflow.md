@@ -79,24 +79,56 @@ Behavioral preferences belong in the style, not in role or mode contracts.
 The `style: double` frontmatter on operating documents is legacy classification
 metadata, not an active-style selection. Do not use it to override project rules.
 
+### Discover available styles
+
+When offering a choice, inspect the installed official inventory in `styles/manifest.json`
+and personal Markdown files in `styles/custom/` independently. Use the catalog
+root and containment checks below before reading any file. Skip unsafe entries.
+New styles require top-level YAML `kind: style` and a unique `id` matching
+`[a-z][a-z0-9-]*`. Show ID, origin and path. Build one ID index across both
+origins before filtering by machine. Never infer identity from the filename.
+Duplicate IDs are conflicts: report both paths and ask the owner to resolve
+them before using that ID. Never select by directory order or silently rename.
+Discovery does not activate a style or grant permission to change files.
+
+Optional fields include `machines` (a list of machine IDs or
+`all`) and `description` (a short string). Suggest a scoped style only for
+a listed machine or `all`. Use the machine responsible for the task when
+routing. A missing machine list allows any machine. Treat
+malformed metadata as unavailable for automatic suggestions. Never infer
+scope from a filename or from a namesake in the other catalog.
+
 ### Selection and Loading
 
 1. Load applicable rules using Project Rules Loading Protocol. Determine the
    current machine, role, and mode. Rules select a style for all machines,
    a named machine, or a named role. Styles need no compatibility declarations.
-2. Select by scope before specificity: project rules override group/global
+   For work on a specific `kind: plan-model`, first check its top-level `style`.
+   An explicit plan choice takes precedence over all style rules, including
+   a project role preference. Pass the active plan identity through handoffs;
+   resolve the same plan on direct entry. A linked example or quoted plan
+   is not active. Recompute on plan switch, exit, or role change. Explain
+   the chosen ID, path and source when asked. Never change rules to match a plan.
+2. Without a plan choice, select by scope before specificity: project rules override group/global
    defaults even when those defaults target a particular role. Within the
    same scope, role selection overrides machine selection, which overrides an
    all-machine selection. Resolve conflicting selections at equal precedence
    with the user rather than mixing styles. Preserve existing explicit choices.
    The global catalog is storage, not an implicit global activation rule.
-3. Resolve the selected file relative to `styles/` under the absolute
-   `DOUBLE_STATE_DIR`, or `~/.local/state/double` when unset. Examples are
-   `double.md`, `thoughtful.md`, and `custom/my-style.md`. Read the named
-   Markdown file; do not require frontmatter, parameters, a source-style link,
-   or a list of supported machines. Do not resolve catalog-relative references
-   outside this catalog, including through traversal or a symlink.
-4. With no selection, use `styles/double.md` from that state root. With an
+3. Resolve the selected ID by exact match in the installed catalog `styles/`
+   under the absolute `DOUBLE_STATE_DIR`, or `~/.local/state/double` when unset.
+   For example `style: precise-repr-plan` selects the file declaring that ID.
+   Require a unique match applicable to the responsible machine. Missing IDs,
+   invalid metadata and incompatible scopes trigger step 6. Save only IDs in
+   new selections. For legacy `.md` references only, allow the exact relative
+   path, including `custom/`, and plain Markdown without metadata. Apply the
+   same scope and conflict checks when metadata exists. Do not rewrite older
+   selections without approval. Never interpret an unknown ID as a filename.
+   On each load reject absolute paths, `..` components and non-Markdown
+   targets. Resolve the real file and verify it stays inside the real catalog
+   and its selected origin. Treat unsafe or unavailable selections as step 6
+   failures. Never substitute a namesake or overwrite the saved choice.
+4. With no selection, resolve ID `double` (legacy default `styles/double.md`). With an
    explicit selection, use only that style: it completely replaces every
    previous style, including `double.md`. Do not load default recommendations
    to fill omissions. Unaddressed matters follow role and mode obligations,
@@ -110,9 +142,10 @@ metadata, not an active-style selection. Do not use it to override project rules
    is an instruction to check files, not a claim of a background watcher or an
    automatic download. Do not pin an earlier version in project rules.
 6. A missing, whitespace-only, or unreadable selected file triggers a warning
-   and automatic use of `styles/double.md`, without approval or a stop solely
+   and automatic use of ID `double`, without approval or a stop solely
    for that fallback. Do not fall back to a previously selected custom style.
-   If `double.md` itself is unavailable, warn that no style could be loaded and
+   For a legacy library without IDs use its official `double.md` as default.
+   If the default is missing or ambiguous, warn that no style could be loaded and
    continue under mandatory contracts and the user's request; do not claim to
    have applied default recommendations or loop through fallback indefinitely.
 
@@ -124,7 +157,7 @@ variation creates a separately named Markdown artifact in `custom/`, then a
 project rule selects it. There are no project-local style files, inherited
 styles, or mandatory contribution steps. Filesystem permissions still apply.
 
-The source library in the Double repository is `styles/`, containing the single
+The source library in the Double repository is `styles/`, including the
 default resource `double.md`. Loading uses the global installed catalog, not
 an arbitrary checkout or a machine-local copy. Double Installer add/update
 synchronizes the separate latest stable `styles-X.Y.Z` library release, verified
@@ -298,6 +331,10 @@ If the user starts from an existing goal, plan, imported plan, or subgoal, the
 agent should infer the current step from the artifact state and explain that
 inference before advancing.
 
+For a request to check present state against a named plan, enter step 06
+directly under [Manual work without a journal](#Manual%20work%20without%20a%20journal).
+The absence of a realization is not a blocker for this check.
+
 For older realization records without `execution-status`, read an existing
 `status` value of `in-progress`, `completed`, `blocked`, `cancelled`, or
 `model-changed` as execution progress. When editing such a record, preserve
@@ -462,6 +499,45 @@ The first draft assumes these cross-step modes. Draft contracts are defined in
 - `export`: package a goal, plan, runbook, specification, workflow, or checklist
 
 ## Model and Realization Execution Rule
+
+### Manual work without a journal
+
+Documented execution is the default. At review offer the owner a choice of
+documented execution or manual execution without a journal. Honor an explicit
+choice already made. Neither a style nor a missing directory selects a route.
+For an existing walkthrough preserve its evidence; a new journal-free task
+does not resume, convert or close it. The recording instructions below and
+in supporting artifacts apply only to documented execution.
+
+1. **Validate only (06).** Resolve the exact plan and requested stage or
+   goal criteria. A fresh session can check them without execution history.
+   Use only non-mutating observations. Do not write files, promote statuses,
+   run setup commands or repair differences. If a check would cause a change,
+   explain it and leave that condition unverified. No execution approval is
+   inferred from a validation request.
+2. **Achieve or restore (04 → 05).** Require approval of the linked current
+   plan, selected scope and boundaries, plus separate authorization to start.
+   Recheck the approved digest before action. Missing approval, an unavailable
+   baseline or changed content requires renewed review. Capture the stage's
+   inputs, actions, outputs and checks in the conversation. Verify inputs,
+   respect stop points and skip already satisfied changes. For restoration
+   modify only authorized differences. Create no `_realizations/` directory,
+   snapshot, stage file or substitute log. Only authorized product changes
+   are permitted. Do not apply the documented-start maturity transition.
+3. **Verify (06).** Report each condition as verified, failed or unverified,
+   with expected and observed values and the evidence source. Distinguish
+   direct observation from explicit user confirmation. A missing historical
+   fact cannot be inferred from present state. If durable history is required,
+   stop and offer documented execution. Accept only when all required outputs,
+   exit conditions and applicable goal criteria are supported. A failed check
+   does not authorize a repair. Offer the next step under normal consent rules.
+4. **Resume.** Recheck current inputs and dependencies; never infer progress
+   from the absence of records. Validate observed results before repeating
+   an action. Before further changes recover approval and authority or return
+   to review. Record a current assessment in the goal only under separate
+   editing authority outside read-only validation. Keep progress out of plans.
+
+### Documented manual work
 
 This rule governs documented manual and interactive realizations. Use
 `plan-model-template` for the editable plan, `plan-template` only for a preserved
@@ -889,6 +965,10 @@ execution.
 
 ## Plan Model and Execution Plan Boundary
 
+For manual execution without a journal follow the dedicated rule above.
+It uses the same approval boundary and reports checks in the conversation.
+The two columns below describe the other routes.
+
 The selected editable file may be `plan.md`, `plan-<id>.md` or
 `plan<owner_id>.md`, under the filename rule. The plan is a model in every mode.
 Neither main plans nor preserved historical copies contain
@@ -1162,6 +1242,12 @@ Goals command journal. Their mechanism's checks and result remain authoritative.
 
 ## Import and Existing Analog Rule
 
+Preserve the plan's exact `style` reference as data. Before activating an
+imported choice, show its resolved local origin and obtain owner confirmation.
+Never fetch a missing style or install an embedded file from a package.
+On unavailability use the shared warning and fallback. Preserve the reference
+unless the owner explicitly authorizes changing the local model.
+
 Machine of Goals starts from goal formulation, not from import.
 
 During `Goal Formulation`, the machine may look for an existing analog of the
@@ -1303,6 +1389,13 @@ sequence authorization. The authoritative details are in the
 
 ### 03. Plan Synthesis
 
+Offer relevant installed styles under the Style Application Protocol, including
+personal choices and the option to follow existing rules. Record an explicit
+choice as the plan's `style` ID only with owner agreement. Omit the field
+when following rules. Preserve a saved selection in review and revisions;
+changing or clearing it is a model edit requiring renewed review. A style
+does not decide whether execution records are required.
+
 - step-id: `03-plan-synthesis`
 - default-mode: `planning`
 
@@ -1331,6 +1424,9 @@ sequence authorization. The authoritative details are in the
 
 ### 04. Plan Review and Decision
 
+Explain the retention choice before start. Keep it separate from the plan's
+style and from authorization to act. A validation-only request goes to 06.
+
 - step-id: `04-plan-review-and-decision`
 - default-mode: `review`
 - purpose: link the actual current plan file, present its contents, relevant
@@ -1357,6 +1453,12 @@ sequence authorization. The authoritative details are in the
 
 - step-id: `05-plan-realization`
 - default-mode: `execution`
+
+#### Manual execution without a journal
+
+Apply [Manual work without a journal](#Manual%20work%20without%20a%20journal).
+Return actual results for step 06 in the conversation. The following manual
+walkthrough instructions apply only to the documented route.
 
 #### Manual and Interactive Execution
 
@@ -1391,6 +1493,13 @@ sequence authorization. The authoritative details are in the
 
 - step-id: `06-plan-validation`
 - default-mode: `validation`
+
+#### Direct validation
+
+Apply [Manual work without a journal](#Manual%20work%20without%20a%20journal)
+for present-state checks and journal-free outputs. Report the comparison
+without writes. The following manual record updates apply only to documented
+walkthroughs for which an update is authorized.
 
 #### Manual and Interactive Execution
 
@@ -1434,6 +1543,10 @@ apply the user's explicit decision to the sharing material. Preserve the private
 originals. Do not claim the check guarantees detection of every personal datum.
 
 ### 07. Plan Packaging / Export
+
+Keep the plan's `style` ID unchanged on export. Preserve legacy paths until explicitly migrated.
+Package the reference only. Do not copy the referenced style, user catalog,
+or local absolute paths. Verify the field after reading back the package.
 
 - step-id: `07-plan-packaging-export`
 - default-mode: `export`

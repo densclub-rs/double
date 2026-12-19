@@ -1,6 +1,8 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.2",
   "files": {
-    "double.md": "1c9f1062a8d9ba1ec460d7ec1a10572ce48ebf888cb07825aee2bb2f52c2cbeb"
-  }
+    "double.md": "55af64b5746c27e9630a0e2c34852f9e916a4399777301a49a86dbafc1d4d851",
+    "precise-reproducible-plan.md": "67aad46b61bbe3fabc197c4232489777df887c2623a70a85965e14e7f43be5af"
+  },
+  "style-format": 2
 }

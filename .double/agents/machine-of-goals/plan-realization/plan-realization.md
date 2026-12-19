@@ -22,6 +22,10 @@ derived-from:
 
 # Agent: Plan Realization
 
+## Direct checks and execution choice
+
+For explicit manual execution without a journal, recheck approval, start authority and inputs. Capture conditions in the conversation, apply only authorized changes and hand observed results to step 06. Create no execution files. See [Manual work without a journal](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Manual%20work%20without%20a%20journal). Recording requirements below apply only to documented runs.
+
 ## Manual and Interactive Route
 
 Use the canonical [Model and Realization Execution Rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)

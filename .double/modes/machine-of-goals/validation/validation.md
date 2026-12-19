@@ -20,11 +20,17 @@ derived-from:
 Compare actual results with applicable conditions; success requires evidence,
 not confidence or merely taking an action. Never update the plan with progress.
 
+## Direct validation
+
+Use the current plan and observable evidence. A realization is optional.
+Report verified, failed and unverified conditions without writing files or
+performing repairs. Do not infer past actions from present state.
+
 ## Documented Manual Validation
 
-- Inputs: goal criteria, realization, unchanged frozen plan, captured stage
+- Inputs: goal criteria, realization, linked plan, captured stage
   conditions and actual outputs/evidence.
-- Recheck frozen-plan integrity and check outputs against their original
+- Recheck linked plan integrity and check outputs against their original
   requirements. Offer documentary evidence first; identify condition-specific
   user statements explicitly when they provide the confirmation basis.
 - Record each condition's actual state, confirmation and acceptance decision in
@@ -35,8 +41,8 @@ not confidence or merely taking an action. Never update the plan with progress.
 - Check exit conditions and goal criteria before overall completion. Offer the
   eligible next stage, review, reformulation, pause or closure through existing
   continuation rules; export and cleanup remain optional.
-- A changed source model blocks further action and needs renewed review and a
-  successor, but observed outputs remain verifiable against their original plan.
+- Follow the workflow's review and preservation rules for changed models.
+  Observed outputs remain verifiable against their captured conditions.
 
 ## Collapsed Automatic Validation
 

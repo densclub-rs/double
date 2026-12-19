@@ -32,9 +32,10 @@ Approval and permission to start are separate decisions.
 - A deferred start leaves only the editable model and conversation decision.
   Review creates no frozen plan, realization directory, execution index,
   registration or separate decision document.
-- At authorized manual step-05 start the executor rechecks exact approval,
-  freezes the plan and creates the realization. These files are not review
-  prerequisites. A collapsed skill/action requires its own authorization and
+- Offer documented execution by default and manual work without a journal
+  by explicit choice. Both require exact approval and authority to start.
+  Only documented execution creates a realization linked to the current plan.
+  A collapsed skill/action requires its own authorization and
   creates no Machine of Goals invocation record.
 - Clarify missing scope, entry, criteria, permissions or approval context before
   offering execution. Do not automatically collapse the plan or invoke a mechanism.

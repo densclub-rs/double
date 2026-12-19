@@ -19,7 +19,7 @@ Idea: [Double Styles](./double-styles.md)
 
 ## 1. Conceptual Summary
 
-A reusable style describes how an AI agent behaves; project rules select which style applies in the current context. Role responsibilities and mandatory mode conditions remain stable while the selected recommendations can change. Default recommendations are centralized in `styles/double.md`.
+A reusable style describes how an AI agent behaves. An explicit plan choice or the applicable rules select one style. Role responsibilities and mandatory mode conditions remain stable while the selected recommendations can change. Default recommendations are centralized in `styles/double.md`.
 
 ## 2. Working Definition of Concept
 
@@ -56,7 +56,7 @@ A style is guidance, not a replacement workflow or a mandatory machine-compatibi
 
 #### Questions
 
-None at the conceptual level. Working contracts identify resources by catalog-relative Markdown paths.
+None at the conceptual level. A unique style ID identifies each resource across both origins.
 
 ### Style Selection
 
@@ -64,7 +64,7 @@ ID: `concept-style-selection`
 
 #### Definition
 
-The association, expressed through project rules, between an application scope and one external style. Selection is distinct from storage: a globally stored style may apply only to one project, machine, or role.
+The association between an active context and one installed style. [Discovery and plan selection](./double-styles.md#Discovery%20and%20plan%20selection) distinguish a suggestion from the owner's saved choice. A unique ID distinguishes official and personal resources even if their filenames match.
 
 #### Source in Idea
 

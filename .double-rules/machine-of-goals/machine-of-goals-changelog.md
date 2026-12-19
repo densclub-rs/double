@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-19
+observed-at: 2026-12-20
 ttl: one month
 derived-from:
   - user-approved stable navigation release 0.0.26 on 2026-11-25
@@ -28,6 +28,11 @@ derived-from:
 Changes recorded for the `machine-of-goals` module.
 
 ## Value
+
+### 0.0.31 — 2026-12-20
+
+- Preserve the selected style ID across plan revisions and exchange.
+- Support read-only validation and optional manual execution without a journal while retaining approval and evidence checks.
 
 ### 0.0.30 — 2026-12-19
 

@@ -12,6 +12,10 @@ derived-from:
 
 # Interaction Prompt: Plan Validation
 
+## Direct checks and execution choice
+
+For a present-state check, compare the selected plan with current evidence without writes or a required walkthrough. Report verified, failed and unverified conditions separately. Leave missing history unverified. Do not repair during validation. See [Manual work without a journal](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Manual%20work%20without%20a%20journal). Recording requirements below apply only to documented runs.
+
 ## Manual and Interactive Route
 
 Use the canonical [Model and Realization Execution Rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)

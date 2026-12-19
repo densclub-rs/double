@@ -38,4 +38,5 @@ def test_shell_help_metadata_matches_existing_manifest_fields():
     assert 'Package home page: <URL>' in workflow
     assert 'no arguments and `--help` show the same GNU-style brief help' in template
     assert 'These existing fields require no schema change' in template
-    assert '#shell-package-informational-entry' in template
+    assert '## Shell Package Informational Entry\n' in workflow
+    assert 'exchange-package-workflow.md#Shell%20Package%20Informational%20Entry)' in template

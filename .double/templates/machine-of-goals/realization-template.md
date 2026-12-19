@@ -15,6 +15,8 @@ derived-from:
 
 # Template: Realization
 
+Use this template only for documented execution. Direct validation and manual work without a journal create no execution files.
+
 Set the generated artifact’s `status` to the maturity reached by its goal, following [Workflow Artifact Maturity](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Workflow%20Artifact%20Maturity).
 
 ## Scope

@@ -68,8 +68,12 @@ Planning/review never owns execution-plan or realization creation.
   artifacts. A direct cross-project reference need not be imported; retain
   source identity and scope. Do not add a universal navigation block.
 - Every plan model contains expected transitions only: no execution progress,
-  acceptance, registration or execution statistics. Manual progress belongs to
+  acceptance, registration or execution statistics. Documented manual progress belongs to
   its timestamped realization; a collapsed skill/action creates no invocation record.
+
+## Direct checks and execution choice
+
+Offer documented execution by default and manual execution without a journal as an explicit choice independent of style. Describe reproducible checks and flag historical evidence requirements. Both routes need exact plan review and authorization to start. See [Manual work without a journal](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Manual%20work%20without%20a%20journal). Recording requirements below apply only to documented runs.
 
 ## Exact Content Review
 
@@ -91,7 +95,7 @@ Planning/review never owns execution-plan or realization creation.
 4. Distinguish content approval from permission to start. If start is deferred,
    leave only the model. Existing exact sequence consent remains valid within
    its approved scope; silence, defaults and recommendations are not consent.
-5. At authorized manual step-05 start, recheck exact approval and create the
+5. At authorized documented manual step-05 start, recheck exact approval and create the
    realization linked to the actual main plan. Do not create a local copy.
 
 ## Model Changes and History

@@ -13,6 +13,8 @@ derived-from:
 
 ## 1. Summary
 
+When routing plan work, Double Agent passes the selected plan's identity to the receiving machine. Both resolve [the active style](../double-styles/double-styles.md#Discovery%20and%20plan%20selection) from that context. Show official and personal options with their paths when names coincide. On switching tasks, resolve the new context before continuing.
+
 Double Agent is a machine of the Double project that actively supports as wide a range as possible of a person's activities when working on a project with Double. Among these activities, it helps create new machines and develop existing ones, using accumulated experience to help avoid known mistakes. It also coordinates local and collaborative parallel work in projects that use Double.
 
 ## 2. Context / Origin

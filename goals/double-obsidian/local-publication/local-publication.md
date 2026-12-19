@@ -42,7 +42,7 @@ From the repository checkout, a contributor can use a documented command to rebu
 
 ## 6. Success Criteria
 
-- A contributor can follow the link from section 11 of the plugin maintenance subgoal to the [plugin catalog](../plugin-maintenance/plugin-catalog.md) and review its working-tree contents in the browser.
+- A contributor can follow the link to the [plugin maintenance goal](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection) and review its working-tree contents in the browser.
 - The local page shows a saved, uncommitted edit to an eligible document. Rebuilding after a correction displays the new text.
 - From the local home page, every eligible document is reachable. Internal links and fragments open their intended targets, referenced media load, and graph nodes open the corresponding local pages.
 - The local inventory matches the shared build rules. Drafts and excluded documents stay outside the pages, search and graph. External links retain their external destinations.
@@ -67,3 +67,4 @@ This subgoal owns serving and checking the site locally. The [GitHub Pages subgo
 ## 11. Goals Artifacts
 
 The owner selects local publication at [S02.2](../plan.md#S02.2:%20Publish%20Locally).
+This stage uses the parent plan’s `precise-repr-plan` style. Retain that choice if this subgoal gets a separate plan.

@@ -84,24 +84,56 @@ Behavioral preferences belong in the style, not in role or mode contracts.
 The `style: double` frontmatter on operating documents is legacy classification
 metadata, not an active-style selection. Do not use it to override project rules.
 
+### Discover available styles
+
+When offering a choice, inspect the installed official inventory in `styles/manifest.json`
+and personal Markdown files in `styles/custom/` independently. Use the catalog
+root and containment checks below before reading any file. Skip unsafe entries.
+New styles require top-level YAML `kind: style` and a unique `id` matching
+`[a-z][a-z0-9-]*`. Show ID, origin and path. Build one ID index across both
+origins before filtering by machine. Never infer identity from the filename.
+Duplicate IDs are conflicts: report both paths and ask the owner to resolve
+them before using that ID. Never select by directory order or silently rename.
+Discovery does not activate a style or grant permission to change files.
+
+Optional fields include `machines` (a list of machine IDs or
+`all`) and `description` (a short string). Suggest a scoped style only for
+a listed machine or `all`. Use the machine responsible for the task when
+routing. A missing machine list allows any machine. Treat
+malformed metadata as unavailable for automatic suggestions. Never infer
+scope from a filename or from a namesake in the other catalog.
+
 ### Selection and Loading
 
 1. Load applicable rules using Project Rules Loading Protocol. Determine the
    current machine, role, and mode. Rules select a style for all machines,
    a named machine, or a named role. Styles need no compatibility declarations.
-2. Select by scope before specificity: project rules override group/global
+   For work on a specific `kind: plan-model`, first check its top-level `style`.
+   An explicit plan choice takes precedence over all style rules, including
+   a project role preference. Pass the active plan identity through handoffs;
+   resolve the same plan on direct entry. A linked example or quoted plan
+   is not active. Recompute on plan switch, exit, or role change. Explain
+   the chosen ID, path and source when asked. Never change rules to match a plan.
+2. Without a plan choice, select by scope before specificity: project rules override group/global
    defaults even when those defaults target a particular role. Within the
    same scope, role selection overrides machine selection, which overrides an
    all-machine selection. Resolve conflicting selections at equal precedence
    with the user rather than mixing styles. Preserve existing explicit choices.
    The global catalog is storage, not an implicit global activation rule.
-3. Resolve the selected file relative to `styles/` under the absolute
-   `DOUBLE_STATE_DIR`, or `~/.local/state/double` when unset. Examples are
-   `double.md`, `thoughtful.md`, and `custom/my-style.md`. Read the named
-   Markdown file; do not require frontmatter, parameters, a source-style link,
-   or a list of supported machines. Do not resolve catalog-relative references
-   outside this catalog, including through traversal or a symlink.
-4. With no selection, use `styles/double.md` from that state root. With an
+3. Resolve the selected ID by exact match in the installed catalog `styles/`
+   under the absolute `DOUBLE_STATE_DIR`, or `~/.local/state/double` when unset.
+   For example `style: precise-repr-plan` selects the file declaring that ID.
+   Require a unique match applicable to the responsible machine. Missing IDs,
+   invalid metadata and incompatible scopes trigger step 6. Save only IDs in
+   new selections. For legacy `.md` references only, allow the exact relative
+   path, including `custom/`, and plain Markdown without metadata. Apply the
+   same scope and conflict checks when metadata exists. Do not rewrite older
+   selections without approval. Never interpret an unknown ID as a filename.
+   On each load reject absolute paths, `..` components and non-Markdown
+   targets. Resolve the real file and verify it stays inside the real catalog
+   and its selected origin. Treat unsafe or unavailable selections as step 6
+   failures. Never substitute a namesake or overwrite the saved choice.
+4. With no selection, resolve ID `double` (legacy default `styles/double.md`). With an
    explicit selection, use only that style: it completely replaces every
    previous style, including `double.md`. Do not load default recommendations
    to fill omissions. Unaddressed matters follow role and mode obligations,
@@ -115,9 +147,10 @@ metadata, not an active-style selection. Do not use it to override project rules
    is an instruction to check files, not a claim of a background watcher or an
    automatic download. Do not pin an earlier version in project rules.
 6. A missing, whitespace-only, or unreadable selected file triggers a warning
-   and automatic use of `styles/double.md`, without approval or a stop solely
+   and automatic use of ID `double`, without approval or a stop solely
    for that fallback. Do not fall back to a previously selected custom style.
-   If `double.md` itself is unavailable, warn that no style could be loaded and
+   For a legacy library without IDs use its official `double.md` as default.
+   If the default is missing or ambiguous, warn that no style could be loaded and
    continue under mandatory contracts and the user's request; do not claim to
    have applied default recommendations or loop through fallback indefinitely.
 
@@ -129,7 +162,7 @@ variation creates a separately named Markdown artifact in `custom/`, then a
 project rule selects it. There are no project-local style files, inherited
 styles, or mandatory contribution steps. Filesystem permissions still apply.
 
-The source library in the Double repository is `styles/`, containing the single
+The source library in the Double repository is `styles/`, including the
 default resource `double.md`. Loading uses the global installed catalog, not
 an arbitrary checkout or a machine-local copy. Double Installer add/update
 synchronizes the separate latest stable `styles-X.Y.Z` library release, verified
@@ -632,10 +665,14 @@ item.
 
 ## Style Selection as Project Knowledge
 
+These rules cover standing preferences. A choice for a single plan belongs
+to that plan in Machine of Goals. Keep the existing rule intact and resolve
+it again on return to independent knowledge work.
+
 A style selection is an ordinary prescriptive project/group rule. Use the
 existing knowledge template and index, not a new configuration format. State
-its scope (all machines, a named machine, or a named role) and catalog-relative
-Markdown path such as `custom/my-style.md`. Put all-machine rules under Common
+its scope (all machines, a named machine, or a named role) and style ID
+such as `precise-repr-plan`. Put all-machine rules under Common
 Rules and named-machine or role rules under the relevant machine heading. Do
 not copy style recommendations into the rule or create a project-local style.
 Before publication, inspect the referenced file and explain unavailable-style

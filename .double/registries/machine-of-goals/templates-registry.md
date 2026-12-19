@@ -54,7 +54,9 @@ outputs and their stable template identifiers.
   contents, path/entry and boundaries. Keep the computed digest internal, not
   in the question, title, choices or normal summary. A deferred start leaves
   only the model; any edit requires renewed review of the linked contents.
-- Authorized manual step-05 start creates `realization.md` linked to the
+- Direct validation and explicit manual work without a journal use the plan
+  alone and create no execution artifacts.
+- Authorized documented manual step-05 start creates `realization.md` linked to the
   approved main plan, without a local copy. Preserve the approval digest.
 - Before stage/substage composition or numbering changes, ask whether to
   preserve affected realizations. If yes, copy the old plan as local `plan.md`

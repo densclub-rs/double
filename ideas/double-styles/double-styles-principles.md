@@ -66,7 +66,7 @@ ID: `principle-select-one-style`
 
 #### Statement
 
-Use project rules to select one external style for the active context. A new selection replaces the previous style completely, without mixing their recommendations.
+Honor the owner's [explicit choice for the active plan](./double-styles.md#Discovery%20and%20plan%20selection) first. Otherwise use the applicable rules. A new selection replaces the previous style completely, without mixing recommendations.
 
 #### Derived From
 
@@ -110,7 +110,7 @@ Independent resources preserve user choices across official updates and make reu
 
 #### Implications Without Implementation
 
-A preference discovered in one project becomes a global catalog artifact immediately; project rules select it. Installation and updates preserve personal work. Double Agent assists with definition and connection without making publication a lifecycle gate.
+Discover personal files independently of the official manifest. Preserve style IDs across export and import. Never include a personal style file merely because a plan references its ID. Installation and updates preserve personal work. Double Agent assists with definition and connection without requiring publication.
 
 #### Boundaries
 
@@ -164,7 +164,7 @@ None at the principle level. Working contracts require rechecks at task entry an
 
 ## 5. Candidate Inputs for Future Stages
 
-These principles can guide operating-contract proposals for Double Agent, consuming machines, and installer style support. Working contracts now use catalog-relative paths and rechecks at defined work boundaries. Installer delivery is implemented locally through independent stable library releases; these principles do not themselves establish publication.
+These principles guide Double Agent, consuming machines and installer style support. Working contracts resolve IDs and recheck the selected resource at defined work boundaries. Installer delivery uses independent stable library releases.
 
 ## 6. Rejected or Deferred Candidate Principles
 

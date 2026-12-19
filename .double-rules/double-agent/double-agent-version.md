@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-04
+observed-at: 2026-12-19
 ttl: one month
 derived-from:
   - .double/workflows/double-agent/parallel-work-workflow.md
@@ -39,4 +39,4 @@ The version assigned to the `double-agent` main module of the Double project.
 
 ## Value
 
-`0.0.19`
+`0.0.20`

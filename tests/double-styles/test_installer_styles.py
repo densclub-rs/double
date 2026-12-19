@@ -46,6 +46,61 @@ class InstallerStylesTests(unittest.TestCase):
     def version(self):
         return json.loads((self.state/'styles/manifest.json').read_text())['version']
 
+    def test_dev_self_detaches_skills_and_syncs_local_styles(self):
+        root = self.source
+        skills = root / '.double/skills'
+        for machine in ('double-agent', 'machine-of-goals', 'machine-of-knowledge'):
+            (skills / machine).mkdir()
+            (skills / machine / 'SKILL.md').write_text(machine)
+        src = skills / self.machine / 'SKILL.md'
+        dst = root / '.agents/skills' / self.machine / 'SKILL.md'
+        dst.parent.mkdir(parents=True)
+        os.link(src, dst)
+        foreign = dst.parents[1] / 'personal.md'
+        foreign.write_text('private')
+        custom = self.state / 'styles/custom/mine.md'
+        custom.parent.mkdir(parents=True)
+        custom.write_text('mine')
+
+        def sync(*args):
+            return subprocess.run(['bash', self.installer, 'dev', '--self', *args],
+                                  cwd=root, env=self.env, stdin=subprocess.DEVNULL,
+                                  text=True, capture_output=True, timeout=90)
+
+        first = sync()
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertFalse(src.samefile(dst))
+        self.assertEqual(src.read_bytes(), dst.read_bytes())
+        self.assertEqual(self.version(), '0.1.0')
+        self.assertFalse((self.style / 'double.md').samefile(self.state / 'styles/double.md'))
+        src.write_text('changed')
+        self.assertNotEqual(src.read_bytes(), dst.read_bytes())
+        self.assertNotEqual(sync().returncode, 0)
+        write_library(root, '0.2.0', '# Updated\n')
+        self.assertEqual(sync('--yes').returncode, 0)
+        self.assertEqual(self.version(), '0.2.0')
+        self.assertEqual(dst.read_text(), 'changed')
+        self.assertEqual(custom.read_text(), 'mine')
+        self.assertEqual(foreign.read_text(), 'private')
+        dst.unlink()
+        dst.symlink_to(foreign)
+        self.assertNotEqual(sync('--yes').returncode, 0)
+        self.assertEqual(foreign.read_text(), 'private')
+
+    def test_official_plan_style_preserves_personal_namesake(self):
+        self.dev()
+        name = 'precise-reproducible-plan.md'
+        installed = self.state / 'styles'
+        personal = installed / 'custom' / name
+        personal.parent.mkdir(exist_ok=True)
+        personal.write_text('# Personal instructions\n')
+        shutil.copytree(ROOT / 'styles', self.style, dirs_exist_ok=True)
+        self.dev()
+        self.assertEqual((installed / name).read_bytes(), (ROOT / 'styles' / name).read_bytes())
+        self.assertEqual(personal.read_text(), '# Personal instructions\n')
+        self.assertIn('\nid: double\n', (installed / 'double.md').read_text())
+        self.assertIn('\nid: precise-repr-plan\n', (installed / name).read_text())
+
     def test_dev_install_update_rollback_protection_custom_and_obsolete_files(self):
         write_library(self.source,extra={'obsolete.md':'# Old\n'})
         self.dev(); self.assertEqual(self.version(),'0.1.0')

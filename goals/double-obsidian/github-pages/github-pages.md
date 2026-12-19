@@ -42,7 +42,7 @@ GitHub Actions builds the garden on pushes to main, checks the exact revision an
 
 ## 6. Success Criteria
 
-- Readers can open the [plugin catalog](../plugin-maintenance/plugin-catalog.md) from section 11 of the plugin maintenance subgoal and see the entries and user assessments recorded in the deployed main commit.
+- Readers can open the [plugin selection](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection) in the plugin maintenance goal and see the entries and user assessments recorded in the deployed main commit.
 - The live inventory matches the local build of the same main commit. Drafts and excluded documents stay outside the pages, search and graph.
 - All published pages, media, internal links and fragments resolve under the deployed base path. The graph opens its document nodes, and external links preserve their URLs.
 - A published edit is visible at the live address. Failed checks prevent deployment, and an older run cannot overwrite a newer publication.
@@ -66,3 +66,4 @@ This subgoal owns GitHub Pages deployment and verification. The parent owns Obsi
 ## 11. Goals Artifacts
 
 The parent plan identifies the handoff at [S02.3](../plan.md#S02.3:%20Publish%20on%20GitHub%20Pages).
+This stage uses the parent plan’s `precise-repr-plan` style. Retain that choice if this subgoal gets a separate plan.

@@ -84,7 +84,7 @@ Machines consume applicable styles. Double Agent owns assistance with defining, 
 
 The main Double repository can maintain a shared library of styles. `double-installer` should be able to install styles from that library into the user's global styles catalog.
 
-The same global catalog can hold the user's own styles. Installed Double styles are changed only by the Double project and delivered as new style versions. Users do not edit those installed styles directly. Any user override is created as an independent style with a new name in the user's style library and selected through project rules. It has no inheritance or source-style link. Installer updates must preserve these user-created styles. There is one global styles catalog for the user, shared across projects and AI clients. It belongs under the existing Double service-artifact root: `~/.local/state/double` by default, or the root selected by `DOUBLE_STATE_DIR`. The installer already keeps its machine registry at `installer/registry.json` under that root. Styles use this same root rather than a separate client-specific location. The catalog is `styles/` under that root. Official style files are stored directly in `styles/`; user-created style files are stored in its `custom/` subdirectory. There are no separate `double/` and `user/` directories. Installer updates must preserve `styles/custom/`. Each style is initially a Markdown file with a name and free-form recommendations for the AI agent. No mandatory parameter schema, structured metadata, or fixed section layout is required. The format can be refined through practical use. The library is released as a whole under stable-only `styles-X.Y.Z` tags, independently of machine releases. Its `manifest.json` records a version and official file hashes without imposing metadata on individual style files. After changes to `styles/` reach `main`, the existing release workflow publishes the versioned archive silently. Double Installer obtains that release on machine installation/update and never downloads styles directly from the repository.
+The same global catalog can hold the user's own styles. Installed Double styles are changed only by the Double project and delivered as new style versions. Users do not edit those installed styles directly. Any user override is created as an independent style with a new name in the user's style library and selected through project rules. It has no inheritance or source-style link. Installer updates must preserve these user-created styles. There is one global styles catalog for the user, shared across projects and AI clients. It belongs under the existing Double service-artifact root: `~/.local/state/double` by default, or the root selected by `DOUBLE_STATE_DIR`. The installer already keeps its machine registry at `installer/registry.json` under that root. Styles use this same root rather than a separate client-specific location. The catalog is `styles/` under that root. Official style files are stored directly in `styles/`; user-created style files are stored in its `custom/` subdirectory. There are no separate `double/` and `user/` directories. Installer updates must preserve `styles/custom/`. New styles are Markdown files with `kind: style` and a unique `id`. The recommendations remain free-form. The format can be refined through practical use. The library is released as a whole under stable-only `styles-X.Y.Z` tags, independently of machine releases. Its `manifest.json` records a version and official file hashes independently of the ID declared inside each style. After changes to `styles/` reach `main`, the existing release workflow publishes the versioned archive silently. Double Installer obtains that release on machine installation/update and never downloads styles directly from the repository.
 
 ```text
 ~/.local/state/double/
@@ -98,6 +98,16 @@ The same global catalog can hold the user's own styles. Installed Double styles 
 ```
 
 The location where a style is stored is separate from its application scope. A globally stored style can be used by one project only. A personal style does not need to be published or contributed to Double.
+
+### Discovery and plan selection
+
+Look in both the installed official library and the user's `styles/custom/` directory. The official manifest lists only the first source. Show the origin and catalog-relative path of each choice. Optional `machines` and `description` fields guide suggestions. Keep Markdown files without metadata available for explicit selection. Discovery never activates a style.
+
+For example, `style: precise-repr-plan` resolves by the ID declared inside the file, even after a rename. Check official and personal styles together. If two files declare the same ID, show both paths and resolve the conflict before selection. Share only the ID when exporting a plan. Legacy path selections still load plain Markdown.
+
+While working on a plan, its explicit `style` choice takes precedence over role, machine and project style preferences. Keep the choice across handoffs and role changes. Reading a linked plan as background does not activate it. Recompute the selection when switching plans or leaving plan work. If the exact file is unavailable, warn and use the default fallback without changing the saved choice or substituting a namesake.
+
+The [integration goal](../../goals/double-style-integration/double-style-integration.md) exercises these decisions. Each machine retains its approval and evidence requirements.
 
 ### Connection through project rules
 
@@ -197,7 +207,7 @@ A project references a style that cannot be loaded. The machine warns that it is
 
 ## 9. Open Questions
 
-No open questions currently block this model. The working contracts use catalog-relative Markdown paths and check styles at task entry, role changes, stage handoffs, and resumption after a pause. The installer now synchronizes a separately versioned stable library release; publication is not yet performed.
+No open questions currently block this model. The working contracts use style IDs and check styles at task entry, role changes, stage handoffs, and resumption after a pause. The installer now synchronizes a separately versioned stable library release; publication is not yet performed.
 
 ## 10. Boundaries / Non-Goals
 
@@ -205,7 +215,7 @@ No open questions currently block this model. The working contracts use catalog-
 - Default behavioral recommendations are centralized in `styles/double.md`; role and mode definitions retain mandatory conditions.
 - User style artifacts are created in the global catalog. Project-local style storage, source-style links, inheritance, and promotion between local and global storage are outside this model.
 - Styles do not remove role responsibilities, mode conditions, required validation, or applicable contracts.
-- The initial style format is free-form Markdown. Working contracts identify styles by catalog-relative Markdown paths and reread them at defined work boundaries. A rigid schema is not required at this stage.
+- New selections use the style ID. Preserve catalog-relative paths only for existing references.
 - Mandatory declarations of machine or role compatibility are not required; styles remain recommendations interpreted in the active role context.
 - Styles are not mixed: one style is active, either `double.md` or a selected replacement. Replacement styles do not inherit default-style recommendations.
 - A pull request, publication, or contribution to Double is never a mandatory lifecycle stage.
@@ -250,7 +260,7 @@ Concept artifact: [Double Styles: Concepts](./double-styles-concepts.md)
 | Concept | Summary |
 | --- | --- |
 | [Style](./double-styles-concepts.md#Style) | Reusable behavioral recommendations separate from role and mode obligations. |
-| [Style Selection](./double-styles-concepts.md#Style%20Selection) | Rule-based association of one style with a project, machine, or role context. |
+| [Style Selection](./double-styles-concepts.md#Style%20Selection) | Resolve one style for an active plan or the applicable rule scope. |
 
 ### 13.2 Principles
 

@@ -1,6 +1,7 @@
 ---
 id: greenhouse
 kind: plan-model
+style: precise-repr-plan
 status: release-candidate
 template-id: plan-model-template
 project-id: double
@@ -11,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-obsidian
 branch: staging
-plan-revision: 22
+plan-revision: 28
 derived-from:
   - ./double-obsidian.md
   - ./path-options.md#staging
@@ -36,6 +37,8 @@ The project opens as an Obsidian vault. Its owner can configure Obsidian and its
 S01 establishes a usable vault. Each selected subgoal returns the outcome defined in its own artifact. Completion is assessed against the owner’s selection for this run.
 
 ## Selection and Control Boundaries
+
+For each configuration stage, compare the named fields in the target vault with the expected JSON fragment, not the whole file. Substitute the target project’s paths, palette and executable locations where indicated. These fragments are read-only checks, not replacement files. Verify the user-visible result separately; record dated observations and versions in the goal. For settings outside vault JSON, use the indicated UI or CLI check.
 
 After S01 the owner chooses which S02 substages to run and in which order. The owner may select any subset or stop after opening the vault. Each subgoal has its own entry conditions, plan review and realization boundaries. Completing one substage returns control to the owner.
 
@@ -104,6 +107,8 @@ Prepare the Double vault for the owner's selection of community plugins.
 
 ##### S01.1-O01: Ready for plugin selection
 
+Verify both switches in Settings → Community plugins. An enabled-plugin list alone does not verify either switch.
+
 - Confirm community plugins are allowed and automatic update checks are enabled.
 
 #### Transitions
@@ -130,6 +135,16 @@ Connect the local Double vault to the remote vault chosen by its owner.
 
 ##### S01.2-O01: Verified connection
 
+If Sync was selected, `.obsidian/core-plugins.json` must include:
+
+```json
+{
+  "sync": true
+}
+```
+
+This only verifies activation; use the Sync log for the connection check below.
+
 - Confirm the local and remote vault identities, selected scope and “Fully synced” status in the Sync log.
 
 #### Transitions
@@ -148,7 +163,8 @@ Use node color to distinguish primary goals and ideas from their supporting docu
 
 #### Actions
 
-- Exclude the root tests/, scripts/, .dist/, and `_media/` directories and all their descendants from the global graph with `-path:/^(tests|scripts|[.]dist|_media)\//`.
+- The baseline global graph filter for Double is `-path:/^(tests|scripts|[.]dist|_media)\//`. It excludes the four root directories and their descendants. Manual searches are temporary; do not copy them into this baseline. For another vault, agree on its root exclusions separately.
+- When the owner asks to restore the baseline filter, set only the global Graph view's search field to the query above. Preserve the palette, unrelated graph settings and plugin filters. Re-read `search` from `.obsidian/graph.json` and compare its decoded value with the query.
 - Highlight the root Double.md node in bright gold (`#FFD21F`) with the exact path filter `path:/^Double[.]md$/`.
 - Within goals/, use azure (`#349EF5`) for goal-artifact and muted blue (`#6689B0`) for plans and other supporting files. Within ideas/, use violet (`#B27BEA`) for idea-artifact and lavender (`#9981B1`) for principles, concepts and other supporting files. Keep sage for knowledge/ (`#729B85`) and terracotta for people/ (`#BF856E`).
 - Apply the chosen colors to groups filtered by path and kind in Graph view. Preserve unrelated groups, their order, and other graph settings.
@@ -157,7 +173,66 @@ Use node color to distinguish primary goals and ideas from their supporting docu
 
 ##### S01.3-O01: Distinguishable groups
 
-- Reopen the global graph, confirm that tests/, scripts/, .dist/, and `_media/` are absent, and check a goal and its plan, an idea and its principles and concepts, and a note from each remaining group against the chosen palette. Confirm with the owner that the colors are distinguishable and comfortable on the actual graph background.
+Check `graph: true` in `.obsidian/core-plugins.json`. In `.obsidian/graph.json`, compare `search` with the agreed filter and match the required color groups by query and color, preserving their relative priority. Additional groups are allowed. This is the Double profile; adapt the paths, kinds and colors to the target vault.
+
+```json
+{
+  "search": "-path:/^(tests|scripts|[.]dist|_media)\\//",
+  "colorGroups": [
+    {
+      "query": "path:/^Double[.]md$/",
+      "color": {
+        "a": 1,
+        "rgb": 16765471
+      }
+    },
+    {
+      "query": "path:\"ideas/\" [kind:idea-artifact]",
+      "color": {
+        "a": 1,
+        "rgb": 11697130
+      }
+    },
+    {
+      "query": "path:\"ideas/\" -[kind:idea-artifact]",
+      "color": {
+        "a": 1,
+        "rgb": 10060209
+      }
+    },
+    {
+      "query": "path:\"goals/\" [kind:goal-artifact]",
+      "color": {
+        "a": 1,
+        "rgb": 3448565
+      }
+    },
+    {
+      "query": "path:\"goals/\" -[kind:goal-artifact]",
+      "color": {
+        "a": 1,
+        "rgb": 6719920
+      }
+    },
+    {
+      "query": "path:\"knowledge/\"",
+      "color": {
+        "a": 1,
+        "rgb": 7510917
+      }
+    },
+    {
+      "query": "path:\"people/\"",
+      "color": {
+        "a": 1,
+        "rgb": 12551534
+      }
+    }
+  ]
+}
+```
+
+- Reopen the global graph and confirm that notes under the root `tests/`, `scripts/`, `.dist/` and `_media/` directories are excluded while project notes remain visible. Check the palette on representative notes without clearing the baseline filter.
 
 #### Transitions
 
@@ -231,7 +306,7 @@ Select, install and configure each plugin for its Double task in one maintenance
 
 ##### S02.1-O01: Subgoal result
 
-- Verify the configured behavior with the user and record the relevant settings and assessment in the plugin catalog.
+- Verify the configured behavior with the user and record the relevant settings and assessment in the [plugin maintenance goal](./plugin-maintenance/plugin-maintenance.md).
 
 #### Transitions
 

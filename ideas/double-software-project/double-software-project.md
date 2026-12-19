@@ -16,6 +16,8 @@ derived-from:
 
 ## 1. Short Description
 
+Double modules share [style selection](../double-styles/double-styles.md#Discovery%20and%20plan%20selection). Opening the same plan directly or through Double Agent should produce the same recommendations. Each module retains responsibility for its required checks.
+
 **Double is an extensible set of software tools for maintaining projects through the workflows of Double's machines and reusing ways to achieve goals.** Through CLI and MCP, people and AI agents can work with artifacts, search local and external repositories, invoke machine operations, and run executable realizations. Once integrated, these realizations become Double commands that retain their links to the original goals, conditions of use, and checks for verifying results.
 
 When a procedure needs judgment, it can ask an external AI agent for help and resume the same work with the answer, preserving the original context.

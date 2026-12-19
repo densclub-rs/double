@@ -32,6 +32,8 @@ The [Double Documentation idea](../../ideas/double-documentation/double-document
 
 ## 4. Current State
 
+On 2026-12-19, Obsidian 1.15.1 in Double had Graph and Sync enabled. The saved global graph search can reflect temporary exploration. Use the [graph setup stage](./plan.md#S01.3:%20Filter%20and%20Color%20the%20Graph) to restore the designed filter. Sync activation alone does not confirm a remote connection.
+
 Double already has linked Markdown documents. For example, the documentation idea links to its [concepts](../../ideas/double-documentation/double-documentation-concepts.md) and [principles](../../ideas/double-documentation/double-documentation-principles.md). These give the project an existing set of relationships against which to check navigation.
 
 The [project overview](../../Double.md) links to the installation instructions in the [README](../../README.md#Installation). Both root documents have the frontmatter status `stable`.
@@ -74,4 +76,4 @@ The [path options](./path-options.md) compare two ways to publish the garden.
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| staging | 22 | [Work with Double in Obsidian](./plan.md) |
+| staging | 28 | [Work with Double in Obsidian](./plan.md) |
