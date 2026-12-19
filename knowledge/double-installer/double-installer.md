@@ -9,7 +9,7 @@ knowledge-type: static
 type: static
 value-type: text
 access: free-of-charge
-observed-at: 2026-11-23
+observed-at: 2026-12-20
 ttl: two years
 derived-from:
   - user-approved independent stable style library releases on 2026-11-23
@@ -724,9 +724,22 @@ Historical goal/run references now point to their verified immutable
 the current main tree. This preserves source evidence without recreating old
 plans or claiming that a historical run is current.
 
-## Stable Style Library — Local Implementation 2026-11-23
+## Refresh a Double checkout
 
-Installer working version `0.1.16` synchronizes the independent stable `styles-X.Y.Z`
+From the root of the Double source checkout, run `bash scripts/double-installer.sh dev --self`.
+Version 0.1.18 copies the four machines' skills from `.double/skills/` to
+`.agents/skills/` and installs the local versioned style library globally.
+Existing skill hardlinks become independent copies. Repeat after source edits;
+use `--yes` only to approve replacing differing local copies. This operation
+needs no network. The global library affects other projects on this computer.
+
+In format 2, each official style declares a unique `id` and `kind: style`
+as plain top-level frontmatter fields. The default ID is `double`. Plans can
+select `style: precise-repr-plan` independently of the Markdown filename.
+
+## Stable Style Library
+
+The installer synchronizes the independent stable `styles-X.Y.Z`
 release on `add` and `update`, including already-current machines. It does not
 download raw repository contents or bundle styles in machine archives. The
 existing machine release workflow contains an independent, silent styles job

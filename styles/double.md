@@ -1,3 +1,10 @@
+---
+id: double
+kind: style
+machines:
+  - all
+---
+
 # Double
 
 ## General Recommendations

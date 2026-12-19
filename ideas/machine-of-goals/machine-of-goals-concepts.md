@@ -270,6 +270,8 @@ Revisions connect executions to the model they used. Compatible updates remain i
 
 ### Documented Plan Realization
 
+A retained walkthrough explains how a particular run unfolded. A direct check can establish the present state without a walkthrough, but cannot establish who performed earlier actions or when. This distinction determines which evidence a success criterion needs.
+
 ID: `concept-documented-plan-realization`
 
 #### Definition

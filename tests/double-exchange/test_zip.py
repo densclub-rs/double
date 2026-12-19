@@ -33,6 +33,19 @@ def test_build_and_verify(source, tmp_path):
     assert not (source / 'SHA256SUMS').exists()
 
 
+@pytest.mark.parametrize('choice', ['precise-repr-plan', 'precise-reproducible-plan.md', 'custom/precise-reproducible-plan.md'])
+def test_plan_style_reference_round_trip(source, tmp_path, choice):
+    plan = source / 'plan.md'
+    plan.write_text(f'---\nkind: plan-model\nid: plan\nstyle: {choice}\n---\n# Plan\n')
+    output = tmp_path / 'styled.double.zip'
+    pkg.build(source, output)
+    content = pkg.verify(output)['content']
+    with zipfile.ZipFile(output) as archive:
+        assert choice not in archive.namelist()
+        data = archive.read(content['plans'][0]['path']).decode()
+    assert yaml.safe_load(data.split('---', 2)[1])['style'] == choice
+
+
 def test_export_idea_with_concepts_and_principles(tmp_path):
     root = tmp_path / 'idea-source'
     root.mkdir()

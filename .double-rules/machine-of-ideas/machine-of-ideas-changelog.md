@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-19
+observed-at: 2026-12-20
 ttl: one month
 derived-from:
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -26,6 +26,10 @@ derived-from:
 Changes recorded for the `machine-of-ideas` module.
 
 ## Value
+
+### 0.2.14 — 2026-12-20
+
+- Resolve styles by ID and return to the applicable project rules when starting independent idea work.
 
 ### 0.2.13 — 2026-12-19
 

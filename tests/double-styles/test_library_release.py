@@ -40,6 +40,24 @@ class LibraryReleaseTests(unittest.TestCase):
     def package(self):
         return release.package(self.root, self.root / '.dist')
 
+    def test_style_ids_survive_rename_and_reject_conflicts(self):
+        files = {'base.md': 'double', 'another.md': 'precise-repr-plan'}
+        def save():
+            hashes = {}
+            for name, identity in files.items():
+                data = f'---\nid: {identity}\nkind: style\n---\n# Sample\n'.encode()
+                (self.folder / name).write_bytes(data)
+                hashes[name] = hashlib.sha256(data).hexdigest()
+            (self.folder / 'manifest.json').write_text(json.dumps(
+                {'version': '0.1.2', 'style-format': 2, 'files': hashes}))
+        save()
+        self.package()
+        for value, reason in [('double', 'Duplicate'), ('bad.id', 'Invalid style identity')]:
+            files['another.md'] = value
+            save()
+            with self.assertRaisesRegex(ValueError, reason):
+                self.package()
+
     def test_deterministic_archive_contains_only_manifested_official_files(self):
         (self.folder / 'custom').mkdir()
         (self.folder / 'custom/private.md').write_text('private')

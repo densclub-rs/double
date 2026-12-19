@@ -199,7 +199,7 @@ ID: `principle-record-realization-at-start`
 
 #### Statement
 
-The beginning of concrete execution should create one readable realization context that identifies the model and owns its stage map and records.
+When the owner chooses documented execution, create one readable realization context at the start that identifies the model and owns its stage map and records. For an explicitly journal-free run, verify each required condition directly and preserve earlier walkthroughs.
 
 #### Derived From
 
@@ -239,7 +239,7 @@ ID: `principle-preserve-documented-execution`
 
 #### Statement
 
-Record actual execution so that the same materials both substantiate results and explain how they were obtained.
+For a documented run, record actual execution so the same materials substantiate results and explain how they were obtained. In either mode, distinguish current observations from claims about past actions.
 
 #### Derived From
 

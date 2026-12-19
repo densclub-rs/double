@@ -174,7 +174,14 @@ Except for the workflow’s verified status-only promotion at realization start,
 leave only the model. Never create an execution plan, snapshot, realization,
 registration row or separate decision file during steps 03 or 04.
 
-Only at authorized manual step-05 start, recheck exact approval and create the
+For a present-state check enter step 06 directly and report verified, failed
+and unverified conditions without writing files. Offer documented execution
+by default or explicit manual work without a journal, independent of style.
+Follow [Manual work without a journal](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Manual%20work%20without%20a%20journal)
+for the latter. Recheck plan approval and start authorization before changes.
+Journal creation, progress maps and record updates apply only to documented runs.
+
+Only at authorized documented manual step-05 start, recheck exact approval and create the
 realization linked to the main plan. Do not create a local plan copy at start.
 Before incompatible edits, follow the workflow's preservation decision: preserve
 old plans as local `plan.md` and update links if chosen; otherwise offer deletion

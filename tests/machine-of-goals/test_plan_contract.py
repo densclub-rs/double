@@ -48,7 +48,7 @@ def outputs(step):
 def test_template_producers_and_lifecycle(template, stage, artifact_kind, producer):
     meta = frontmatter((TEMPLATES / template).read_text())
     assert meta['workflow-stage'] == stage
-    assert meta['status'] == 'release-candidate'
+    assert meta['status'] == 'stable'
     assert shapes(template)
     if template in {'plan-model-template.md', 'plan-template.md'}:
         document_titles = re.findall(
@@ -94,6 +94,24 @@ def test_deferred_review_has_no_executor_output():
     assert re.search(r'only when start is authorized', step)
     # Content review alone creates no execution material.
     assert all(name in step for name in ['realization', 'decision file'])
+
+
+def test_direct_validation_preserves_authority_and_evidence_boundaries():
+    workflow = WORKFLOW.read_text()
+    rule = ' '.join(section(workflow, '### Manual work without a journal').split())
+    for safeguard in (
+        'Documented execution is the default', 'Neither a style nor a missing directory',
+        'Do not write files', 'separate authorization to start', 'Recheck the approved digest',
+        'requires renewed review', 'Create no `_realizations/` directory',
+        'verified, failed or unverified', 'does not authorize a repair',
+        'Recheck current inputs and dependencies',
+    ):
+        assert safeguard in rule
+    for step, route in [('05. Plan Realization', 'Manual execution without a journal'),
+                        ('06. Plan Validation', 'Direct validation')]:
+        direct = section(section(workflow, '### ' + step), '#### ' + route)
+        assert '#Manual%20work%20without%20a%20journal' in direct
+        assert 'realization-artifact' not in direct
 
 
 def test_start_links_approved_plan_without_local_copy():
@@ -152,7 +170,7 @@ def test_manual_realization_renders_emoji_states_and_legend():
 
 def test_emoji_rendering_preserves_metadata_and_plan_immutability():
     realization = shapes('realization-template.md')[0]
-    assert realization['status'] == 'draft'
+    assert realization['status'] == 'stable'
     assert realization['execution-status'] == '<in-progress|completed|blocked|cancelled|model-changed|paused|partially-achieved>'
     assert realization['current-stage'] == '<stage-id-or-null>'
     for name in ['plan-model-template.md']:
@@ -163,7 +181,7 @@ def test_emoji_rendering_preserves_metadata_and_plan_immutability():
 def test_compatible_evolution_and_incompatible_preservation():
     workflow = WORKFLOW.read_text()
     review = section(workflow, '### Model and Selection')
-    assert 'Any model edit invalidates that approval' in review
+    assert 'any model edit invalidates that approval' in review.lower()
     change = section(workflow, '### Model Change and Succession')
     for text in ['assess compatibility', 'Continue the same realization', 'ask explicitly',
                  'before editing the main plan', 'separate explicit consent',
@@ -369,7 +387,7 @@ def test_operating_frontmatter_and_static_links():
     for path in operating_files():
         text = path.read_text()
         meta = frontmatter(text)
-        assert meta['status'] == 'release-candidate', path
+        assert meta['status'] == 'stable', path
         assert not ({'version', 'machine-version', 'workflow-version'} & meta.keys()), path
         # Generated examples contain destination-context links and placeholders;
         # only literal links outside fenced examples are repository navigation.

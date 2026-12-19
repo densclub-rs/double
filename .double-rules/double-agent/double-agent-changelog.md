@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-04
+observed-at: 2026-12-20
 ttl: one month
 derived-from:
   - user-approved cross-machine style contract refactoring on 2026-11-23
@@ -26,6 +26,10 @@ derived-from:
 Changes recorded for the `double-agent` module.
 
 ## Value
+
+### 0.0.20 — 2026-12-20
+
+- Discover official and personal styles by ID and preserve the active plan's style when routing work between machines.
 
 ### 0.0.19 — 2026-12-18
 

@@ -16,6 +16,8 @@ derived-from:
 
 ## 1. Summary
 
+During independent idea capture, use [style selection](../double-styles/double-styles.md#Discovery%20and%20plan%20selection) for the current idea task. A plan quoted as source material supplies context only. Its style does not follow the quotation into the idea, concepts or principles.
+
 "Machine of Ideas" is the result of many years of reflection on the problems of computer science and, more specifically, on the problems of programming. Here, programming is understood primarily not as writing code, but as the work of understanding an idea, designing a system, clarifying interactions, data formats, and ways of working with data, after which direct implementation begins.
 
 At its core, the machine of ideas is an attempt to formalize individual experience in working with ideas, knowledge, and system design into a reproducible process that can turn raw thoughts, observations, and conversations into structured artifacts. As a further development of this idea, the machine may become a way to work not only with one person's experience, but also with the experience of different people, making the formation of collective experience possible.

@@ -36,7 +36,7 @@ def test_independent_machine_workflow_has_complete_identical_protocol(machine):
     assert 'Selection and Loading' in text
     assert 'Ownership and Installation Boundary' in text
     assert 'workflows/double-agent/' not in text
-    assert 'If `double.md` itself is unavailable' in text
+    assert 'If the default is missing or ambiguous' in text
     assert 'Do not load default recommendations' in text
     assert 'stage handoffs' in text
 
@@ -69,7 +69,8 @@ def test_producer_entries_reach_real_protocol_and_have_no_embedded_defaults(cate
 
 def test_default_preferences_have_one_source_and_are_removed_from_producers():
     style = (ROOT / 'styles/double.md').read_text()
-    assert not style.startswith('---')  # Styles do not require operating metadata.
+    meta = yaml.safe_load(style.split('---', 2)[1])
+    assert (meta['id'], meta['kind']) == ('double', 'style')
     assert 'Prefer a small set of strong concepts' in style
     assert 'Prefer a small set of strong principles' in style
     assert 'Prefer the minimum adequate structure' in style
@@ -105,13 +106,25 @@ def test_custom_creation_and_rule_publication_are_separate_ownership_routes():
     assert 'Do not copy style recommendations into the rule' in ' '.join(knowledge.split())
 
 
-def test_rc_project_artifacts_are_linked_consistently():
+@pytest.mark.parametrize('machine', MACHINES)
+def test_plan_choice_and_personal_catalog_contract(machine):
+    text = ' '.join(protocol(machine).split())
+    for requirement in (
+        'styles/custom/', 'Duplicate IDs are conflicts', 'explicit plan choice takes precedence',
+        'Resolve the selected ID by exact match', 'Never interpret an unknown ID as a filename',
+        'resolve the same plan on direct entry', 'Recompute on plan switch, exit',
+        'Resolve the real file', 'Never substitute a namesake', 'warning and automatic use of ID `double`',
+    ):
+        assert requirement in text
+
+
+def test_project_artifacts_are_linked_consistently():
     folder = ROOT / 'ideas/double-styles'
     idea = (folder / 'double-styles.md').read_text()
     for path in folder.glob('*.md'):
         text = path.read_text()
         meta = yaml.safe_load(text.split('---', 2)[1])
-        assert meta['status'] == 'release-candidate'
+        assert meta['status'] in {'release-candidate', 'stable'}
         anchors = re.findall(r'^### (.+)\n\nID: `(?:concept|principle)-[a-z0-9-]+`$', text, re.M)
         assert len(anchors) == len(set(anchors))
         if path.name != 'double-styles.md':

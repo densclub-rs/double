@@ -1,6 +1,7 @@
 ---
 id: doorway
 kind: plan-model
+style: precise-repr-plan
 status: release-candidate
 template-id: plan-model-template
 project-id: double
@@ -11,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: folder-notes
 branch: existing-notes
-plan-revision: 3
+plan-revision: 7
 derived-from:
   - ./folder-notes.md
 ---
@@ -26,7 +27,7 @@ Use a running Obsidian Desktop with CLI access and community plugins allowed. Su
 
 ## Selection and Control Boundaries
 
-Apply only the owner’s selected operation. Reuse the plan after updates or in another project by changing the vault and sample. Keep assessments in the calling project’s catalog.
+Apply only the owner’s selected operation. Reuse the plan after updates or in another project by changing the vault and sample. Keep assessments in the calling project’s plugin maintenance goal.
 
 ## Stages
 
@@ -52,6 +53,8 @@ Apply only the owner’s selected operation. Reuse the plan after updates or in 
 ### Output Conditions
 
 #### S01-O01: Verified plugin state
+
+For enable or install-and-enable, `.obsidian/community-plugins.json` must contain `folder-notes`; for disable or removal it must not. Other entries are independent.
 
 - Repeat the inventory and enabled-state check.
 
@@ -85,6 +88,23 @@ Apply only the owner’s selected operation. Reuse the plan after updates or in 
 ### Output Conditions
 
 #### S02-O01: Navigation result
+
+For the active plugin, compare these fields in `.obsidian/plugins/folder-notes/data.json` by key. Preserve unrelated settings.
+
+```json
+{
+  "storageLocation": "insideFolder",
+  "folderNoteName": "{{folder_name}}",
+  "newFolderNoteName": "{{folder_name}}",
+  "folderNoteType": ".md",
+  "hideFolderNote": true,
+  "autoCreate": false,
+  "autoCreateForFiles": false,
+  "autoCreateForAttachmentFolder": false
+}
+```
+
+Click a folder without a same-name note as well: no new note should appear.
 
 - Record the observed path, effective settings and any discrepancies. Confirm that the original note remains intact and no extra note appeared.
 

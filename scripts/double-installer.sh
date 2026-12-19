@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # Release packaging verifies this value against the immutable release tag.
-installer_version='0.1.17'
+installer_version='0.1.18'
 
 # Git Bash needs LF jq output, literal JSON string values and explicit native
 # input filenames: MSYS conversion is unreliable for paths containing quotes.
@@ -70,6 +70,7 @@ Double Installer
   double-installer.sh add --project [DIR] --machine ID [--agent codex|claude] [--version VERSION] [--channel CHANNEL] [--yes]
   double-installer.sh add --project [DIR] [--all] [--agent codex|claude] [--channel CHANNEL] [--yes]
   double-installer.sh dev --source DOUBLE_DIR --project [DIR] --machine ID [--agent codex|claude] [--yes]
+  double-installer.sh dev --self [--yes]
   double-installer.sh remove --project [DIR] --machine ID [--yes]
   double-installer.sh status [--project [DIR]] [--json]
   double-installer.sh update --project [DIR] --machine ID [--channel CHANNEL] [--non-interactive]
@@ -310,6 +311,13 @@ EOF
 dev
   Copy a machine from a local Double working directory into a test project.
   Usage: double-installer.sh dev --source DOUBLE_DIR --project [DIR] --machine ID [--agent codex|claude] [--yes]
+  Usage: double-installer.sh dev --self [--yes]
+  Run --self from the Double checkout root to copy Double skills into
+  .agents/skills and sync the local versioned styles/ library globally.
+  Existing skill hardlinks become independent copies. Rerun to refresh.
+  Use --yes to replace differing copies without a prompt. Keep custom/
+  styles and unrelated skills. No network or machine installation is needed.
+  The separate project requirement below applies only to --source.
   Copy all regular files under .double/<category>/<machine>/, including skills
   and support files, regardless of status or Git tracking. Other machines and
   user ideas/goals/knowledge are excluded. Source and project must be separate,
@@ -921,26 +929,45 @@ state_init() {
 # The official library is shared state, independently versioned from machines.
 styles_manifest_check() {
   local dir="$1" file digest actual allow_missing="${2:-false}"
+  local format identity ids=' ' incomplete=false
   no_symlinks "$dir/manifest.json"
   [ -f "$dir/manifest.json" ] || fail 'Style manifest is missing.'
   jq -e '
     type=="object" and (.version|type)=="string" and
     (.version|test("^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$")) and
-    (.files|type)=="object" and (.files|has("double.md")) and
+    (.files|type)=="object" and
+    (.["style-format"]==2 or
+      (((has("style-format")|not) or .["style-format"]==1) and (.files|has("double.md")))) and
     all(.files|to_entries[];
       (.key|test("^[a-z0-9][a-z0-9-]*\\.md$")) and
       (.value|type)=="string" and (.value|test("^[a-f0-9]{64}$")))
   ' "$dir/manifest.json" >/dev/null || fail 'Invalid style manifest or non-stable version.'
+  format=$(jq -r '.["style-format"] // 1' "$dir/manifest.json")
   while IFS= read -r file;do
     no_symlinks "$dir/$file"
-    if [ ! -e "$dir/$file" ] && [ "$allow_missing" = true ];then continue;fi
+    if [ ! -e "$dir/$file" ] && [ "$allow_missing" = true ];then incomplete=true;continue;fi
     [ -f "$dir/$file" ] && [ -s "$dir/$file" ] || fail "Style file missing or empty: $file"
     LC_ALL=C grep -q '[^[:space:]]' "$dir/$file" || fail "Style file is whitespace-only: $file"
     digest=$(jq -r --arg f "$file" '.files[$f]' "$dir/manifest.json")
     if command -v sha256sum >/dev/null 2>&1;then actual=$(sha256sum "$dir/$file" | awk '{print $1}')
     else actual=$(shasum -a 256 "$dir/$file" | awk '{print $1}');fi
     [ "$digest" = "$actual" ] || fail "Style checksum mismatch: $file"
+    if [ "$format" = 2 ];then
+      identity=$(LC_ALL=C awk '
+        { sub(/\r$/, "") }
+        NR==1 { if ($0=="---") header=1; next }
+        /^---$/ { closed=1; exit }
+        /^id:/ { n++; sub(/^id:[ \t]*/, ""); sub(/[ \t]+$/, ""); id=$0; next }
+        /^kind:/ { k++; if ($0 ~ /^kind:[ \t]*style[ \t]*$/) valid=1 }
+        END { if (!header || !closed || n!=1 || k!=1 || !valid || id !~ /^[a-z][a-z0-9-]*$/) exit 1; print id }
+      ' "$dir/$file") || fail "Invalid style identity: $file"
+      case "$ids" in *" $identity "*) fail "Duplicate style ID: $identity" ;; esac
+      ids="$ids$identity "
+    fi
   done < <(jq -r '.files|keys[]' "$dir/manifest.json")
+  if [ "$format" = 2 ] && [ "$incomplete" = false ];then
+    case "$ids" in *' double '*) ;; *) fail 'Missing default style ID double.' ;; esac
+  fi
 }
 
 styles_archive_check() {
@@ -1393,6 +1420,58 @@ add_machine() {
 
 # Local development uses the same bounded ownership, snapshots and independent
 # agent transactions as release installation, without inventing a release cache.
+dev_self() {
+  local project="$PWD" source root file relative target tmp machine
+  project_init
+  source="$project"
+  root="$source/.double/skills"
+  no_symlinks "$root"
+  [ -d "$root" ] && [ -f "$source/styles/manifest.json" ] ||
+    usage_error 'Run dev --self from the Double checkout root.'
+  state_init
+  [ "$state_root" != "$source" ] || fail 'Global state must be separate from the checkout root.'
+  mutation_begin
+  styles_manifest_check "$source/styles"
+  : > "$work_dir/skills"
+  for machine in double-agent machine-of-ideas machine-of-goals machine-of-knowledge;do
+    no_symlinks "$root/$machine"
+    [ -f "$root/$machine/SKILL.md" ] || fail "Missing skill: $machine"
+    find "$root/$machine" ! -type d -print0 >> "$work_dir/skills"
+  done
+  for file in "$root/skills.md" "$root/machine-of-goals.md";do
+    if [ -e "$file" ] || [ -L "$file" ];then printf '%s\0' "$file" >> "$work_dir/skills";fi
+  done
+  : > "$work_dir/refresh"
+  while IFS= read -r -d '' file;do
+    [ -f "$file" ] && [ ! -L "$file" ] || fail "Expected regular skill file: $file"
+    relative=${file#"$root/"}
+    target="$project/.agents/skills/$relative"
+    no_symlinks "$target"
+    if [ -e "$target" ];then
+      [ -f "$target" ] || fail "Expected regular destination: $target"
+      if cmp -s "$file" "$target";then
+        [ "$file" -ef "$target" ] || continue
+      else
+        installation_consent "Replace local skill copy: $relative?"
+      fi
+    fi
+    printf '%s\0' "$relative" >> "$work_dir/refresh"
+  done < "$work_dir/skills"
+  styles_sync
+  while IFS= read -r -d '' relative;do
+    target="$project/.agents/skills/$relative"
+    mkdir -p "$(dirname "$target")"
+    # Replace the directory entry, never write through a previous hardlink.
+    tmp=$(mktemp "$target.XXXXXX")
+    if ! cp -p "$root/$relative" "$tmp" || ! mv -f "$tmp" "$target";then
+      rm -f "$tmp"
+      fail "Cannot refresh $relative; rerun dev --self after correcting the error."
+    fi
+  done < "$work_dir/refresh"
+  styles_finish_standalone
+  action_printf success 'Double skill copies refreshed in %s/.agents/skills.\n' "$project"
+}
+
 dev_machine() {
   local dir file root installed backup='' manual=false created transaction_done result=0
   project_init
@@ -2357,6 +2436,15 @@ case "$command_name" in
     shift
     project='' machine='' source='' agent='' yes=false
     integration_scope=project;add_agents=();selected_agents=()
+    if [ "${1:-}" = --self ];then
+      shift
+      if [ "${1:-}" = --yes ];then yes=true;shift;fi
+      [ "$#" -eq 0 ] || usage_error 'Usage: dev --self [--yes]'
+      doctor >/dev/null || fail 'Missing dependencies.'
+      work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
+      dev_self
+      exit 0
+    fi
     while [ "$#" -gt 0 ];do
       if [ "$1" = --yes ];then yes=true;shift;continue;fi
       # A bare --project selects the current directory; do not consume the

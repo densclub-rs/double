@@ -15,7 +15,6 @@ parent-goal-directory: goals/double-obsidian/plugin-maintenance
 subgoal-directory: goals/double-obsidian/plugin-maintenance/folder-notes
 derived-from:
   - ../plugin-maintenance.md
-  - ../plugin-catalog.md
 ---
 
 # Goal: Open a Folder’s Existing Note in Obsidian
@@ -34,7 +33,7 @@ A goal directory contains plans and supporting documents. Clicking the directory
 
 ## 4. Current State
 
-The owner confirmed the behavior in Double on 2026-12-17. The [catalog](../plugin-catalog.md) preserves the original feedback.
+The owner confirmed the behavior in Double on 2026-12-17. The [maintenance goal](../plugin-maintenance.md#User%20assessments) records the feedback in English.
 
 ## 5. Target State
 
@@ -66,4 +65,4 @@ Graph nodes, folder restructuring and bulk creation of index notes are outside t
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| existing-notes | 3 | [Configure Folder notes](./plan.md) |
+| existing-notes | 7 | [Configure Folder notes](./plan.md) |

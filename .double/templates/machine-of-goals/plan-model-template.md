@@ -19,6 +19,11 @@ Set the generated artifact’s `status` to the maturity reached by its goal, fol
 
 ## Model Contract
 
+- Offer relevant installed styles. Only after the owner's explicit choice,
+  save `style` as a unique style ID in the generated plan.
+  Omit it to follow rules. Preserve it through review, revisions and exchange
+  unless the owner changes it. The template's own `style: double` is metadata.
+
 - Name the generated document `Plan`, with heading
   `# Plan: <Goal Title> / <Branch>`. `plan-model` identifies its technical
   planning role; it does not replace the user-facing artifact name.
@@ -66,7 +71,10 @@ Set the generated artifact’s `status` to the maturity reached by its goal, fol
   Do not add a checksum file or self-referential approval hash to this model.
 - Except for the workflow’s verified status-only promotion at realization start, every model edit invalidates its previous approval for future action. Review
   the new content before executing it. Approval alone creates no execution files.
-- At authorized step 05 start, create the realization linked to the approved
+- Specify observable stage checks that can be repeated from the plan alone.
+  Identify conditions that require historical evidence. Treat documentation
+  as a separate owner choice; a style never selects the execution route.
+- At authorized documented step 05 start, create the realization linked to the approved
   main plan; do not create a local copy. Before an incompatible change, follow the workflow's preservation decision rule.
 - Stages have stable IDs (`S01`), short English names and links to their full headings.
   Immediately after each stage heading, provide a short description of its
@@ -163,6 +171,7 @@ artifact-language: <artifact-language>
 goal-id: <goal-id>
 branch: <branch-name>
 plan-revision: <positive-integer>
+  # Optional owner selection, e.g. style: precise-repr-plan
 derived-from:
   - <goal-artifact-path>
 ---
