@@ -1178,6 +1178,8 @@ clarify the goal directly from the user's description.
 
 ## Subgoal Rule
 
+When a plan adopts a goal as an immediate subgoal, link the subgoal artifact itself in the parent goal's Goals Artifacts section, or reuse an existing direct link identifying it as a subgoal. Use a relative Markdown link within the project and the agreed source link for an external reference. Check the target from each adopting parent. Maintain one such entry per child across that parent's plans; when revising a plan, remove the subgoal designation only if no current plan of that parent still uses it. Candidates, rejected alternatives and directory nesting do not establish this relationship.
+
 A goal may be split into subgoals when an intermediate target needs its own
 clear context, path analysis, or plan.
 

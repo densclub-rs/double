@@ -91,6 +91,8 @@ Write freely, without unnecessary constraints.
 
 ## 11. Related Ideas
 
+List confirmed immediate sub-ideas by title and relative Markdown link here unless already linked as sub-ideas elsewhere in this artifact. Omit the list when none exist.
+
 - Similar or related thoughts
 
 ## 12. Notes

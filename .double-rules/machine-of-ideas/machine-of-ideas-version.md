@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-05
+observed-at: 2026-12-19
 ttl: one month
 derived-from:
   - user-requested cross-machine repository metadata refactoring on 2026-11-22
@@ -30,4 +30,4 @@ project.
 
 ## Value
 
-`0.2.12`
+`0.2.13`

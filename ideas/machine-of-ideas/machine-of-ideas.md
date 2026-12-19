@@ -144,6 +144,7 @@ This adaptability is essential. The point is not obedience to neuro-behaviorist 
 - The rules for describing ideas in [ideas.md](../ideas.md)
 - The sub-idea about implemented directory structure in [directory-layout](./directory-layout/directory-layout.md)
 - The sub-idea about concept extraction in [concept-extraction](./concept-extraction/concept-extraction.md)
+- The [Mini-Idea](./mini-idea/mini-idea.md) sub-idea describes how to develop one aspect of a parent idea.
 - The sub-idea about principle synthesis in [principle-synthesis](./principle-synthesis/principle-synthesis.md)
 - The general movement from raw expression to structured idea development
 

@@ -10,7 +10,7 @@ artifact-language: en
 access: free-of-charge
 type: static
 value-type: text
-observed-at: 2026-12-05
+observed-at: 2026-12-19
 ttl: one month
 derived-from:
   - .double/workflows/machine-of-goals/machine-of-goals-workflow.md
@@ -70,4 +70,4 @@ project.
 
 ## Value
 
-`0.0.29`
+`0.0.30`

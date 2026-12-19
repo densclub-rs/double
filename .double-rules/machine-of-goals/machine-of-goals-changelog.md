@@ -10,7 +10,7 @@ artifact-language: en
 type: static
 access: free-of-charge
 value-type: text
-observed-at: 2026-12-05
+observed-at: 2026-12-19
 ttl: one month
 derived-from:
   - user-approved stable navigation release 0.0.26 on 2026-11-25
@@ -28,6 +28,10 @@ derived-from:
 Changes recorded for the `machine-of-goals` module.
 
 ## Value
+
+### 0.0.30 — 2026-12-19
+
+- Link each adopted immediate subgoal from its parent goal. Keep one entry across the parent's plans while any current plan uses it, and keep candidates separate.
 
 ### 0.0.29 — 2026-12-18
 

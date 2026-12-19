@@ -97,6 +97,8 @@ If the mini-idea significantly stops matching the meaning of the main idea, stop
 
 ## 9. Parent Integration
 
+Check that the confirmed parent links directly to this file as a sub-idea. If this mini-idea has confirmed sub-ideas of its own, link their files here by title.
+
 - Parent concept integration: `[pending]`
 - Parent principle integration: `[pending]`
 - Parent sections changed: `[none-yet]`

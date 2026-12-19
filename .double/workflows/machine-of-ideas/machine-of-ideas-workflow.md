@@ -383,6 +383,8 @@ The agent should confirm the parent idea before capture. If the parent idea can 
 
 A mini-idea is captured as its own artifact, but concept extraction and principle synthesis are routed back into the parent idea's concept and principle artifacts. The main idea does not need special metadata linking it to the mini-idea.
 
+When capturing a confirmed sub-idea, link its artifact by relative Markdown filename in the immediate parent's Related Ideas section, or reuse an existing direct link that identifies the relationship. Check the link from the parent before completing capture. On a move, reparenting, or promotion to an independent idea, update the affected parents so their sub-idea links describe the current relationship. Directory nesting alone does not establish parentage.
+
 If the mini-idea develops significant semantic mismatch with the parent idea, the agent should stop treating it as a mini-idea and ask the user whether to turn the material into a separate independent idea.
 
 ## New Idea Status Rule
