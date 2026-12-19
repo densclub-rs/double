@@ -18,13 +18,11 @@ derived-from:
   - user-request-2026-12-09-local-documentation-review
 ---
 
-<a id="local-publication"></a>
-
 # Goal: Publish the Double Garden Locally
 
 ## 1. Summary
 
-A contributor can open the Quartz garden in a browser on their own computer and review current documentation edits before committing them. Parent goal: [Double in Obsidian](../double-obsidian.md#double-obsidian).
+A contributor can open the Quartz garden in a browser on their own computer and review current documentation edits before committing them. Parent goal: [Double in Obsidian](../double-obsidian.md).
 
 ## 2. Subject of the Goal
 
@@ -36,7 +34,7 @@ An edit can look correct in Obsidian while its rendered link, image or graph con
 
 ## 4. Current State
 
-The [shared publication path](../path-options.md#staging) describes how to build and check the local site from the working tree.
+The [shared publication path](../path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory) describes how to build and check the local site from the working tree.
 
 ## 5. Target State
 
@@ -44,7 +42,7 @@ From the repository checkout, a contributor can use a documented command to rebu
 
 ## 6. Success Criteria
 
-- A contributor can follow the link from section 11 of the plugin maintenance subgoal to the [plugin catalog](../plugin-maintenance/plugin-catalog.md#plugin-catalog) and review its working-tree contents in the browser.
+- A contributor can follow the link from section 11 of the plugin maintenance subgoal to the [plugin catalog](../plugin-maintenance/plugin-catalog.md) and review its working-tree contents in the browser.
 - The local page shows a saved, uncommitted edit to an eligible document. Rebuilding after a correction displays the new text.
 - From the local home page, every eligible document is reachable. Internal links and fragments open their intended targets, referenced media load, and graph nodes open the corresponding local pages.
 - The local inventory matches the shared build rules. Drafts and excluded documents stay outside the pages, search and graph. External links retain their external destinations.
@@ -64,8 +62,8 @@ None.
 
 ## 10. Boundaries / Non-Goals
 
-This subgoal owns serving and checking the site locally. The [GitHub Pages subgoal](../github-pages/github-pages.md#github-pages) owns deployment from main and checks at the public address.
+This subgoal owns serving and checking the site locally. The [GitHub Pages subgoal](../github-pages/github-pages.md) owns deployment from main and checks at the public address.
 
 ## 11. Goals Artifacts
 
-The owner selects local publication at [S02.2](../plan.md#stage-s02-2).
+The owner selects local publication at [S02.2](../plan.md#S02.2:%20Publish%20Locally).

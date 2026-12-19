@@ -15,14 +15,12 @@ derived-from:
   - ../../../.github/workflows/release.yml
 ---
 
-<a id="github-actions-maintenance-path-options"></a>
-
 # Path Options: GitHub Actions Maintenance
 
 ## 1. Source Goal
 
-- Goal: [GitHub Actions Maintenance](./github-actions-maintenance.md#github-actions-maintenance)
-- Parent goal: [Double GitHub Integration](../double-github-integration.md#double-github-integration)
+- Goal: [GitHub Actions Maintenance](./github-actions-maintenance.md)
+- Parent goal: [Double GitHub Integration](../double-github-integration.md)
 - Current state: the repository contains a shared release script, local tests,
   and a thin GitHub Actions adapter to preserve and maintain.
 - Target state: a maintainable release implementation supports the accepted
@@ -48,8 +46,6 @@ derived-from:
 
 ## 3. Path Options
 
-<a id="direct-workflow-rules"></a>
-
 ### Path: Direct Workflow Rules
 
 - Path id: `direct-workflow-rules`
@@ -71,8 +67,6 @@ derived-from:
 - Lifecycle: discovered
 - Plan element: none; retained as an unselected alternative.
 - Recommendation: keep-as-alternative
-
-<a id="shared-script-workflow-adapter"></a>
 
 ### Path: Shared Release Program with Workflow Adapter
 
@@ -111,10 +105,8 @@ derived-from:
 - Reuse / import opportunity: maintain the existing shared script and
   thin adapter with the same tag, package, checksum, and publication contract.
 - Lifecycle: included-in-plan
-- Plan element: [S01: Specify the Release Contract](./plan.md#stage-s01).
+- Plan element: [S01: Specify the Release Contract](./plan.md#S01:%20Specify%20Release%20Contract).
 - Recommendation: include-in-plan
-
-<a id="reusable-composite-action"></a>
 
 ### Path: Reusable Composite Action
 
@@ -142,9 +134,9 @@ derived-from:
 
 | Path | Fit | Cost | Risk | Uncertainty | Expected Value | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [direct-workflow-rules](#direct-workflow-rules) | medium | low | medium | low | medium | keep-as-alternative |
-| [shared-script-workflow-adapter](#shared-script-workflow-adapter) | high | medium | medium | medium | high | include-in-plan |
-| [reusable-composite-action](#reusable-composite-action) | low | medium | medium | medium | low | reject |
+| [direct-workflow-rules](#Path:%20Direct%20Workflow%20Rules) | medium | low | medium | low | medium | keep-as-alternative |
+| [shared-script-workflow-adapter](#Path:%20Shared%20Release%20Program%20with%20Workflow%20Adapter) | high | medium | medium | medium | high | include-in-plan |
+| [reusable-composite-action](#Path:%20Reusable%20Composite%20Action) | low | medium | medium | medium | low | reject |
 
 ## 5. Rejected or Deferred Paths
 

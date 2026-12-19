@@ -15,7 +15,7 @@ derived-from:
 
 # Concept Artifact: Machine of Knowledge
 
-Idea: [Machine of Knowledge](./machine-of-knowledge.md#machine-of-knowledge)
+Idea: [Machine of Knowledge](./machine-of-knowledge.md)
 
 ## 1. Conceptual Summary
 
@@ -27,9 +27,9 @@ A concept is a stable meaning unit of an idea. It may describe an entity, relati
 
 ## 3. Core Concepts
 
-<a id="concept-knowledge-extraction"></a>
+### Knowledge Extraction
 
-### concept-knowledge-extraction: Knowledge Extraction
+ID: `concept-knowledge-extraction`
 
 #### Definition
 
@@ -48,8 +48,8 @@ Knowledge extraction is the interpretive movement through which available materi
 
 #### Related Concepts
 
-- Produces: [`concept-knowledge-artifact`](#concept-knowledge-artifact): extracted knowledge is preserved in artifact form.
-- Classified through: [`concept-knowledge-temporality`](#concept-knowledge-temporality): the nature of the extracted knowledge determines how it is preserved.
+- Produces: [`concept-knowledge-artifact`](#Knowledge%20Artifact): extracted knowledge is preserved in artifact form.
+- Classified through: [`concept-knowledge-temporality`](#Knowledge%20Temporality): the nature of the extracted knowledge determines how it is preserved.
 
 #### Boundaries
 
@@ -60,9 +60,9 @@ Knowledge extraction is the interpretive movement through which available materi
 #### Questions
 
 
-<a id="concept-knowledge-artifact"></a>
+### Knowledge Artifact
 
-### concept-knowledge-artifact: Knowledge Artifact
+ID: `concept-knowledge-artifact`
 
 #### Definition
 
@@ -82,9 +82,9 @@ A knowledge artifact is the persistent, explicit form in which a piece of extrac
 
 #### Related Concepts
 
-- Produced by: [`concept-knowledge-extraction`](#concept-knowledge-extraction).
-- Characterized by: [`concept-knowledge-temporality`](#concept-knowledge-temporality).
-- Carries: [`concept-knowledge-temporal-state`](#concept-knowledge-temporal-state), because the represented knowledge may become stale regardless of whether it is classified as static or dynamic.
+- Produced by: [`concept-knowledge-extraction`](#Knowledge%20Extraction).
+- Characterized by: [`concept-knowledge-temporality`](#Knowledge%20Temporality).
+- Carries: [`concept-knowledge-temporal-state`](#Knowledge%20Temporal%20State), because the represented knowledge may become stale regardless of whether it is classified as static or dynamic.
 
 #### Boundaries
 
@@ -95,9 +95,9 @@ A knowledge artifact is the persistent, explicit form in which a piece of extrac
 #### Questions
 
 
-<a id="concept-knowledge-temporality"></a>
+### Knowledge Temporality
 
-### concept-knowledge-temporality: Knowledge Temporality
+ID: `concept-knowledge-temporality`
 
 #### Definition
 
@@ -118,10 +118,10 @@ Knowledge temporality is the inherent condition that every piece of knowledge ex
 
 #### Related Concepts
 
-- Classifies: [`concept-knowledge-artifact`](#concept-knowledge-artifact).
-- Specializes into: [`concept-static-knowledge`](#concept-static-knowledge) and [`concept-dynamic-knowledge`](#concept-dynamic-knowledge).
-- Expressed through: [`concept-knowledge-temporal-state`](#concept-knowledge-temporal-state), which makes freshness and staleness explicit for every knowledge artifact.
-- Informs: [`concept-knowledge-extraction`](#concept-knowledge-extraction): extraction must recognize whether the resulting knowledge is static or dynamic.
+- Classifies: [`concept-knowledge-artifact`](#Knowledge%20Artifact).
+- Specializes into: [`concept-static-knowledge`](#Static%20Knowledge) and [`concept-dynamic-knowledge`](#Dynamic%20Knowledge).
+- Expressed through: [`concept-knowledge-temporal-state`](#Knowledge%20Temporal%20State), which makes freshness and staleness explicit for every knowledge artifact.
+- Informs: [`concept-knowledge-extraction`](#Knowledge%20Extraction): extraction must recognize whether the resulting knowledge is static or dynamic.
 
 #### Boundaries
 
@@ -133,9 +133,9 @@ Knowledge temporality is the inherent condition that every piece of knowledge ex
 #### Questions
 
 
-<a id="concept-static-knowledge"></a>
+### Static Knowledge
 
-### concept-static-knowledge: Static Knowledge
+ID: `concept-static-knowledge`
 
 #### Definition
 
@@ -154,10 +154,10 @@ Static knowledge is knowledge with a validity period long enough that Machine of
 
 #### Related Concepts
 
-- Specializes: [`concept-knowledge-temporality`](#concept-knowledge-temporality).
-- Characterizes: [`concept-knowledge-artifact`](#concept-knowledge-artifact) when its preserved meaning changes only over a very long period.
-- Contrasts with: [`concept-dynamic-knowledge`](#concept-dynamic-knowledge), whose shorter validity period makes its temporal state operationally significant sooner.
-- Has: [`concept-knowledge-temporal-state`](#concept-knowledge-temporal-state) with a comparatively long validity period.
+- Specializes: [`concept-knowledge-temporality`](#Knowledge%20Temporality).
+- Characterizes: [`concept-knowledge-artifact`](#Knowledge%20Artifact) when its preserved meaning changes only over a very long period.
+- Contrasts with: [`concept-dynamic-knowledge`](#Dynamic%20Knowledge), whose shorter validity period makes its temporal state operationally significant sooner.
+- Has: [`concept-knowledge-temporal-state`](#Knowledge%20Temporal%20State) with a comparatively long validity period.
 
 #### Boundaries
 
@@ -168,9 +168,9 @@ Static knowledge is knowledge with a validity period long enough that Machine of
 #### Questions
 
 
-<a id="concept-dynamic-knowledge"></a>
+### Dynamic Knowledge
 
-### concept-dynamic-knowledge: Dynamic Knowledge
+ID: `concept-dynamic-knowledge`
 
 #### Definition
 
@@ -189,9 +189,9 @@ Dynamic knowledge is knowledge with a short validity period, such as days or min
 
 #### Related Concepts
 
-- Specializes: [`concept-knowledge-temporality`](#concept-knowledge-temporality).
-- Contrasts with: [`concept-static-knowledge`](#concept-static-knowledge), which is deliberately treated as unchanged.
-- Has: [`concept-knowledge-temporal-state`](#concept-knowledge-temporal-state) with a comparatively short validity period.
+- Specializes: [`concept-knowledge-temporality`](#Knowledge%20Temporality).
+- Contrasts with: [`concept-static-knowledge`](#Static%20Knowledge), which is deliberately treated as unchanged.
+- Has: [`concept-knowledge-temporal-state`](#Knowledge%20Temporal%20State) with a comparatively short validity period.
 
 #### Boundaries
 
@@ -202,9 +202,9 @@ Dynamic knowledge is knowledge with a short validity period, such as days or min
 #### Questions
 
 
-<a id="concept-knowledge-temporal-state"></a>
+### Knowledge Temporal State
 
-### concept-knowledge-temporal-state: Knowledge Temporal State
+ID: `concept-knowledge-temporal-state`
 
 #### Definition
 
@@ -224,10 +224,10 @@ Knowledge temporal state is the freshness-bearing representation shared by all k
 
 #### Related Concepts
 
-- Expresses: [`concept-knowledge-temporality`](#concept-knowledge-temporality) for an individual piece of knowledge.
-- Applies to: [`concept-knowledge-artifact`](#concept-knowledge-artifact) regardless of whether it represents static or dynamic knowledge.
-- Differentiates: [`concept-static-knowledge`](#concept-static-knowledge) and [`concept-dynamic-knowledge`](#concept-dynamic-knowledge) through the relative length of their validity periods.
-- Supports: [`concept-knowledge-extraction`](#concept-knowledge-extraction) by keeping extracted knowledge temporally interpretable after initial capture.
+- Expresses: [`concept-knowledge-temporality`](#Knowledge%20Temporality) for an individual piece of knowledge.
+- Applies to: [`concept-knowledge-artifact`](#Knowledge%20Artifact) regardless of whether it represents static or dynamic knowledge.
+- Differentiates: [`concept-static-knowledge`](#Static%20Knowledge) and [`concept-dynamic-knowledge`](#Dynamic%20Knowledge) through the relative length of their validity periods.
+- Supports: [`concept-knowledge-extraction`](#Knowledge%20Extraction) by keeping extracted knowledge temporally interpretable after initial capture.
 
 #### Boundaries
 
@@ -239,9 +239,9 @@ Knowledge temporal state is the freshness-bearing representation shared by all k
 #### Questions
 
 
-<a id="concept-perpetual-freedom-of-double-knowledge"></a>
+### Perpetual Freedom of Double Knowledge
 
-### concept-perpetual-freedom-of-double-knowledge: Perpetual Freedom of Double Knowledge
+ID: `concept-perpetual-freedom-of-double-knowledge`
 
 #### Definition
 
@@ -260,8 +260,8 @@ Perpetual freedom of Double knowledge is the mandatory and irreversible conditio
 
 #### Related Concepts
 
-- Constrains: [`concept-knowledge-artifact`](#concept-knowledge-artifact): a knowledge artifact that belongs to the Double project must remain freely accessible.
-- Applies across: [`concept-knowledge-temporality`](#concept-knowledge-temporality): neither static nor dynamic status changes the freedom condition.
+- Constrains: [`concept-knowledge-artifact`](#Knowledge%20Artifact): a knowledge artifact that belongs to the Double project must remain freely accessible.
+- Applies across: [`concept-knowledge-temporality`](#Knowledge%20Temporality): neither static nor dynamic status changes the freedom condition.
 - Aligned with project framing: [`Double.md`](../../Double.md) states that knowledge accumulated within Double is always available to everyone free of charge, while other artifacts may be restricted or available through a paid subscription.
 
 #### Boundaries

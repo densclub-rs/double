@@ -15,7 +15,7 @@ derived-from:
 
 # Concept Artifact: Implementing Double as Software
 
-Idea: [Implementing Double as Software](./double-software-project.md#double-software-project)
+Idea: [Implementing Double as Software](./double-software-project.md)
 
 ## 1. Conceptual Summary
 
@@ -33,17 +33,17 @@ A concept describes a relationship or distinction that matters across implementa
 
 | Application in Double | Concepts defined by the machines |
 | --- | --- |
-| §4.5 · Connect a program to its goal, plan, version, and checks. | [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) |
-| §4.5 · Confirm the goal and let the user select a realization. | [Interactive and Automatic Execution](../machine-of-goals/machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Human Direction](../double-agent/double-agent-concepts.md#concept-human-direction) |
-| §§4.6–4.7 · Resume from recorded progress and reconcile delegated results. | [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization), [Plan Explanation and Control](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-explanation-and-control) |
-| §4.10 · Relate each action to its stage and authorization. | [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record), [Traceability](../machine-of-ideas/machine-of-ideas-concepts.md#concept-traceability) |
-| §4.10 · Review machine changes before a shared release. | [Machine Development](../double-agent/double-agent-concepts.md#concept-machine-development), [Informed Change Agreement](../double-agent/double-agent-concepts.md#concept-informed-change-agreement), [Self-Evolving Working Form](../machine-of-ideas/machine-of-ideas-concepts.md#concept-self-evolving-working-form), [Local and Public Contexts](../double-agent/double-agent-concepts.md#concept-local-public-contexts) |
+| §4.5 · Connect a program to its goal, plan, version, and checks. | [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Collapsed%20Plan%20Realization) |
+| §4.5 · Confirm the goal and let the user select a realization. | [Interactive and Automatic Execution](../machine-of-goals/machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Human Direction](../double-agent/double-agent-concepts.md#Human%20Direction) |
+| §§4.6–4.7 · Resume from recorded progress and reconcile delegated results. | [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Plan Explanation and Control](../machine-of-goals/machine-of-goals-concepts.md#Plan%20Explanation%20and%20Control) |
+| §4.10 · Relate each action to its stage and authorization. | [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#Stage%20Execution%20Record), [Traceability](../machine-of-ideas/machine-of-ideas-concepts.md#Traceability) |
+| §4.10 · Review machine changes before a shared release. | [Machine Development](../double-agent/double-agent-concepts.md#Machine%20Development), [Informed Change Agreement](../double-agent/double-agent-concepts.md#Informed%20Change%20Agreement), [Self-Evolving Working Form](../machine-of-ideas/machine-of-ideas-concepts.md#Self-Evolving%20Working%20Form), [Local and Public Contexts](../double-agent/double-agent-concepts.md#Local%20and%20Public%20Contexts) |
 
 **Software-specific concepts**
 
-<a id="concept-standalone-and-composable-modules"></a>
+### Standalone and Composable Software Modules
 
-### concept-standalone-and-composable-modules: Standalone and Composable Software Modules
+ID: `concept-standalone-and-composable-modules`
 
 #### Definition
 
@@ -51,7 +51,7 @@ Double modules can run independently or contribute operations to the shared CLI 
 
 #### Source in Idea
 
-Explicit in §4.1 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §4.1 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -59,8 +59,8 @@ A module can serve shell users directly and supply the same operations to extern
 
 #### Related Concepts
 
-- [Machine Module](#concept-machine-module): A machine implementation is a particular kind of Double module; the standalone and composable relationship concerns software modules more broadly.
-- [Realization and Access Separation](#concept-realization-access): How executable work is accessed is distinct from whether a software module can stand alone or join the shared toolset.
+- [Machine Module](#Machine%20Module): A machine implementation is a particular kind of Double module; the standalone and composable relationship concerns software modules more broadly.
+- [Realization and Access Separation](#Realization%20and%20Access%20Separation): How executable work is accessed is distinct from whether a software module can stand alone or join the shared toolset.
 
 #### Boundaries
 
@@ -70,9 +70,9 @@ Standalone operation does not imply absence of dependencies or permissions. Join
 
 None identified.
 
-<a id="concept-machine-module"></a>
+### Machine Module
 
-### concept-machine-module: Machine Module
+ID: `concept-machine-module`
 
 #### Definition
 
@@ -80,7 +80,7 @@ An installable implementation that owns a Double machine’s models, behavior, a
 
 #### Source in Idea
 
-Explicit in §4.1, 4.3, 4.4 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §4.1, 4.3, 4.4 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -90,7 +90,7 @@ When both versions are available, the project-specific version fully replaces th
 
 #### Related Concepts
 
-- [Machine Development](../double-agent/double-agent-concepts.md#concept-machine-development) covers changes to the behavior supplied by a module.
+- [Machine Development](../double-agent/double-agent-concepts.md#Machine%20Development) covers changes to the behavior supplied by a module.
 
 #### Boundaries
 
@@ -100,9 +100,9 @@ A catalog of user artifacts is not the module itself. A module is not a separate
 
 None identified.
 
-<a id="concept-machine-operation"></a>
+### Machine Operation
 
-### concept-machine-operation: Machine Operation
+ID: `concept-machine-operation`
 
 #### Definition
 
@@ -110,7 +110,7 @@ A repeatable part of a machine workflow that Double can perform through either a
 
 #### Source in Idea
 
-Explicit in §§4.1–4.3 and 7.9 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §§4.1–4.3 and 7.9 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -118,9 +118,9 @@ For example, Double can create an artifact from a template, check its structure,
 
 #### Related Concepts
 
-- [Workflow Stage](../machine-of-ideas/machine-of-ideas-concepts.md#concept-workflow-stage) can involve several operations and judgments by the agent.
-- [Machine Module](#concept-machine-module) supplies the operation and its rules.
-- [Reasoning Callback](#concept-reasoning-callback) lets a procedure seek interpretation when the next step depends on it.
+- [Workflow Stage](../machine-of-ideas/machine-of-ideas-concepts.md#Workflow%20Stage) can involve several operations and judgments by the agent.
+- [Machine Module](#Machine%20Module) supplies the operation and its rules.
+- [Reasoning Callback](#Reasoning%20Callback) lets a procedure seek interpretation when the next step depends on it.
 
 #### Boundaries
 
@@ -130,9 +130,9 @@ The operation covers the part of the workflow that can be expressed in software.
 
 None identified.
 
-<a id="concept-domain-continuity"></a>
+### Domain Continuity Across Environments
 
-### concept-domain-continuity: Domain Continuity Across Environments
+ID: `concept-domain-continuity`
 
 #### Definition
 
@@ -140,7 +140,7 @@ The persistence of Double’s domain meaning and accumulated work when the host 
 
 #### Source in Idea
 
-Explicit in §3, 4.2, 4.8 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §3, 4.2, 4.8 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -148,7 +148,7 @@ Explains why Double owns its core logic and why external integrations remain ada
 
 #### Related Concepts
 
-- [Realization and Access Separation](#concept-realization-access): Access adapters expose work without taking ownership of its meaning.
+- [Realization and Access Separation](#Realization%20and%20Access%20Separation): Access adapters expose work without taking ownership of its meaning.
 
 #### Boundaries
 
@@ -158,9 +158,9 @@ Independence does not imply the absence of external dependencies. A stable inter
 
 None identified.
 
-<a id="concept-context-assembly"></a>
+### Context Assembly Through Machine-Owned Discovery
 
-### concept-context-assembly: Context Assembly Through Machine-Owned Discovery
+ID: `concept-context-assembly`
 
 #### Definition
 
@@ -168,7 +168,7 @@ Finding related artifacts and realizations across entity types and assembling co
 
 #### Source in Idea
 
-Explicit in §4.3, 4.5 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §4.3, 4.5 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -176,9 +176,9 @@ A single search can return ideas, goals, knowledge, and executable realizations 
 
 #### Related Concepts
 
-- [Machine Module](#concept-machine-module): Modules supply access knowledge for discovery.
-- [Registry](../machine-of-ideas/machine-of-ideas-concepts.md#concept-registry) and [Goal Artifact Context](../machine-of-goals/machine-of-goals-concepts.md#concept-goal-artifact-context) guide discovery within their respective machines.
-- [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge) describes the knowledge scopes that inform project context.
+- [Machine Module](#Machine%20Module): Modules supply access knowledge for discovery.
+- [Registry](../machine-of-ideas/machine-of-ideas-concepts.md#Registry) and [Goal Artifact Context](../machine-of-goals/machine-of-goals-concepts.md#Goal%20Artifact%20Context) guide discovery within their respective machines.
+- [Project and Group Knowledge](../double-agent/double-agent-concepts.md#Project%20and%20Group%20Knowledge) describes the knowledge scopes that inform project context.
 
 #### Boundaries
 
@@ -188,9 +188,9 @@ Search identifies candidate material; context assembly organizes relevant materi
 
 None identified.
 
-<a id="concept-reasoning-callback"></a>
+### Reasoning Callback
 
-### concept-reasoning-callback: Reasoning Callback
+ID: `concept-reasoning-callback`
 
 #### Definition
 
@@ -198,7 +198,7 @@ A request from a running Double procedure to an external AI agent for a judgment
 
 #### Source in Idea
 
-Explicit in §§4.2, 4.5, 4.6, and 7.9 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §§4.2, 4.5, 4.6, and 7.9 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -206,10 +206,10 @@ An agent can ask Double to look for existing concepts. Double can then ask that 
 
 #### Related Concepts
 
-- [Context Assembly](#concept-context-assembly) supplies relevant evidence for the question.
-- [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record) supplies the stage context against which Double checks a reply.
-- [Human Clarification Loop](../machine-of-ideas/machine-of-ideas-concepts.md#concept-human-clarification-loop) applies when the answer must come from the person.
-- [Human Direction](../double-agent/double-agent-concepts.md#concept-human-direction) governs decisions reserved for the user.
+- [Context Assembly](#Context%20Assembly%20Through%20Machine-Owned%20Discovery) supplies relevant evidence for the question.
+- [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#Stage%20Execution%20Record) supplies the stage context against which Double checks a reply.
+- [Human Clarification Loop](../machine-of-ideas/machine-of-ideas-concepts.md#Human%20Clarification%20Loop) applies when the answer must come from the person.
+- [Human Direction](../double-agent/double-agent-concepts.md#Human%20Direction) governs decisions reserved for the user.
 
 #### Boundaries
 
@@ -219,9 +219,9 @@ The agent supplies an interpretation. The procedure checks whether it still appl
 
 None identified.
 
-<a id="concept-realization-integration"></a>
+### Integration of Executable Realizations
 
-### concept-realization-integration: Integration of Executable Realizations
+ID: `concept-realization-integration`
 
 #### Definition
 
@@ -229,7 +229,7 @@ Making a selected version of a program from a local or external repository avail
 
 #### Source in Idea
 
-Explicit in §§4.3, 4.5, and 7.8 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §§4.3, 4.5, and 7.8 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -237,9 +237,9 @@ For a workspace setup script, Double keeps the source repository, author, versio
 
 #### Related Concepts
 
-- [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) describes how mastered work becomes reusable.
-- [Plan Exchange](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-exchange) covers transferring a goal and its realizations before a selected program becomes a command.
-- [Realization and Access Separation](#concept-realization-access) explains how multiple interfaces can expose one program.
+- [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Collapsed%20Plan%20Realization) describes how mastered work becomes reusable.
+- [Plan Exchange](../machine-of-goals/machine-of-goals-concepts.md#Plan%20Exchange) covers transferring a goal and its realizations before a selected program becomes a command.
+- [Realization and Access Separation](#Realization%20and%20Access%20Separation) explains how multiple interfaces can expose one program.
 
 #### Boundaries
 
@@ -249,9 +249,9 @@ Discovery identifies candidates. Integration makes the selected program availabl
 
 None identified.
 
-<a id="concept-realization-access"></a>
+### Realization and Access Separation
 
-### concept-realization-access: Realization and Access Separation
+ID: `concept-realization-access`
 
 #### Definition
 
@@ -259,7 +259,7 @@ The distinction between the executable work and the mechanism through which an a
 
 #### Source in Idea
 
-Explicit in §4.2, 4.5, 4.9 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §4.2, 4.5, 4.9 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -267,7 +267,7 @@ A shell user can run a CLI command and an agent can invoke an MCP tool backed by
 
 #### Related Concepts
 
-- [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-collapsed-plan-realization) covers executable modules and guiding skills. A Double command can expose the executable part.
+- [Collapsed Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Collapsed%20Plan%20Realization) covers executable modules and guiding skills. A Double command can expose the executable part.
 
 #### Boundaries
 
@@ -277,9 +277,9 @@ SKILL and MCP are access or distribution mechanisms, not execution isolation. In
 
 None identified.
 
-<a id="concept-confidential-delegation"></a>
+### Confidential Delegation
 
-### concept-confidential-delegation: Confidential Delegation
+ID: `concept-confidential-delegation`
 
 #### Definition
 
@@ -287,7 +287,7 @@ Assigning part of a goal to a local or remote executor with only the information
 
 #### Source in Idea
 
-Explicit source material comes from sections 4.7, 6, and 7.5 of [the source idea](./double-software-project.md#double-software-project). The user clarified the current boundary for indirect disclosure.
+Explicit source material comes from sections 4.7, 6, and 7.5 of [the source idea](./double-software-project.md). The user clarified the current boundary for indirect disclosure.
 
 #### Role in the Idea
 
@@ -295,7 +295,7 @@ Double keeps the overall goal in the originating context. Before sending sensiti
 
 #### Related Concepts
 
-- [Subgoal and Partial Achievement](../machine-of-goals/machine-of-goals-concepts.md#concept-subgoal-and-partial-achievement) supplies the expected intermediate result when the delegated task corresponds to a subgoal.
+- [Subgoal and Partial Achievement](../machine-of-goals/machine-of-goals-concepts.md#Subgoal%20and%20Partial%20Achievement) supplies the expected intermediate result when the delegated task corresponds to a subgoal.
 
 #### Boundaries
 
@@ -305,9 +305,9 @@ Double limits task inputs, results, and metadata to the details needed for the d
 
 None identified.
 
-<a id="concept-action-authority"></a>
+### Scoped and Revocable Action Authority
 
-### concept-action-authority: Scoped and Revocable Action Authority
+ID: `concept-action-authority`
 
 #### Definition
 
@@ -315,7 +315,7 @@ Permission the user can grant and revoke for a realization to access specific re
 
 #### Source in Idea
 
-Explicit in §4.9, 7.6 of [the source idea](./double-software-project.md#double-software-project).
+Explicit in §4.9, 7.6 of [the source idea](./double-software-project.md).
 
 #### Role in the Idea
 
@@ -323,7 +323,7 @@ Separates possession of executable code from authority to cause effects and make
 
 #### Related Concepts
 
-- [Execution Isolation and Mediated Effects](#concept-execution-isolation): Isolation supports enforcement of the authorized action boundary.
+- [Execution Isolation and Mediated Effects](#Execution%20Isolation%20and%20Mediated%20Effects): Isolation supports enforcement of the authorized action boundary.
 
 #### Boundaries
 
@@ -333,9 +333,9 @@ Knowing where a realization came from or confirming its goal grants no authority
 
 None identified.
 
-<a id="concept-execution-isolation"></a>
+### Execution Isolation and Mediated Effects
 
-### concept-execution-isolation: Execution Isolation and Mediated Effects
+ID: `concept-execution-isolation`
 
 #### Definition
 
@@ -343,7 +343,7 @@ Limits on what running code can access or change, even if the code is compromise
 
 #### Source in Idea
 
-Explicit source material comes from sections 4.7, 4.9, 6, and 10 of [the source idea](./double-software-project.md#double-software-project). The user clarified responsibility for both Double-managed and direct launches.
+Explicit source material comes from sections 4.7, 4.9, 6, and 10 of [the source idea](./double-software-project.md). The user clarified responsibility for both Double-managed and direct launches.
 
 #### Role in the Idea
 
@@ -353,7 +353,7 @@ Double enforces isolation for managed launches on local and remote systems.
 
 #### Related Concepts
 
-- [Scoped and Revocable Action Authority](#concept-action-authority): Authority defines allowed effects; isolation constrains the channels through which effects can occur.
+- [Scoped and Revocable Action Authority](#Scoped%20and%20Revocable%20Action%20Authority): Authority defines allowed effects; isolation constrains the channels through which effects can occur.
 
 #### Boundaries
 
@@ -371,7 +371,7 @@ None identified.
 | Idea, Knowledge, Goal, and Flow Machines | Named domains of machine behavior; this idea does not define each machine’s full conceptual model. |
 | CLI, API, MCP, native SKILL, plugins | Interface and compatibility forms supporting domain continuity and access separation. |
 | Search, context, catalog, registry | Operations or organizational structures supporting discovery and context assembly; no schema is selected. |
-| Goal, path, plan, realization, result | Machine of Goals distinguishes a [Realization Path](../machine-of-goals/machine-of-goals-concepts.md#concept-realization-path) from the forms in which a plan can run. |
+| Goal, path, plan, realization, result | Machine of Goals distinguishes a [Realization Path](../machine-of-goals/machine-of-goals-concepts.md#Realization%20Path) from the forms in which a plan can run. |
 | GitHub, GitLab, public storage, cloud services | Examples of sharing infrastructure; commercial channels remain possible without defining a business model. |
 | Bootstrap; installation; update | Lifecycle operations supporting module availability; the shell-to-CLI sequence is an illustrative installation arrangement. |
 | Token use, energy costs, environmental impact | Expected consequences of reuse requiring measurement, not demonstrated properties. |

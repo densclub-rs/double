@@ -10,8 +10,6 @@ derived-from:
   - ../../Double.md
 ---
 
-<a id="machine-of-knowledge"></a>
-
 # Idea: Machine of Knowledge
 
 ## 1. Summary
@@ -36,7 +34,7 @@ Machine of Knowledge should obey the common concepts of Machine of Ideas and spe
 
 `Knowledge Extraction -> Knowledge Artifact`
 
-The project catalog for accumulated knowledge is `knowledge`. It follows the general [Double layout naming convention](../../Double.md#double-layout-naming-convention): names use `kebab-case`, each knowledge directory contains a Markdown artifact with the same name, and the directory and artifact together identify the knowledge item.
+The project catalog for accumulated knowledge is `knowledge`. It follows the general [Double layout naming convention](../../Double.md#Double%20layout%20naming%20convention): names use `kebab-case`, each knowledge directory contains a Markdown artifact with the same name, and the directory and artifact together identify the knowledge item.
 
 The machine's own working directory is placed under `.double/`. This working material supports the machine, while the `knowledge/` catalog contains the knowledge artifacts produced for the Double project.
 
@@ -131,7 +129,7 @@ The artifact remains useful when live retrieval is unavailable because it contai
 ## 11. Related Ideas
 
 - [Machine of Ideas](../machine-of-ideas/machine-of-ideas.md)
-- [Double](../double/double.md)
+- [Double](../../Double.md)
 - knowledge extraction
 - knowledge artifacts
 - personal knowledge management
@@ -161,13 +159,13 @@ Concept artifact: [Machine of Knowledge Concepts](./machine-of-knowledge-concept
 
 | Concept | Summary |
 | --- | --- |
-| [`concept-knowledge-extraction: Knowledge Extraction`](./machine-of-knowledge-concepts.md#concept-knowledge-extraction) | The movement from available material to explicit knowledge. |
-| [`concept-knowledge-artifact: Knowledge Artifact`](./machine-of-knowledge-concepts.md#concept-knowledge-artifact) | The persistent form in which extracted knowledge is preserved. |
-| [`concept-knowledge-temporality: Knowledge Temporality`](./machine-of-knowledge-concepts.md#concept-knowledge-temporality) | The temporal character of knowledge and its classification by rate of change. |
-| [`concept-static-knowledge: Static Knowledge`](./machine-of-knowledge-concepts.md#concept-static-knowledge) | Knowledge with a validity period long enough to be treated as unchanged during normal use. |
-| [`concept-dynamic-knowledge: Dynamic Knowledge`](./machine-of-knowledge-concepts.md#concept-dynamic-knowledge) | Knowledge with a short validity period whose current and earlier values must be distinguished. |
-| [`concept-knowledge-temporal-state: Knowledge Temporal State`](./machine-of-knowledge-concepts.md#concept-knowledge-temporal-state) | Observation time and validity period that make freshness or staleness explicit. |
-| [`concept-perpetual-freedom-of-double-knowledge: Perpetual Freedom of Double Knowledge`](./machine-of-knowledge-concepts.md#concept-perpetual-freedom-of-double-knowledge) | Double knowledge remains freely accessible throughout the project's lifetime. |
+| [`concept-knowledge-extraction: Knowledge Extraction`](./machine-of-knowledge-concepts.md#Knowledge%20Extraction) | The movement from available material to explicit knowledge. |
+| [`concept-knowledge-artifact: Knowledge Artifact`](./machine-of-knowledge-concepts.md#Knowledge%20Artifact) | The persistent form in which extracted knowledge is preserved. |
+| [`concept-knowledge-temporality: Knowledge Temporality`](./machine-of-knowledge-concepts.md#Knowledge%20Temporality) | The temporal character of knowledge and its classification by rate of change. |
+| [`concept-static-knowledge: Static Knowledge`](./machine-of-knowledge-concepts.md#Static%20Knowledge) | Knowledge with a validity period long enough to be treated as unchanged during normal use. |
+| [`concept-dynamic-knowledge: Dynamic Knowledge`](./machine-of-knowledge-concepts.md#Dynamic%20Knowledge) | Knowledge with a short validity period whose current and earlier values must be distinguished. |
+| [`concept-knowledge-temporal-state: Knowledge Temporal State`](./machine-of-knowledge-concepts.md#Knowledge%20Temporal%20State) | Observation time and validity period that make freshness or staleness explicit. |
+| [`concept-perpetual-freedom-of-double-knowledge: Perpetual Freedom of Double Knowledge`](./machine-of-knowledge-concepts.md#Perpetual%20Freedom%20of%20Double%20Knowledge) | Double knowledge remains freely accessible throughout the project's lifetime. |
 
 ### 13.2 Principles
 
@@ -175,8 +173,8 @@ Principle artifact: [Machine of Knowledge Principles](./machine-of-knowledge-pri
 
 | Principle | Statement | Related Concepts |
 | --- | --- | --- |
-| [Preserve Extracted Knowledge as an Explicit Artifact](./machine-of-knowledge-principles.md#principle-explicit-knowledge-artifact) | Preserve extracted knowledge as an explicit artifact rather than only in its source or conversation. | [Knowledge Extraction](./machine-of-knowledge-concepts.md#concept-knowledge-extraction), [Knowledge Artifact](./machine-of-knowledge-concepts.md#concept-knowledge-artifact) |
-| [Preserve Knowledge According to Its Temporality](./machine-of-knowledge-principles.md#principle-knowledge-temporality) | Expose enough temporal state to distinguish current knowledge from stale knowledge. | [Knowledge Temporality](./machine-of-knowledge-concepts.md#concept-knowledge-temporality), [Static Knowledge](./machine-of-knowledge-concepts.md#concept-static-knowledge), [Dynamic Knowledge](./machine-of-knowledge-concepts.md#concept-dynamic-knowledge), [Knowledge Temporal State](./machine-of-knowledge-concepts.md#concept-knowledge-temporal-state) |
-| [Keep Double Knowledge Free of Charge Permanently](./machine-of-knowledge-principles.md#principle-perpetually-free-double-knowledge) | Keep all Double knowledge available to everyone free of charge for the project's lifetime. | [Perpetual Freedom of Double Knowledge](./machine-of-knowledge-concepts.md#concept-perpetual-freedom-of-double-knowledge) |
-| [Separate Machine Operation from Produced Knowledge](./machine-of-knowledge-principles.md#principle-operation-artifact-separation) | Keep machine operating material and produced knowledge as distinct contexts. | [Knowledge Artifact](./machine-of-knowledge-concepts.md#concept-knowledge-artifact) |
-| [Use the Minimum Adequate Knowledge Structure](./machine-of-knowledge-principles.md#principle-minimum-adequate-structure) | Introduce only the structure required for honest extraction, preservation, and interpretation. | [Knowledge Artifact](./machine-of-knowledge-concepts.md#concept-knowledge-artifact), [Knowledge Temporality](./machine-of-knowledge-concepts.md#concept-knowledge-temporality) |
+| [Preserve Extracted Knowledge as an Explicit Artifact](./machine-of-knowledge-principles.md#Preserve%20Extracted%20Knowledge%20as%20an%20Explicit%20Artifact) | Preserve extracted knowledge as an explicit artifact rather than only in its source or conversation. | [Knowledge Extraction](./machine-of-knowledge-concepts.md#Knowledge%20Extraction), [Knowledge Artifact](./machine-of-knowledge-concepts.md#Knowledge%20Artifact) |
+| [Preserve Knowledge According to Its Temporality](./machine-of-knowledge-principles.md#Preserve%20Knowledge%20According%20to%20Its%20Temporality) | Expose enough temporal state to distinguish current knowledge from stale knowledge. | [Knowledge Temporality](./machine-of-knowledge-concepts.md#Knowledge%20Temporality), [Static Knowledge](./machine-of-knowledge-concepts.md#Static%20Knowledge), [Dynamic Knowledge](./machine-of-knowledge-concepts.md#Dynamic%20Knowledge), [Knowledge Temporal State](./machine-of-knowledge-concepts.md#Knowledge%20Temporal%20State) |
+| [Keep Double Knowledge Free of Charge Permanently](./machine-of-knowledge-principles.md#Keep%20Double%20Knowledge%20Free%20of%20Charge%20Permanently) | Keep all Double knowledge available to everyone free of charge for the project's lifetime. | [Perpetual Freedom of Double Knowledge](./machine-of-knowledge-concepts.md#Perpetual%20Freedom%20of%20Double%20Knowledge) |
+| [Separate Machine Operation from Produced Knowledge](./machine-of-knowledge-principles.md#Separate%20Machine%20Operation%20from%20Produced%20Knowledge) | Keep machine operating material and produced knowledge as distinct contexts. | [Knowledge Artifact](./machine-of-knowledge-concepts.md#Knowledge%20Artifact) |
+| [Use the Minimum Adequate Knowledge Structure](./machine-of-knowledge-principles.md#Use%20the%20Minimum%20Adequate%20Knowledge%20Structure) | Introduce only the structure required for honest extraction, preservation, and interpretation. | [Knowledge Artifact](./machine-of-knowledge-concepts.md#Knowledge%20Artifact), [Knowledge Temporality](./machine-of-knowledge-concepts.md#Knowledge%20Temporality) |

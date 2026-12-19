@@ -14,7 +14,7 @@ derived-from:
 
 # Principle Artifact: Machine of Knowledge
 
-Idea: [Machine of Knowledge](./machine-of-knowledge.md#machine-of-knowledge)
+Idea: [Machine of Knowledge](./machine-of-knowledge.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -26,9 +26,9 @@ A principle is a stable normative ground derived from an idea and its conceptual
 
 ## 3. Core Principles
 
-<a id="principle-explicit-knowledge-artifact"></a>
+### Preserve Extracted Knowledge as an Explicit Artifact
 
-### principle-explicit-knowledge-artifact: Preserve Extracted Knowledge as an Explicit Artifact
+ID: `principle-explicit-knowledge-artifact`
 
 #### Statement
 
@@ -36,7 +36,7 @@ Knowledge extracted by Machine of Knowledge must be preserved as an explicit kno
 
 #### Derived From
 
-- Source concepts: [`concept-knowledge-extraction`](./machine-of-knowledge-concepts.md#concept-knowledge-extraction), [`concept-knowledge-artifact`](./machine-of-knowledge-concepts.md#concept-knowledge-artifact)
+- Source concepts: [`concept-knowledge-extraction`](./machine-of-knowledge-concepts.md#Knowledge%20Extraction), [`concept-knowledge-artifact`](./machine-of-knowledge-concepts.md#Knowledge%20Artifact)
 - Source relationship, boundary, or tension: knowledge extraction produces a persistent knowledge artifact; an artifact is not an unprocessed source or transcript.
 - Source idea support: `Knowledge Extraction -> Knowledge Artifact` and the stated purpose to extract knowledge and save it as an artifact.
 - Explicit or inferred: explicit
@@ -66,9 +66,9 @@ The machine exists to make knowledge explicit and reusable. If the result remain
 #### Questions
 
 
-<a id="principle-knowledge-temporality"></a>
+### Preserve Knowledge According to Its Temporality
 
-### principle-knowledge-temporality: Preserve Knowledge According to Its Temporality
+ID: `principle-knowledge-temporality`
 
 #### Statement
 
@@ -76,7 +76,7 @@ Every knowledge artifact must expose enough temporal state to determine whether 
 
 #### Derived From
 
-- Source concepts: [`concept-knowledge-temporality`](./machine-of-knowledge-concepts.md#concept-knowledge-temporality), [`concept-static-knowledge`](./machine-of-knowledge-concepts.md#concept-static-knowledge), [`concept-dynamic-knowledge`](./machine-of-knowledge-concepts.md#concept-dynamic-knowledge), [`concept-knowledge-temporal-state`](./machine-of-knowledge-concepts.md#concept-knowledge-temporal-state)
+- Source concepts: [`concept-knowledge-temporality`](./machine-of-knowledge-concepts.md#Knowledge%20Temporality), [`concept-static-knowledge`](./machine-of-knowledge-concepts.md#Static%20Knowledge), [`concept-dynamic-knowledge`](./machine-of-knowledge-concepts.md#Dynamic%20Knowledge), [`concept-knowledge-temporal-state`](./machine-of-knowledge-concepts.md#Knowledge%20Temporal%20State)
 - Source relationship, boundary, or tension: all knowledge may become stale; static and dynamic knowledge differ by time-to-live scale rather than by the presence or absence of temporal state.
 - Source idea support: the explicit distinction between static and dynamic knowledge, refined by the clarification that freshness and staleness belong to all knowledge.
 - Explicit or inferred: explicit
@@ -109,9 +109,9 @@ No knowledge is absolutely timeless. Connecting a preserved value to its observa
 #### Questions
 
 
-<a id="principle-perpetually-free-double-knowledge"></a>
+### Keep Double Knowledge Free of Charge Permanently
 
-### principle-perpetually-free-double-knowledge: Keep Double Knowledge Free of Charge Permanently
+ID: `principle-perpetually-free-double-knowledge`
 
 #### Statement
 
@@ -119,7 +119,7 @@ All knowledge belonging to the Double project must remain available to everyone 
 
 #### Derived From
 
-- Source concept: [`concept-perpetual-freedom-of-double-knowledge`](./machine-of-knowledge-concepts.md#concept-perpetual-freedom-of-double-knowledge)
+- Source concept: [`concept-perpetual-freedom-of-double-knowledge`](./machine-of-knowledge-concepts.md#Perpetual%20Freedom%20of%20Double%20Knowledge)
 - Source relationship, boundary, or tension: the freedom condition applies to both static and dynamic knowledge and is independent of age or commercial value; non-knowledge artifacts may follow different access models.
 - Source idea support: the root idea's permanent free-of-charge condition, aligned with the foundational statement in [`Double.md`](../../Double.md).
 - Explicit or inferred: explicit
@@ -149,9 +149,9 @@ Permanent free access makes knowledge an enduring shared foundation of Double ra
 #### Questions
 
 
-<a id="principle-operation-artifact-separation"></a>
+### Separate Machine Operation from Produced Knowledge
 
-### principle-operation-artifact-separation: Separate Machine Operation from Produced Knowledge
+ID: `principle-operation-artifact-separation`
 
 #### Statement
 
@@ -159,7 +159,7 @@ The operating material of Machine of Knowledge and the knowledge artifacts it pr
 
 #### Derived From
 
-- Source concepts: [`concept-knowledge-artifact`](./machine-of-knowledge-concepts.md#concept-knowledge-artifact), with the supporting structural terms `.double/` and `knowledge/`
+- Source concepts: [`concept-knowledge-artifact`](./machine-of-knowledge-concepts.md#Knowledge%20Artifact), with the supporting structural terms `.double/` and `knowledge/`
 - Source relationship, boundary, or tension: the knowledge artifact is not a workflow, prompt, role, or other machine operating material.
 - Source idea support: the machine's working directory belongs under `.double/`, while produced knowledge belongs under `knowledge/`.
 - Explicit or inferred: inferred from an explicit structural distinction
@@ -189,9 +189,9 @@ Separating how the machine operates from what it knows prevents internal process
 #### Questions
 
 
-<a id="principle-minimum-adequate-structure"></a>
+### Use the Minimum Adequate Knowledge Structure
 
-### principle-minimum-adequate-structure: Use the Minimum Adequate Knowledge Structure
+ID: `principle-minimum-adequate-structure`
 
 #### Statement
 
@@ -199,7 +199,7 @@ Machine of Knowledge should introduce only the structure required to extract, pr
 
 #### Derived From
 
-- Source concepts: [`concept-knowledge-artifact`](./machine-of-knowledge-concepts.md#concept-knowledge-artifact), [`concept-knowledge-temporality`](./machine-of-knowledge-concepts.md#concept-knowledge-temporality)
+- Source concepts: [`concept-knowledge-artifact`](./machine-of-knowledge-concepts.md#Knowledge%20Artifact), [`concept-knowledge-temporality`](./machine-of-knowledge-concepts.md#Knowledge%20Temporality)
 - Source relationship, boundary, or tension: every knowledge artifact needs temporal state, but only the information necessary to interpret freshness and support justified revalidation should be retained.
 - Source idea support: repeated instruction that the machine remain simple and straightforward and avoid complex hierarchy, lifecycle, or processing architecture.
 - Explicit or inferred: explicit

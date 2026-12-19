@@ -16,8 +16,6 @@ derived-from:
   - user-clarification-2026-12-09-publication-scope
 ---
 
-<a id="double-obsidian"></a>
-
 # Goal: Double in Obsidian
 
 ## 1. Summary
@@ -30,13 +28,13 @@ Contributors maintain Double documents, the links between them, and the Obsidian
 
 ## 3. Motivation
 
-The [Double Documentation idea](../../ideas/double-documentation/double-documentation.md#double-documentation) starts with a real editorial decision. For example, a contributor discovers a missing condition in an existing note and corrects it. This goal applies that idea to Double itself. The contributor should be able to find the right note in Obsidian, make the correction, and verify what a reader sees in the published garden.
+The [Double Documentation idea](../../ideas/double-documentation/double-documentation.md) starts with a real editorial decision. For example, a contributor discovers a missing condition in an existing note and corrects it. This goal applies that idea to Double itself. The contributor should be able to find the right note in Obsidian, make the correction, and verify what a reader sees in the published garden.
 
 ## 4. Current State
 
 Double already has linked Markdown documents. For example, the documentation idea links to its [concepts](../../ideas/double-documentation/double-documentation-concepts.md) and [principles](../../ideas/double-documentation/double-documentation-principles.md). These give the project an existing set of relationships against which to check navigation.
 
-The [project overview](../../Double.md) links to the installation instructions in the [README](../../README.md#installation). Both root documents have the frontmatter status `stable`.
+The [project overview](../../Double.md) links to the installation instructions in the [README](../../README.md#Installation). Both root documents have the frontmatter status `stable`.
 
 ## 5. Target State
 
@@ -44,7 +42,7 @@ Each subgoal selected by the goal owner reaches its target state.
 
 ## 6. Success Criteria
 
-- A contributor can verify a maintained Obsidian plugin by performing the Double task it supports and identifying the version used.
+- A contributor can verify a maintained Obsidian plugin by performing the Double task it supports and checking the result.
 - Readers can reach both root documents and every published idea, goal, knowledge document, and contributor page through the garden’s navigation.
 - Every eligible document appears in the local publication. Drafts are absent from the generated pages and graph.
 - In the locally served garden, every internal link between published documents opens the intended page and, where specified, the intended heading or anchor. Navigation exposes no dead links to documents excluded by status.
@@ -70,10 +68,10 @@ This goal covers the Double project. Applying the same documentation practice to
 
 ## 11. Goals Artifacts
 
-Subgoals: [local publication](./local-publication/local-publication.md#local-publication), [GitHub Pages publication](./github-pages/github-pages.md#github-pages), [plugin maintenance subgoal](./plugin-maintenance/plugin-maintenance.md#plugin-maintenance).
+Subgoals: [local publication](./local-publication/local-publication.md), [GitHub Pages publication](./github-pages/github-pages.md), [plugin maintenance subgoal](./plugin-maintenance/plugin-maintenance.md).
 
-The [path options](./path-options.md#double-obsidian-path-options) compare two ways to publish the garden.
+The [path options](./path-options.md) compare two ways to publish the garden.
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| staging | 5 | [Work with Double in Obsidian](./plan.md#greenhouse) |
+| staging | 22 | [Work with Double in Obsidian](./plan.md) |

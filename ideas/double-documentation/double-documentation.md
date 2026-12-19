@@ -18,8 +18,6 @@ derived-from:
   - user-correction-2026-11-27-preserve-and-reuse-documentation-workflows
 ---
 
-<a id="double-documentation"></a>
-
 # Double Documentation
 
 ## 1. Summary
@@ -97,11 +95,11 @@ The scenarios illustrate how to examine transfer. Evidence of reuse would come f
 
 | Machine of Goals concept | Use in this idea |
 | --- | --- |
-| [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model) | Describe a repeatable correction and the outcome it should achieve. |
-| [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record) | Capture the author’s decisions and checks during a correction. |
-| [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria) | Decide what a local check must establish for the reader. |
-| [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization) | Record a receiving project’s attempt to use the plan. |
-| [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#concept-shared-execution-experience) | Compare actual walkthroughs to identify limits on reuse. |
+| [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#Plan%20as%20Transition%20Model) | Describe a repeatable correction and the outcome it should achieve. |
+| [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#Stage%20Execution%20Record) | Capture the author’s decisions and checks during a correction. |
+| [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#Success%20Criteria) | Decide what a local check must establish for the reader. |
+| [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Documented%20Plan%20Realization) | Record a receiving project’s attempt to use the plan. |
+| [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#Shared%20Execution%20Experience) | Compare actual walkthroughs to identify limits on reuse. |
 
 ### 13.2 Principles
 
@@ -109,6 +107,6 @@ The scenarios illustrate how to examine transfer. Evidence of reuse would come f
 
 | Machine of Goals principle | Use in this idea | Related Concepts |
 | --- | --- | --- |
-| [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#principle-preserve-documented-execution) | Describe what prompted the work, why the author chose a course of action and how they judged the result. | [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#concept-stage-execution-record), [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model) |
-| [Plan as an Understandable Transition Graph](../machine-of-goals/machine-of-goals-principles.md#principle-plan-as-an-understandable-transition-graph) | State what a step accomplishes and let each project choose how to accomplish it. | [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model), [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria) |
-| [Use Divergence to Refine Shared Models](../machine-of-goals/machine-of-goals-principles.md#principle-use-divergence-to-refine-shared-models) | Try the saved workflow on a fresh task and revise its scope wherever the decisions cease to fit. | [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#concept-plan-as-transition-model), [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#concept-success-criteria), [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#concept-documented-plan-realization), [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#concept-shared-execution-experience) |
+| [Preserve Execution as Evidence and Documentation](../machine-of-goals/machine-of-goals-principles.md#Preserve%20Execution%20as%20Evidence%20and%20Documentation) | Describe what prompted the work, why the author chose a course of action and how they judged the result. | [Stage Execution Record](../machine-of-goals/machine-of-goals-concepts.md#Stage%20Execution%20Record), [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#Plan%20as%20Transition%20Model) |
+| [Plan as an Understandable Transition Graph](../machine-of-goals/machine-of-goals-principles.md#Plan%20as%20an%20Understandable%20Transition%20Graph) | State what a step accomplishes and let each project choose how to accomplish it. | [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#Success%20Criteria) |
+| [Use Divergence to Refine Shared Models](../machine-of-goals/machine-of-goals-principles.md#Use%20Divergence%20to%20Refine%20Shared%20Models) | Try the saved workflow on a fresh task and revise its scope wherever the decisions cease to fit. | [Plan as Transition Model](../machine-of-goals/machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Success Criteria](../machine-of-goals/machine-of-goals-concepts.md#Success%20Criteria), [Documented Plan Realization](../machine-of-goals/machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Shared Execution Experience](../machine-of-goals/machine-of-goals-concepts.md#Shared%20Execution%20Experience) |

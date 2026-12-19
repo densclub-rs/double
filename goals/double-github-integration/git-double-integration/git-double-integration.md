@@ -17,8 +17,6 @@ derived-from:
   - ../double-github-integration.md
 ---
 
-<a id="git-double-integration"></a>
-
 # Goal: Git Double Integration
 
 ## 1. Summary
@@ -33,7 +31,7 @@ Document the supported commands in project rules so agents consistently use
 this interface and narrowly scoped command permissions can allow routine
 inspection without repeated confirmation.
 
-Parent goal: [Double GitHub Integration](../double-github-integration.md#double-github-integration).
+Parent goal: [Double GitHub Integration](../double-github-integration.md).
 
 ## 2. Subject of the Goal
 
@@ -86,8 +84,6 @@ The version/tag/release inspection interface and corresponding project command
 rules are desired extensions, not existing capabilities of `check/sync/watch`.
 The current script must not be described as already providing them.
 
-<a id="reconstructed-baseline"></a>
-
 ### Reconstructed baseline — 2026-11-09
 
 The user reports that the basic implementation stages were completed but their
@@ -96,8 +92,8 @@ artifacts, not the missing original stage numbering, dates or approvals.
 
 | Reconstructed plan stage | Existing result and current evidence | Limitation |
 | --- | --- | --- |
-| [S01: Local Visibility](./plan.md#stage-s01) | Source inspection confirms check/sync/watch, scoped managed exclusions, tracked-file exemption, literal patterns and conflict reporting. | Historical acceptance and setup in any contributor clone are unknown. |
-| [S02: Baseline Contract](./plan.md#stage-s02) | Existing script documentation and `python3 scripts/test-git-double.py`: 8 tests passed, exit 0, on 2026-11-09. Tests use disposable repositories. | This is a current baseline check, not recovered historical validation or complete edge-case coverage. |
+| [S01: Local Visibility](./plan.md#S01:%20Local%20Visibility) | Source inspection confirms check/sync/watch, scoped managed exclusions, tracked-file exemption, literal patterns and conflict reporting. | Historical acceptance and setup in any contributor clone are unknown. |
+| [S02: Baseline Contract](./plan.md#S02:%20Baseline%20Contract) | Existing script documentation and `python3 scripts/test-git-double.py`: 8 tests passed, exit 0, on 2026-11-09. Tests use disposable repositories. | This is a current baseline check, not recovered historical validation or complete edge-case coverage. |
 
 The test suite exercises lifecycle/force-add, unrelated rules and conflicts,
 literal paths and stale cleanup, read-only check and idempotent sync, status
@@ -115,8 +111,8 @@ and pushed through the ordinary Git workflow.
 
 ### Existing related goals or subgoals
 
-- Parent: [Double GitHub Integration](../double-github-integration.md#double-github-integration).
-- Sibling: [GitHub Actions Maintenance](../github-actions-maintenance/github-actions-maintenance.md#github-actions-maintenance).
+- Parent: [Double GitHub Integration](../double-github-integration.md).
+- Sibling: [GitHub Actions Maintenance](../github-actions-maintenance/github-actions-maintenance.md).
   The tools share artifact status vocabulary but own different boundaries:
   `git-double` controls local untracked-file visibility; release tooling selects
   files from an exact tagged tree. Neither tool establishes the other's validation.
@@ -240,16 +236,16 @@ commands are not implicitly authorized by the request for routine inspection.
 
 ## 11. Machine of Goals Artifacts
 
-Path analysis: [Path Options](./path-options.md#git-double-integration-path-options).
+Path analysis: [Path Options](./path-options.md).
 The incremental-extension route supplies the requested plan sketch; execution
 and acceptance remain separate from planning.
 
 | Plan | Branch | Review revision |
 | --- | --- | --- |
-| [Git Double Integration](./plan.md#gitclarity) | incremental-inspection | 7 |
+| [Git Double Integration](./plan.md) | incremental-inspection | 7 |
 
-The parent's [release-infrastructure plan](../plan.md#githubbridge) retains its
+The parent's [release-infrastructure plan](../plan.md) retains its
 release scope. This subgoal has not been added as an executable parent stage.
-Current documented realization: [incremental-inspection, revision 3](./_realizations/2026-11-09T16-21-27/realization.md#gitclarity-2026-11-09t16-21-27),
-linked to the [approved main plan](./plan.md#gitclarity). Its stage map owns progress;
+Current documented realization: [incremental-inspection, revision 3](./_realizations/2026-11-09T16-21-27/realization.md),
+linked to the [approved main plan](./plan.md). Its stage map owns progress;
 no retrospective realization has been created for the lost history.

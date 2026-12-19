@@ -20,8 +20,6 @@ derived-from:
   - user classification decision in conversation on 2026-10-13
 ---
 
-<a id="double-installer"></a>
-
 # Double Installer
 
 ## Description

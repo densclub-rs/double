@@ -16,7 +16,7 @@ derived-from:
 
 # Double Styles: Principles
 
-Idea: [Double Styles](./double-styles.md#double-styles)
+Idea: [Double Styles](./double-styles.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -28,9 +28,9 @@ A principle is a stable normative ground that guides decisions without prescribi
 
 ## 3. Core Principles
 
-<a id="principle-preserve-role-responsibility"></a>
+### Vary Behavior, Preserve Responsibility
 
-### principle-preserve-role-responsibility: Vary Behavior, Preserve Responsibility
+ID: `principle-preserve-role-responsibility`
 
 #### Statement
 
@@ -38,7 +38,7 @@ Let styles change how a role works while preserving its responsibilities, mandat
 
 #### Derived From
 
-Explicit: [Style](./double-styles-concepts.md#concept-style) and its boundary with [Role](../machine-of-ideas/machine-of-ideas-concepts.md#concept-role); idea section 4, “Roles, modes, and the default Double style” and “Styles as portable resources.”
+Explicit: [Style](./double-styles-concepts.md#Style) and its boundary with [Role](../machine-of-ideas/machine-of-ideas-concepts.md#Role); idea section 4, “Roles, modes, and the default Double style” and “Styles as portable resources.”
 
 #### Rationale
 
@@ -60,9 +60,9 @@ Copying a role merely to change communication preferences; using a style to bypa
 
 None at the principle level.
 
-<a id="principle-select-one-style"></a>
+### Select One Style Through Rules
 
-### principle-select-one-style: Select One Style Through Rules
+ID: `principle-select-one-style`
 
 #### Statement
 
@@ -70,7 +70,7 @@ Use project rules to select one external style for the active context. A new sel
 
 #### Derived From
 
-Explicit: [Style Selection](./double-styles-concepts.md#concept-style-selection), its relation to [Project and Group Knowledge](../double-agent/double-agent-concepts.md#concept-scoped-project-knowledge), and idea section 4, “Connection through project rules.”
+Explicit: [Style Selection](./double-styles-concepts.md#Style%20Selection), its relation to [Project and Group Knowledge](../double-agent/double-agent-concepts.md#Project%20and%20Group%20Knowledge), and idea section 4, “Connection through project rules.”
 
 #### Rationale
 
@@ -92,9 +92,9 @@ Merging global and project styles or supplementing a replacement with default-st
 
 None at the principle level.
 
-<a id="principle-independent-style-ownership"></a>
+### Keep User Styles Independent
 
-### principle-independent-style-ownership: Keep User Styles Independent
+ID: `principle-independent-style-ownership`
 
 #### Statement
 
@@ -102,7 +102,7 @@ Create user overrides as separately named styles in the global library, preservi
 
 #### Derived From
 
-Explicit: [Style](./double-styles-concepts.md#concept-style), [Style Selection](./double-styles-concepts.md#concept-style-selection), and idea section 4, “Global library and the Double repository” and “Assistance from Double Agent.”
+Explicit: [Style](./double-styles-concepts.md#Style), [Style Selection](./double-styles-concepts.md#Style%20Selection), and idea section 4, “Global library and the Double repository” and “Assistance from Double Agent.”
 
 #### Rationale
 
@@ -124,9 +124,9 @@ Editing an installed official style for a personal override; overwriting custom 
 
 None at the principle level.
 
-<a id="principle-current-style-or-visible-baseline"></a>
+### Apply Current Content or Reveal Fallback
 
-### principle-current-style-or-visible-baseline: Apply Current Content or Reveal Fallback
+ID: `principle-current-style-or-visible-baseline`
 
 #### Statement
 
@@ -134,7 +134,7 @@ Apply the selected style's current installed content. If it is missing, empty, o
 
 #### Derived From
 
-Explicit: [Style Selection](./double-styles-concepts.md#concept-style-selection) and idea section 4, “Using updated styles” and “Unavailable style.”
+Explicit: [Style Selection](./double-styles-concepts.md#Style%20Selection) and idea section 4, “Using updated styles” and “Unavailable style.”
 
 #### Rationale
 

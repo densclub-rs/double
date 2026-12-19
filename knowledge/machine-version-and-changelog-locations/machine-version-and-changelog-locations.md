@@ -22,8 +22,6 @@ derived-from:
   - user-approved ordinary rule fallback and strict release version checking on 2026-11-04
 ---
 
-<a id="machine-version-and-changelog-locations"></a>
-
 # Machine Version and Changelog Locations and Format
 
 ## Description

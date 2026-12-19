@@ -15,7 +15,7 @@ derived-from:
 
 # Concept Artifact: Machine of Goals
 
-Idea: [Machine of Goals](./machine-of-goals.md#machine-of-goals)
+Idea: [Machine of Goals](./machine-of-goals.md)
 
 ## 1. Conceptual Summary
 
@@ -33,9 +33,9 @@ At this stage, a concept is not yet a principle, requirement, task, or design de
 
 ## 3. Core Concepts
 
-<a id="concept-goal-as-verifiable-target-state"></a>
+### Goal as Verifiable Target State
 
-### concept-goal-as-verifiable-target-state: Goal as Verifiable Target State
+ID: `concept-goal-as-verifiable-target-state`
 
 #### Definition
 
@@ -52,9 +52,9 @@ This concept sets the foundation for the whole machine: if a goal cannot be repr
 
 #### Related Concepts
 
-- Other relations: [`concept-initial-state-and-target-state`](#concept-initial-state-and-target-state): defines the transition within which the goal becomes achievable.
-- Other relations: [`concept-success-criteria`](#concept-success-criteria): makes goal verification operationally meaningful.
-- Other relations: [`concept-plan-as-transition-model`](#concept-plan-as-transition-model): describes the way of moving toward the target state.
+- Other relations: [`concept-initial-state-and-target-state`](#Initial%20State%20and%20Target%20State): defines the transition within which the goal becomes achievable.
+- Other relations: [`concept-success-criteria`](#Success%20Criteria): makes goal verification operationally meaningful.
+- Other relations: [`concept-plan-as-transition-model`](#Plan%20as%20Transition%20Model): describes the way of moving toward the target state.
 
 #### Boundaries
 
@@ -67,9 +67,9 @@ This concept sets the foundation for the whole machine: if a goal cannot be repr
 
 - [x] How formal should the target-state specification be for different types of goals: software, personal, social, and research goals?
 
-<a id="concept-initial-state-and-target-state"></a>
+### Initial State and Target State
 
-### concept-initial-state-and-target-state: Initial State and Target State
+ID: `concept-initial-state-and-target-state`
 
 #### Definition
 
@@ -86,9 +86,9 @@ This concept helps separate the formulation of a wish from the model of change. 
 
 #### Related Concepts
 
-- Other relations: [`concept-goal-as-verifiable-target-state`](#concept-goal-as-verifiable-target-state): the target state is the verifiable expression of the goal.
-- Other relations: [`concept-plan-as-transition-model`](#concept-plan-as-transition-model): the plan connects the initial and target states.
-- Other relations: [`concept-subgoal-and-partial-achievement`](#concept-subgoal-and-partial-achievement): intermediate states appear inside the transition.
+- Other relations: [`concept-goal-as-verifiable-target-state`](#Goal%20as%20Verifiable%20Target%20State): the target state is the verifiable expression of the goal.
+- Other relations: [`concept-plan-as-transition-model`](#Plan%20as%20Transition%20Model): the plan connects the initial and target states.
+- Other relations: [`concept-subgoal-and-partial-achievement`](#Subgoal%20and%20Partial%20Achievement): intermediate states appear inside the transition.
 
 #### Boundaries
 
@@ -102,9 +102,9 @@ This concept helps separate the formulation of a wish from the model of change. 
 
 - [x] Should Machine of Goals always explicitly fix the initial state, or may it be left implicit for some goals?
 
-<a id="concept-success-criteria"></a>
+### Success Criteria
 
-### concept-success-criteria: Success Criteria
+ID: `concept-success-criteria`
 
 #### Definition
 
@@ -120,9 +120,9 @@ Success criteria transform a goal from a declaration into a verifiable artifact.
 
 #### Related Concepts
 
-- Other relations: [`concept-goal-as-verifiable-target-state`](#concept-goal-as-verifiable-target-state): criteria make the state verifiable.
-- Other relations: [`concept-plan-explanation-and-control`](#concept-plan-explanation-and-control): plan explanation shows which checks are mandatory.
-- Other relations: [`concept-plan-cost-and-efficiency`](#concept-plan-cost-and-efficiency): success criteria are needed to compare cost and result.
+- Other relations: [`concept-goal-as-verifiable-target-state`](#Goal%20as%20Verifiable%20Target%20State): criteria make the state verifiable.
+- Other relations: [`concept-plan-explanation-and-control`](#Plan%20Explanation%20and%20Control): plan explanation shows which checks are mandatory.
+- Other relations: [`concept-plan-cost-and-efficiency`](#Plan%20Cost%20and%20Efficiency): success criteria are needed to compare cost and result.
 
 #### Boundaries
 
@@ -138,9 +138,9 @@ Success criteria transform a goal from a declaration into a verifiable artifact.
 
 - [x] How should minimal achievement criteria be distinguished from high-quality-result criteria?
 
-<a id="concept-realization-path"></a>
+### Realization Path
 
-### concept-realization-path: Realization Path
+ID: `concept-realization-path`
 
 #### Definition
 
@@ -148,7 +148,7 @@ A possible strategy for approaching a goal, considered before or during plan dev
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and `Examples / Scenarios` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and `Examples / Scenarios` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -156,9 +156,9 @@ Paths make alternatives comparable before the person commits to a detailed model
 
 #### Related Concepts
 
-- [Plan as Transition Model](#concept-plan-as-transition-model): gives a selected strategy a connected structure
-- [Plan Branch](#concept-plan-branch): represents an independently maintained alternative
-- [Plan Cost and Efficiency](#concept-plan-cost-and-efficiency): supports comparison of alternatives
+- [Plan as Transition Model](#Plan%20as%20Transition%20Model): gives a selected strategy a connected structure
+- [Plan Branch](#Plan%20Branch): represents an independently maintained alternative
+- [Plan Cost and Efficiency](#Plan%20Cost%20and%20Efficiency): supports comparison of alternatives
 
 #### Boundaries
 
@@ -170,9 +170,9 @@ Paths make alternatives comparable before the person commits to a detailed model
 
 - None.
 
-<a id="concept-plan-as-transition-model"></a>
+### Plan as Transition Model
 
-### concept-plan-as-transition-model: Plan as Transition Model
+ID: `concept-plan-as-transition-model`
 
 #### Definition
 
@@ -180,7 +180,7 @@ A connected model of movement from an initial state to a target or intermediate 
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Key Elements`, and `Assumptions` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Key Elements`, and `Assumptions` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -188,9 +188,9 @@ The model is the bridge from a verifiable goal to understandable action. Stable 
 
 #### Related Concepts
 
-- [Plan Branch](#concept-plan-branch): identifies a line of model development
-- [Plan Model Version](#concept-plan-model-version): identifies an evolutionary state
-- [Documented Plan Realization](#concept-documented-plan-realization): records an actual passage through the model
+- [Plan Branch](#Plan%20Branch): identifies a line of model development
+- [Plan Model Version](#Plan%20Model%20Version): identifies an evolutionary state
+- [Documented Plan Realization](#Documented%20Plan%20Realization): records an actual passage through the model
 
 #### Boundaries
 
@@ -204,9 +204,9 @@ The model is the bridge from a verifiable goal to understandable action. Stable 
 
 - None.
 
-<a id="concept-plan-branch"></a>
+### Plan Branch
 
-### concept-plan-branch: Plan Branch
+ID: `concept-plan-branch`
 
 #### Definition
 
@@ -214,7 +214,7 @@ An independently evolving line of plan models within one goal, identified by the
 
 #### Source in Idea
 
-- Explicit in `Summary`, `Raw Description`, `Assumptions`, and the branch evolution example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Summary`, `Raw Description`, `Assumptions`, and the branch evolution example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -222,9 +222,9 @@ Branch identity makes it possible to maintain alternatives without confusing the
 
 #### Related Concepts
 
-- [Plan Model Version](#concept-plan-model-version): changes within an identified branch
-- [Realization Path](#concept-realization-path): may develop into an independent branch
-- [Branch Cleanup](#concept-branch-cleanup): uses one branch as the scope of selection and removal
+- [Plan Model Version](#Plan%20Model%20Version): changes within an identified branch
+- [Realization Path](#Realization%20Path): may develop into an independent branch
+- [Branch Cleanup](#Branch%20Cleanup): uses one branch as the scope of selection and removal
 
 #### Boundaries
 
@@ -236,9 +236,9 @@ Branch identity makes it possible to maintain alternatives without confusing the
 
 - None.
 
-<a id="concept-plan-model-version"></a>
+### Plan Model Version
 
-### concept-plan-model-version: Plan Model Version
+ID: `concept-plan-model-version`
 
 #### Definition
 
@@ -246,7 +246,7 @@ A monotonically increasing branch-local `plan-revision` identifies a state of th
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and the branch evolution example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and the branch evolution example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -254,9 +254,9 @@ Revisions connect executions to the model they used. Compatible updates remain i
 
 #### Related Concepts
 
-- [Plan Branch](#concept-plan-branch): provides the identity within which versions evolve
-- [Realization Succession and Inheritance](#concept-realization-succession-and-inheritance): connects execution across model changes
-- [Branch Cleanup](#concept-branch-cleanup): selects which historical model context remains necessary
+- [Plan Branch](#Plan%20Branch): provides the identity within which versions evolve
+- [Realization Succession and Inheritance](#Realization%20Succession%20and%20Inheritance): connects execution across model changes
+- [Branch Cleanup](#Branch%20Cleanup): selects which historical model context remains necessary
 
 #### Boundaries
 
@@ -268,9 +268,9 @@ Revisions connect executions to the model they used. Compatible updates remain i
 
 - None.
 
-<a id="concept-documented-plan-realization"></a>
+### Documented Plan Realization
 
-### concept-documented-plan-realization: Documented Plan Realization
+ID: `concept-documented-plan-realization`
 
 #### Definition
 
@@ -278,7 +278,7 @@ A concrete manual or interactive passage through an identified plan model, prese
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -286,9 +286,9 @@ The realization gives execution one understandable home. It records what happene
 
 #### Related Concepts
 
-- [Plan as Transition Model](#concept-plan-as-transition-model): supplies the expected transitions
-- [Stage Execution Record](#concept-stage-execution-record): contains the detailed passage through one stage
-- [Realization Succession and Inheritance](#concept-realization-succession-and-inheritance): preserves continuity when the model changes
+- [Plan as Transition Model](#Plan%20as%20Transition%20Model): supplies the expected transitions
+- [Stage Execution Record](#Stage%20Execution%20Record): contains the detailed passage through one stage
+- [Realization Succession and Inheritance](#Realization%20Succession%20and%20Inheritance): preserves continuity when the model changes
 
 #### Boundaries
 
@@ -301,9 +301,9 @@ The realization gives execution one understandable home. It records what happene
 
 - None.
 
-<a id="concept-stage-execution-record"></a>
+### Stage Execution Record
 
-### concept-stage-execution-record: Stage Execution Record
+ID: `concept-stage-execution-record`
 
 #### Definition
 
@@ -311,7 +311,7 @@ A readable record of one plan stage in a realization, structured into actual inp
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -319,9 +319,9 @@ Stage records keep a walkthrough readable at human scale. The realization map op
 
 #### Related Concepts
 
-- [Documented Plan Realization](#concept-documented-plan-realization): owns the stage map and execution context
-- [Success Criteria](#concept-success-criteria): defines what the evidence can establish
-- [Publication Preparation](#concept-publication-preparation): prepares selected records and evidence for sharing
+- [Documented Plan Realization](#Documented%20Plan%20Realization): owns the stage map and execution context
+- [Success Criteria](#Success%20Criteria): defines what the evidence can establish
+- [Publication Preparation](#Publication%20Preparation): prepares selected records and evidence for sharing
 
 #### Boundaries
 
@@ -334,9 +334,9 @@ Stage records keep a walkthrough readable at human scale. The realization map op
 
 - None.
 
-<a id="concept-realization-succession-and-inheritance"></a>
+### Realization Succession and Inheritance
 
-### concept-realization-succession-and-inheritance: Realization Succession and Inheritance
+ID: `concept-realization-succession-and-inheritance`
 
 #### Definition
 
@@ -344,7 +344,7 @@ The optional relationship between a realization that ends at an execution bounda
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and the branch evolution example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and the branch evolution example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -352,9 +352,9 @@ Succession allows a model to improve while preserving the model context of past 
 
 #### Related Concepts
 
-- [Plan Model Version](#concept-plan-model-version): identifies the model states on each side of the change
-- [Stage Execution Record](#concept-stage-execution-record): supplies inherited facts and checks
-- [Branch Cleanup](#concept-branch-cleanup): preserves useful inherited material before removing earlier artifacts
+- [Plan Model Version](#Plan%20Model%20Version): identifies the model states on each side of the change
+- [Stage Execution Record](#Stage%20Execution%20Record): supplies inherited facts and checks
+- [Branch Cleanup](#Branch%20Cleanup): preserves useful inherited material before removing earlier artifacts
 
 #### Boundaries
 
@@ -366,9 +366,9 @@ Succession allows a model to improve while preserving the model context of past 
 
 - None.
 
-<a id="concept-contextual-artifact-navigation"></a>
+### Contextual Artifact Navigation
 
-### concept-contextual-artifact-navigation: Contextual Artifact Navigation
+ID: `concept-contextual-artifact-navigation`
 
 #### Definition
 
@@ -376,7 +376,7 @@ A useful relationship between goal, model, realization, stage, or evidence expre
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -384,9 +384,9 @@ Contextual links keep complex and shared goal graphs understandable without mult
 
 #### Related Concepts
 
-- [Goal Artifact Context](#concept-goal-artifact-context): gives related materials their semantic home
-- [Documented Plan Realization](#concept-documented-plan-realization): provides the main map
-- [Branch Cleanup](#concept-branch-cleanup): retains enough context without dangling references
+- [Goal Artifact Context](#Goal%20Artifact%20Context): gives related materials their semantic home
+- [Documented Plan Realization](#Documented%20Plan%20Realization): provides the main map
+- [Branch Cleanup](#Branch%20Cleanup): retains enough context without dangling references
 
 #### Boundaries
 
@@ -399,9 +399,9 @@ Contextual links keep complex and shared goal graphs understandable without mult
 
 - None.
 
-<a id="concept-subgoal-and-partial-achievement"></a>
+### Subgoal and Partial Achievement
 
-### concept-subgoal-and-partial-achievement: Subgoal and Partial Achievement
+ID: `concept-subgoal-and-partial-achievement`
 
 #### Definition
 
@@ -419,9 +419,9 @@ This concept allows Machine of Goals to work with goals that cannot be achieved 
 
 #### Related Concepts
 
-- Other relations: [`concept-plan-as-transition-model`](#concept-plan-as-transition-model): subgoals are parts of the plan.
-- Other relations: [`concept-initial-state-and-target-state`](#concept-initial-state-and-target-state): each subgoal may have its own states.
-- Other relations: [`concept-goal-artifact-context`](#concept-goal-artifact-context): subgoals may be nested catalogs.
+- Other relations: [`concept-plan-as-transition-model`](#Plan%20as%20Transition%20Model): subgoals are parts of the plan.
+- Other relations: [`concept-initial-state-and-target-state`](#Initial%20State%20and%20Target%20State): each subgoal may have its own states.
+- Other relations: [`concept-goal-artifact-context`](#Goal%20Artifact%20Context): subgoals may be nested catalogs.
 
 #### Boundaries
 
@@ -434,9 +434,9 @@ This concept allows Machine of Goals to work with goals that cannot be achieved 
 
 - [x] When should a subgoal become a separate catalog, and when should it remain part of the plan?
 
-<a id="concept-plan-cost-and-efficiency"></a>
+### Plan Cost and Efficiency
 
-### concept-plan-cost-and-efficiency: Plan Cost and Efficiency
+ID: `concept-plan-cost-and-efficiency`
 
 #### Definition
 
@@ -452,9 +452,9 @@ Cost and efficiency make plans comparable. Without this, Machine of Goals could 
 
 #### Related Concepts
 
-- Other relations: [`concept-realization-path`](#concept-realization-path): paths and the plans derived from them can be compared by cost and efficiency.
-- Other relations: [`concept-success-criteria`](#concept-success-criteria): efficiency requires an understanding of the result.
-- Other relations: [`concept-plan-as-transition-model`](#concept-plan-as-transition-model): plan selection relies on cost and risk.
+- Other relations: [`concept-realization-path`](#Realization%20Path): paths and the plans derived from them can be compared by cost and efficiency.
+- Other relations: [`concept-success-criteria`](#Success%20Criteria): efficiency requires an understanding of the result.
+- Other relations: [`concept-plan-as-transition-model`](#Plan%20as%20Transition%20Model): plan selection relies on cost and risk.
 
 #### Boundaries
 
@@ -468,9 +468,9 @@ Cost and efficiency make plans comparable. Without this, Machine of Goals could 
 
 - [x] Which types of cost should be mandatory in every plan, and which depend on the goal domain?
 
-<a id="concept-plan-algorithmization"></a>
+### Plan Algorithmization
 
-### concept-plan-algorithmization: Plan Algorithmization
+ID: `concept-plan-algorithmization`
 
 #### Definition
 
@@ -478,7 +478,7 @@ Clarification of how a plan model becomes an actionable sequence of transitions,
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -486,9 +486,9 @@ This concept connects understandable planning with guided or executable action. 
 
 #### Related Concepts
 
-- [Plan as Transition Model](#concept-plan-as-transition-model): provides the structure being made actionable
-- [Interactive and Automatic Execution](#concept-interactive-and-automatic-execution): describes ways of carrying out the actions
-- [Collapsed Plan Realization](#concept-collapsed-plan-realization): packages a reusable way of acting
+- [Plan as Transition Model](#Plan%20as%20Transition%20Model): provides the structure being made actionable
+- [Interactive and Automatic Execution](#Interactive%20and%20Automatic%20Execution): describes ways of carrying out the actions
+- [Collapsed Plan Realization](#Collapsed%20Plan%20Realization): packages a reusable way of acting
 
 #### Boundaries
 
@@ -500,9 +500,9 @@ This concept connects understandable planning with guided or executable action. 
 
 - None.
 
-<a id="concept-plan-explanation-and-control"></a>
+### Plan Explanation and Control
 
-### concept-plan-explanation-and-control: Plan Explanation and Control
+ID: `concept-plan-explanation-and-control`
 
 #### Definition
 
@@ -510,7 +510,7 @@ An account of the selected stage, required input, proposed action, expected outp
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Assumptions`, and `Signals of Value` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Assumptions`, and `Signals of Value` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -518,9 +518,9 @@ Explanation supports the built-in manual flow as well as controlled automation. 
 
 #### Related Concepts
 
-- [Stage Execution Record](#concept-stage-execution-record): preserves the actual action and result
-- [Interactive and Automatic Execution](#concept-interactive-and-automatic-execution): places execution under chosen control boundaries
-- [Success Criteria](#concept-success-criteria): gives the check its meaning
+- [Stage Execution Record](#Stage%20Execution%20Record): preserves the actual action and result
+- [Interactive and Automatic Execution](#Interactive%20and%20Automatic%20Execution): places execution under chosen control boundaries
+- [Success Criteria](#Success%20Criteria): gives the check its meaning
 
 #### Boundaries
 
@@ -532,9 +532,9 @@ Explanation supports the built-in manual flow as well as controlled automation. 
 
 - None.
 
-<a id="concept-interactive-and-automatic-execution"></a>
+### Interactive and Automatic Execution
 
-### concept-interactive-and-automatic-execution: Interactive and Automatic Execution
+ID: `concept-interactive-and-automatic-execution`
 
 #### Definition
 
@@ -542,7 +542,7 @@ The range of execution forms from manual guidance through mixed action to automa
 
 #### Source in Idea
 
-- Explicit in `Summary`, `Raw Description`, and `Assumptions` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Summary`, `Raw Description`, and `Assumptions` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -550,9 +550,9 @@ The execution form determines who acts and how checks are performed, independent
 
 #### Related Concepts
 
-- [Documented Plan Realization](#concept-documented-plan-realization): preserves a concrete walkthrough
-- [Collapsed Plan Realization](#concept-collapsed-plan-realization): provides reusable agent guidance or executable action
-- [Plan Explanation and Control](#concept-plan-explanation-and-control): makes boundaries and checks understandable
+- [Documented Plan Realization](#Documented%20Plan%20Realization): preserves a concrete walkthrough
+- [Collapsed Plan Realization](#Collapsed%20Plan%20Realization): provides reusable agent guidance or executable action
+- [Plan Explanation and Control](#Plan%20Explanation%20and%20Control): makes boundaries and checks understandable
 
 #### Boundaries
 
@@ -565,9 +565,9 @@ The execution form determines who acts and how checks are performed, independent
 
 - None.
 
-<a id="concept-collapsed-plan-realization"></a>
+### Collapsed Plan Realization
 
-### concept-collapsed-plan-realization: Collapsed Plan Realization
+ID: `concept-collapsed-plan-realization`
 
 #### Definition
 
@@ -575,7 +575,7 @@ A reusable realization produced on request from the complete model or selected s
 
 #### Source in Idea
 
-- Explicit in `Summary`, `Raw Description`, and `Assumptions` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Summary`, `Raw Description`, and `Assumptions` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -583,9 +583,9 @@ Collapsing turns an understood way of acting into a module for reuse. A skill su
 
 #### Related Concepts
 
-- [Plan Algorithmization](#concept-plan-algorithmization): makes the model actionable
-- [Interactive and Automatic Execution](#concept-interactive-and-automatic-execution): uses the resulting guidance or actions
-- [Plan Exchange](#concept-plan-exchange): can transfer a relevant realization with its goal context
+- [Plan Algorithmization](#Plan%20Algorithmization): makes the model actionable
+- [Interactive and Automatic Execution](#Interactive%20and%20Automatic%20Execution): uses the resulting guidance or actions
+- [Plan Exchange](#Plan%20Exchange): can transfer a relevant realization with its goal context
 
 #### Boundaries
 
@@ -599,9 +599,9 @@ Collapsing turns an understood way of acting into a module for reuse. A skill su
 
 - None.
 
-<a id="concept-plan-exchange"></a>
+### Plan Exchange
 
-### concept-plan-exchange: Plan Exchange
+ID: `concept-plan-exchange`
 
 #### Definition
 
@@ -609,7 +609,7 @@ Transfer or import of a goal together with selected branch models, relevant real
 
 #### Source in Idea
 
-- Explicit in `Summary`, `Raw Description`, and the sharing example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Summary`, `Raw Description`, and the sharing example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -617,9 +617,9 @@ Exchange carries both the method and experience of applying it. It supports reus
 
 #### Related Concepts
 
-- [Publication Preparation](#concept-publication-preparation): selects and cleans sharing materials
-- [Shared Execution Experience](#concept-shared-execution-experience): compares later walkthroughs with examples
-- [Branch Cleanup](#concept-branch-cleanup): can simplify the package on request
+- [Publication Preparation](#Publication%20Preparation): selects and cleans sharing materials
+- [Shared Execution Experience](#Shared%20Execution%20Experience): compares later walkthroughs with examples
+- [Branch Cleanup](#Branch%20Cleanup): can simplify the package on request
 
 #### Boundaries
 
@@ -632,9 +632,9 @@ Exchange carries both the method and experience of applying it. It supports reus
 
 - None.
 
-<a id="concept-branch-cleanup"></a>
+### Branch Cleanup
 
-### concept-branch-cleanup: Branch Cleanup
+ID: `concept-branch-cleanup`
 
 #### Definition
 
@@ -642,7 +642,7 @@ A separately requested selection of retained model versions, realizations, and e
 
 #### Source in Idea
 
-- Explicit in `Summary`, `Raw Description`, `Assumptions`, and the cleanup example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Summary`, `Raw Description`, `Assumptions`, and the cleanup example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -650,9 +650,9 @@ Cleanup makes the working and documentary context manageable without an ever-gro
 
 #### Related Concepts
 
-- [Plan Branch](#concept-plan-branch): defines the scope of cleanup
-- [Realization Succession and Inheritance](#concept-realization-succession-and-inheritance): supplies material that may still be useful
-- [Plan Exchange](#concept-plan-exchange): uses a coherent retained package
+- [Plan Branch](#Plan%20Branch): defines the scope of cleanup
+- [Realization Succession and Inheritance](#Realization%20Succession%20and%20Inheritance): supplies material that may still be useful
+- [Plan Exchange](#Plan%20Exchange): uses a coherent retained package
 
 #### Boundaries
 
@@ -665,9 +665,9 @@ Cleanup makes the working and documentary context manageable without an ever-gro
 
 - None.
 
-<a id="concept-publication-preparation"></a>
+### Publication Preparation
 
-### concept-publication-preparation: Publication Preparation
+ID: `concept-publication-preparation`
 
 #### Definition
 
@@ -675,7 +675,7 @@ Preparation of selected goal, model, walkthrough, and evidence materials for an 
 
 #### Source in Idea
 
-- Explicit in `Summary`, `Raw Description`, `Assumptions`, and the manual sharing example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Summary`, `Raw Description`, `Assumptions`, and the manual sharing example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -683,9 +683,9 @@ The walkthrough already contains documentation. Preparation makes that documenta
 
 #### Related Concepts
 
-- [Stage Execution Record](#concept-stage-execution-record): provides readable documentary material
-- [Plan Exchange](#concept-plan-exchange): transfers the prepared package
-- [Success Criteria](#concept-success-criteria): helps explain any loss of verifiability after cleanup
+- [Stage Execution Record](#Stage%20Execution%20Record): provides readable documentary material
+- [Plan Exchange](#Plan%20Exchange): transfers the prepared package
+- [Success Criteria](#Success%20Criteria): helps explain any loss of verifiability after cleanup
 
 #### Boundaries
 
@@ -698,9 +698,9 @@ The walkthrough already contains documentation. Preparation makes that documenta
 
 - None.
 
-<a id="concept-shared-execution-experience"></a>
+### Shared Execution Experience
 
-### concept-shared-execution-experience: Shared Execution Experience
+ID: `concept-shared-execution-experience`
 
 #### Definition
 
@@ -708,7 +708,7 @@ Knowledge developed by comparing reference walkthroughs with later executions an
 
 #### Source in Idea
 
-- Explicit in `Raw Description`, `Signals of Value`, and the sharing example of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Raw Description`, `Signals of Value`, and the sharing example of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -716,9 +716,9 @@ The reference makes experience inspectable, and later walkthroughs test applicab
 
 #### Related Concepts
 
-- [Plan Exchange](#concept-plan-exchange): makes reference examples available
-- [Stage Execution Record](#concept-stage-execution-record): locates the difference in concrete evidence
-- [Plan as Transition Model](#concept-plan-as-transition-model): can improve from the comparison
+- [Plan Exchange](#Plan%20Exchange): makes reference examples available
+- [Stage Execution Record](#Stage%20Execution%20Record): locates the difference in concrete evidence
+- [Plan as Transition Model](#Plan%20as%20Transition%20Model): can improve from the comparison
 
 #### Boundaries
 
@@ -730,9 +730,9 @@ The reference makes experience inspectable, and later walkthroughs test applicab
 
 - None.
 
-<a id="concept-goal-artifact-context"></a>
+### Goal Artifact Context
 
-### concept-goal-artifact-context: Goal Artifact Context
+ID: `concept-goal-artifact-context`
 
 #### Definition
 
@@ -740,7 +740,7 @@ The semantic and file context that keeps a goal, its path catalog, branch model 
 
 #### Source in Idea
 
-- Explicit in `Key Elements`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md#machine-of-goals).
+- Explicit in `Key Elements`, `Assumptions`, and `Notes` of the [root idea](./machine-of-goals.md).
 
 #### Role in the Idea
 
@@ -748,9 +748,9 @@ The goal context connects the intention, models, and actual experience. A main r
 
 #### Related Concepts
 
-- [Contextual Artifact Navigation](#concept-contextual-artifact-navigation): connects related materials where useful
-- [Documented Plan Realization](#concept-documented-plan-realization): provides the concrete execution context
-- [Subgoal and Partial Achievement](#concept-subgoal-and-partial-achievement): can own a nested goal context
+- [Contextual Artifact Navigation](#Contextual%20Artifact%20Navigation): connects related materials where useful
+- [Documented Plan Realization](#Documented%20Plan%20Realization): provides the concrete execution context
+- [Subgoal and Partial Achievement](#Subgoal%20and%20Partial%20Achievement): can own a nested goal context
 
 #### Boundaries
 
@@ -763,9 +763,9 @@ The goal context connects the intention, models, and actual experience. A main r
 
 - None.
 
-<a id="concept-compatible-plan-evolution"></a>
+### Compatible Plan Evolution
 
-### concept-compatible-plan-evolution: Compatible Plan Evolution
+ID: `concept-compatible-plan-evolution`
 
 #### Definition
 
@@ -783,9 +783,9 @@ Evolution supports learning during execution without creating a copy or new real
 
 #### Related Concepts
 
-- [Plan as Transition Model](#concept-plan-as-transition-model)
-- [Documented Plan Realization](#concept-documented-plan-realization)
-- [Realization Succession and Inheritance](#concept-realization-succession-and-inheritance)
+- [Plan as Transition Model](#Plan%20as%20Transition%20Model)
+- [Documented Plan Realization](#Documented%20Plan%20Realization)
+- [Realization Succession and Inheritance](#Realization%20Succession%20and%20Inheritance)
 
 #### Boundaries
 

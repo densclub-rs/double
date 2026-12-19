@@ -16,13 +16,11 @@ derived-from:
   - ../../scripts/double-installer-release.sh
 ---
 
-<a id="double-system-installer-path-options"></a>
-
 # Path Options: Double System Installer
 
 ## 1. Source Goal
 
-- Goal: [Double System Installer](./double-system-installer.md#double-system-installer)
+- Goal: [Double System Installer](./double-system-installer.md)
 - Parent goal: none.
 - Current state: the installer script and its release packaging exist; a system bootstrap is not established by the goal.
 - Target state: a shell bootstrap installs a supported distribution entry point for a user or system, displays instructions, and does not launch it.
@@ -32,13 +30,11 @@ derived-from:
 ## 2. Discovery Scope
 
 - Mode: `research`.
-- Sources inspected: the goal, [Double Installer knowledge](../../knowledge/double-installer/double-installer.md#double-installer), the local [release script](../../scripts/double-installer-release.sh), and its [workflow](../../.github/workflows/double-installer.yml).
+- Sources inspected: the goal, [Double Installer knowledge](../../knowledge/double-installer/double-installer.md), the local [release script](../../scripts/double-installer-release.sh), and its [workflow](../../.github/workflows/double-installer.yml).
 - Existing analogs checked: the repository's installer release packaging publishes the installer script and a SHA-256 checksum; the knowledge artifact records a historical published release.
 - Known limitations: current remote release availability and platform-specific installation locations were not verified. A checksum from the same source detects corruption but is not independent authentication.
 
 ## 3. Path Options
-
-<a id="release-asset-bootstrap"></a>
 
 ### 3.1. Path: Bootstrap from a published release asset
 
@@ -51,9 +47,7 @@ derived-from:
 - Expected cost: medium; expected value: high.
 - Unknowns: release policy, locations, dependency handling and update/reinstall behavior are planning decisions.
 - Reuse / import opportunity: reuse the existing release assets and test infrastructure; no plan import identified.
-- Lifecycle: `included-in-plan`; plan element: [distribution contract](./plan.md#stage-s01); recommendation: `include-in-plan`.
-
-<a id="versioned-bundle-bootstrap"></a>
+- Lifecycle: `included-in-plan`; plan element: [distribution contract](./plan.md#S01:%20Define%20Distribution%20Contract); recommendation: `include-in-plan`.
 
 ### 3.2. Path: Bootstrap from a versioned distribution bundle
 
@@ -67,8 +61,6 @@ derived-from:
 - Unknowns: future distributions and their dependencies are not defined.
 - Reuse / import opportunity: existing release automation is a starting point; no reusable plan identified.
 - Lifecycle: `discovered`; plan element: none; recommendation: `keep-as-alternative`.
-
-<a id="repository-source-bootstrap"></a>
 
 ### 3.3. Path: Bootstrap from a pinned repository source
 
@@ -87,9 +79,9 @@ derived-from:
 
 | Path | Fit | Cost | Risk | Uncertainty | Expected Value | Recommendation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Release asset](#release-asset-bootstrap) | high | medium | medium | medium | high | include in plan |
-| [Versioned bundle](#versioned-bundle-bootstrap) | medium | high | medium | high | medium | keep as alternative |
-| [Pinned source](#repository-source-bootstrap) | medium | low | medium | medium | medium | keep as alternative |
+| [Release asset](#3.1.%20Path:%20Bootstrap%20from%20a%20published%20release%20asset) | high | medium | medium | medium | high | include in plan |
+| [Versioned bundle](#3.2.%20Path:%20Bootstrap%20from%20a%20versioned%20distribution%20bundle) | medium | high | medium | high | medium | keep as alternative |
+| [Pinned source](#3.3.%20Path:%20Bootstrap%20from%20a%20pinned%20repository%20source) | medium | low | medium | medium | medium | keep as alternative |
 
 These are distribution alternatives for one goal. Discovery does not establish a need for independent parallel plans; synthesis can represent a selected approach and relevant alternatives within one model.
 

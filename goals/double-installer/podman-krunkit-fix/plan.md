@@ -9,18 +9,16 @@ interaction-language: ru
 artifact-language: en
 goal-id: podman-krunkit-fix
 branch: main
-plan-revision: 3
+plan-revision: 4
 derived-from:
   - ./podman-krunkit-fix.md
   - ./path-options.md
 ---
 
-<a id="podstart"></a>
-
 # Plan: Reusable Podman VM Startup / main
 
-Goal: [Reusable Podman VM Startup](./podman-krunkit-fix.md#podman-krunkit-fix).
-Paths: [Path options](./path-options.md#podman-krunkit-fix-path-options).
+Goal: [Reusable Podman VM Startup](./podman-krunkit-fix.md).
+Paths: [Path options](./path-options.md).
 
 ## Model
 
@@ -34,20 +32,18 @@ Paths: [Path options](./path-options.md#podman-krunkit-fix-path-options).
 - Stop for missing inputs, unsafe operations, unavailable evidence or actions outside the authorized scope.
 - Publication, host changes and real installations require explicit authorization.
 
-- Choose [libkrun](./path-options.md#path-restore-libkrun) or [applehv](./path-options.md#path-applehv), or proceed to S03 if a suitable machine is already usable.
-- Parent entry: optional [S05R](../plan.md#stage-s05r), only when Podman is selected and preparation is needed. Return VM readiness and evidence to the parent for its [S06](../plan.md#stage-s06) validation; other environments do not depend on this subgoal.
+- Choose [libkrun](./path-options.md#3.1.%20Restore%20the%20Existing%20libkrun%20Runtime) or [applehv](./path-options.md#3.2.%20Use%20an%20applehv%20Machine), or proceed to S03 if a suitable machine is already usable.
+- Parent entry: optional [S05R](../plan.md#S05R:%20Prepare%20the%20Linux%20validation%20environment), only when Podman is selected and preparation is needed. Return VM readiness and evidence to the parent for its [S06](../plan.md#S06:%20Validate%20and%20document%20the%20installer) validation; other environments do not depend on this subgoal.
 
 ## Stages
 
 | Stage | Input | Output | Next |
 | --- | --- | --- | --- |
-| [S01: Inspect the host and machine](#stage-s01) | Podman and caller context are available. | The selected machine, data boundaries and applicable paths are established. | S02A, S02B or S03 |
-| [S02A: Restore the libkrun runtime](#stage-s02a) | S01 diagnosis and explicit approval of the libkrun path are available. | The selected runtime and helper are compatible and available. | S03 |
-| [S02B: Prepare an applehv machine](#stage-s02b) | S01 diagnosis and explicit approval of the applehv path are available. | The selected machine and provider prerequisites are established and existing data is preserved. | S03 |
-| [S03: Start and validate the machine](#stage-s03) | A suitable machine and provider are available from S01 or a selected S02 path. | Startup or an already-running state is verified with machine and provider identification. | S04 |
-| [S04: Return the result](#stage-s04) | The startup result and evidence from S03 are available. | The caller can assess the VM readiness without inferring installer validation. | End |
-
-<a id="stage-s01"></a>
+| [S01: Inspect the host and machine](#S01:%20Inspect%20the%20host%20and%20machine) | Podman and caller context are available. | The selected machine, data boundaries and applicable paths are established. | S02A, S02B or S03 |
+| [S02A: Restore the libkrun runtime](#S02A:%20Restore%20the%20libkrun%20runtime) | S01 diagnosis and explicit approval of the libkrun path are available. | The selected runtime and helper are compatible and available. | S03 |
+| [S02B: Prepare an applehv machine](#S02B:%20Prepare%20an%20applehv%20machine) | S01 diagnosis and explicit approval of the applehv path are available. | The selected machine and provider prerequisites are established and existing data is preserved. | S03 |
+| [S03: Start and validate the machine](#S03:%20Start%20and%20validate%20the%20machine) | A suitable machine and provider are available from S01 or a selected S02 path. | Startup or an already-running state is verified with machine and provider identification. | S04 |
+| [S04: Return the result](#S04:%20Return%20the%20result) | The startup result and evidence from S03 are available. | The caller can assess the VM readiness without inferring installer validation. | End |
 
 ## S01: Inspect the host and machine
 
@@ -65,8 +61,6 @@ Inspect host, provider, machines and existing data; identify feasible paths with
 
 - S01-O01: The selected machine, data boundaries and applicable paths are established. Verify against documented results or an explicit user statement.
 
-<a id="stage-s02a"></a>
-
 ## S02A: Restore the libkrun runtime
 
 Stage slug: `restore-libkrun`
@@ -82,8 +76,6 @@ Resolve or install the approved helper and configure only the authorized scope w
 ### Output Conditions
 
 - S02A-O01: The selected runtime and helper are compatible and available. Verify against documented results or an explicit user statement.
-
-<a id="stage-s02b"></a>
 
 ## S02B: Prepare an applehv machine
 
@@ -101,8 +93,6 @@ Reuse a suitable machine or prepare an approved separately named machine and res
 
 - S02B-O01: The selected machine and provider prerequisites are established and existing data is preserved. Verify against documented results or an explicit user statement.
 
-<a id="stage-s03"></a>
-
 ## S03: Start and validate the machine
 
 Stage slug: `verify-startup`
@@ -118,8 +108,6 @@ Start the selected VM if needed and inspect its running state; stop on errors.
 ### Output Conditions
 
 - S03-O01: Startup or an already-running state is verified with machine and provider identification. Verify against documented results or an explicit user statement.
-
-<a id="stage-s04"></a>
 
 ## S04: Return the result
 

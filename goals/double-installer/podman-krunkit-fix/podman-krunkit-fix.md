@@ -15,8 +15,6 @@ derived-from:
   - https://thomasuebel.de/blog/podman-desktop-on-macos/
 ---
 
-<a id="podman-krunkit-fix"></a>
-
 # Goal: Restore the Podman Linux Validation Environment
 
 ## 1. Summary
@@ -24,8 +22,8 @@ derived-from:
 Provide a reusable transition from installed Podman to a startable virtual
 machine, preserving existing machine data and configuration.
 
-Parent goal: [Double Installer](../double-installer.md#double-installer).
-Use [parent S05R](../plan.md#stage-s05r) only when Podman is selected as a
+Parent goal: [Double Installer](../double-installer.md).
+Use [parent S05R](../plan.md#S05R:%20Prepare%20the%20Linux%20validation%20environment) only when Podman is selected as a
 validation environment and its VM requires preparation. Other Linux validation
 environments do not depend on this subgoal.
 
@@ -57,7 +55,7 @@ A host with installed Podman and a selected virtual machine.
 
 ### Existing related goals or subgoals
 
-- [Double Installer](../double-installer.md#double-installer) — accepted parent;
+- [Double Installer](../double-installer.md) — accepted parent;
   Linux validation is the consumer of this subgoal's result.
 
 ## 5. Target State
@@ -145,8 +143,8 @@ operation remain subject to research, plan review and explicit authorization.
 
 ## 11. Machine of Goals Artifacts
 
-Possible paths: [Path options](./path-options.md#podman-krunkit-fix-path-options).
+Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 3 | [Plan](./plan.md#podstart) |
+| main | 4 | [Plan](./plan.md) |

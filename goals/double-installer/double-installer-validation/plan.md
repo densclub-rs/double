@@ -9,18 +9,16 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-installer-validation
 branch: main
-plan-revision: 7
+plan-revision: 8
 derived-from:
   - ./double-installer-validation.md
   - ./path-options.md
 ---
 
-<a id="installproof"></a>
-
 # Plan: Double Installer Validation / main
 
-Goal: [Double Installer Validation](./double-installer-validation.md#double-installer-validation).
-Paths: [Path options](./path-options.md#double-installer-validation-path-options).
+Goal: [Double Installer Validation](./double-installer-validation.md).
+Paths: [Path options](./path-options.md).
 
 ## Model
 
@@ -34,19 +32,17 @@ Paths: [Path options](./path-options.md#double-installer-validation-path-options
 - Stop for missing inputs, unsafe operations, unavailable evidence or actions outside the authorized scope.
 - Publication, host changes and real installations require explicit authorization.
 
-- Parent entry: [S06](../plan.md#stage-s06) supplies the candidate and scenarios; return validation evidence and gaps for the parent goal decision. S04 is conditional on an authorized release; S05 may consolidate available evidence without S04, while recording release verification as outstanding.
+- Parent entry: [S06](../plan.md#S06:%20Validate%20and%20document%20the%20installer) supplies the candidate and scenarios; return validation evidence and gaps for the parent goal decision. S04 is conditional on an authorized release; S05 may consolidate available evidence without S04, while recording release verification as outstanding.
 
 ## Stages
 
 | Stage | Input | Output | Next |
 | --- | --- | --- | --- |
-| [S01: Prepare and run local scenarios](#stage-s01) | Installer candidate, tests and available local environments are identified. | Executed checks have reproducible results and coverage gaps are explicit. | S02 |
-| [S02: Establish the release validation matrix](#stage-s02) | Shared scenarios and candidate commit are available. | Required jobs report results tied to the exact candidate and missing or failing rows block release. | S03 |
-| [S03: Prepare the installer release gate](#stage-s03) | The candidate and required test contract are available. | The release gate requires the exact candidate to pass required checks before publication. | S05, or S04 if release is authorized |
-| [S04: Verify an authorized release](#stage-s04) | S03 gate and passing required evidence exist, and publication is explicitly authorized. | Published assets match the tested candidate and verification evidence is available. | S05 |
-| [S05: Consolidate validation evidence](#stage-s05) | Applicable local, CI and release results are available. | Evidence and limitations support an explicit parent goal validation decision. | End |
-
-<a id="stage-s01"></a>
+| [S01: Prepare and run local scenarios](#S01:%20Prepare%20and%20run%20local%20scenarios) | Installer candidate, tests and available local environments are identified. | Executed checks have reproducible results and coverage gaps are explicit. | S02 |
+| [S02: Establish the release validation matrix](#S02:%20Establish%20the%20release%20validation%20matrix) | Shared scenarios and candidate commit are available. | Required jobs report results tied to the exact candidate and missing or failing rows block release. | S03 |
+| [S03: Prepare the installer release gate](#S03:%20Prepare%20the%20installer%20release%20gate) | The candidate and required test contract are available. | The release gate requires the exact candidate to pass required checks before publication. | S05, or S04 if release is authorized |
+| [S04: Verify an authorized release](#S04:%20Verify%20an%20authorized%20release) | S03 gate and passing required evidence exist, and publication is explicitly authorized. | Published assets match the tested candidate and verification evidence is available. | S05 |
+| [S05: Consolidate validation evidence](#S05:%20Consolidate%20validation%20evidence) | Applicable local, CI and release results are available. | Evidence and limitations support an explicit parent goal validation decision. | End |
 
 ## S01: Prepare and run local scenarios
 
@@ -64,8 +60,6 @@ Run shared lifecycle scenarios locally and record actual platforms and unavailab
 
 - S01-O01: Executed checks have reproducible results and coverage gaps are explicit. Verify against documented results or an explicit user statement.
 
-<a id="stage-s02"></a>
-
 ## S02: Establish the release validation matrix
 
 Stage slug: `ci-matrix`
@@ -81,8 +75,6 @@ Provide required Linux, macOS and Windows Git Bash CI across intended architectu
 ### Output Conditions
 
 - S02-O01: Required jobs report results tied to the exact candidate and missing or failing rows block release. Verify against documented results or an explicit user statement.
-
-<a id="stage-s03"></a>
 
 ## S03: Prepare the installer release gate
 
@@ -100,8 +92,6 @@ Prepare versioning, package, checksum and a fail-closed release workflow.
 
 - S03-O01: The release gate requires the exact candidate to pass required checks before publication. Verify against documented results or an explicit user statement.
 
-<a id="stage-s04"></a>
-
 ## S04: Verify an authorized release
 
 Stage slug: `release-verification`
@@ -117,8 +107,6 @@ Publish the selected release and verify downloaded assets, checksums, source ide
 ### Output Conditions
 
 - S04-O01: Published assets match the tested candidate and verification evidence is available. Verify against documented results or an explicit user statement.
-
-<a id="stage-s05"></a>
 
 ## S05: Consolidate validation evidence
 

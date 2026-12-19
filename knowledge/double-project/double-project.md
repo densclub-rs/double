@@ -17,8 +17,6 @@ derived-from:
   - user decision in conversation on 2026-10-21
 ---
 
-<a id="double-project"></a>
-
 # Double Project
 
 ## Description

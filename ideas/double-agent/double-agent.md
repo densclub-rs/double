@@ -9,8 +9,6 @@ derived-from:
   - user clarification of the Double Agent idea on 2026-11-03
 ---
 
-<a id="double-agent"></a>
-
 # Idea: Double Agent
 
 ## 1. Summary
@@ -111,9 +109,9 @@ This idea describes the general purpose and boundaries of Double Agent. It does 
 ## 11. Related Ideas
 
 - [Double's foundational ideas](../../Double.md)
-- [Machine of Ideas](../machine-of-ideas/machine-of-ideas.md#machine-of-ideas)
-- [Machine of Goals](../machine-of-goals/machine-of-goals.md#machine-of-goals)
-- [Machine of Knowledge](../machine-of-knowledge/machine-of-knowledge.md#machine-of-knowledge)
+- [Machine of Ideas](../machine-of-ideas/machine-of-ideas.md)
+- [Machine of Goals](../machine-of-goals/machine-of-goals.md)
+- [Machine of Knowledge](../machine-of-knowledge/machine-of-knowledge.md)
 
 ## 12. Notes
 
@@ -127,18 +125,18 @@ Concept artifact: [Double Agent Concepts](./double-agent-concepts.md)
 
 | Concept | Summary |
 | --- | --- |
-| [Active Assistance](./double-agent-concepts.md#concept-active-assistance) | Consultative and practical support throughout project work with Double. |
-| [Human Direction](./double-agent-concepts.md#concept-human-direction) | The person sets the desired result and makes significant decisions. |
-| [Machine Development](./double-agent-concepts.md#concept-machine-development) | Creation, tuning, and development of machines with assistance. |
-| [Formalized Analysis and Experience](./double-agent-concepts.md#concept-formalized-analysis) | Explicit examination informed by accumulated knowledge and experience. |
-| [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency) | Analysis against Double's foundations, the machine's own concepts and principles, and other machines. |
-| [Informed Change Agreement](./double-agent-concepts.md#concept-informed-change-agreement) | Validation findings inform the person's decision before plan agreement. |
-| [Local and Public Contexts](./double-agent-concepts.md#concept-local-public-contexts) | Local decisions and public contribution have different contexts. |
-| [Project and Group Knowledge](./double-agent-concepts.md#concept-scoped-project-knowledge) | Rules are knowledge associated with a project or shared by a group. |
-| [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work) | Coordination across isolated working copies in local and collaborative modes. |
-| [Collaborative Work](./double-agent-concepts.md#concept-collaborative-work) | Shared undertaking on a project artifact. |
-| [Work Session](./double-agent-concepts.md#concept-work-session) | A participant's working context and declared area of work. |
-| [Contribution](./double-agent-concepts.md#concept-contribution) | Changes submitted from a session for review and integration. |
+| [Active Assistance](./double-agent-concepts.md#Active%20Assistance) | Consultative and practical support throughout project work with Double. |
+| [Human Direction](./double-agent-concepts.md#Human%20Direction) | The person sets the desired result and makes significant decisions. |
+| [Machine Development](./double-agent-concepts.md#Machine%20Development) | Creation, tuning, and development of machines with assistance. |
+| [Formalized Analysis and Experience](./double-agent-concepts.md#Formalized%20Analysis%20and%20Experience) | Explicit examination informed by accumulated knowledge and experience. |
+| [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas) | Analysis against Double's foundations, the machine's own concepts and principles, and other machines. |
+| [Informed Change Agreement](./double-agent-concepts.md#Informed%20Change%20Agreement) | Validation findings inform the person's decision before plan agreement. |
+| [Local and Public Contexts](./double-agent-concepts.md#Local%20and%20Public%20Contexts) | Local decisions and public contribution have different contexts. |
+| [Project and Group Knowledge](./double-agent-concepts.md#Project%20and%20Group%20Knowledge) | Rules are knowledge associated with a project or shared by a group. |
+| [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work) | Coordination across isolated working copies in local and collaborative modes. |
+| [Collaborative Work](./double-agent-concepts.md#Collaborative%20Work) | Shared undertaking on a project artifact. |
+| [Work Session](./double-agent-concepts.md#Work%20Session) | A participant's working context and declared area of work. |
+| [Contribution](./double-agent-concepts.md#Contribution) | Changes submitted from a session for review and integration. |
 
 ### 13.2 Principles
 
@@ -146,13 +144,13 @@ Principle artifact: [Double Agent Principles](./double-agent-principles.md)
 
 | Principle | Statement | Related Concepts |
 | --- | --- | --- |
-| [Active Assistance Under Human Direction](./double-agent-principles.md#principle-active-human-assistance) | Actively support project work while the person directs significant decisions. | [Active Assistance](./double-agent-concepts.md#concept-active-assistance), [Human Direction](./double-agent-concepts.md#concept-human-direction) |
-| [Develop Machines With Accumulated Experience](./double-agent-principles.md#principle-learned-machine-development) | Apply explicit analysis and experience to machine development. | [Machine Development](./double-agent-concepts.md#concept-machine-development), [Formalized Analysis and Experience](./double-agent-concepts.md#concept-formalized-analysis) |
-| [Examine Three Areas of Consistency](./double-agent-principles.md#principle-two-consistency-dimensions) | Examine consistency with Double's foundations, the machine's own concepts and principles, and other machines. | [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency), [Formalized Analysis and Experience](./double-agent-concepts.md#concept-formalized-analysis) |
-| [Reveal Findings Before Plan Agreement](./double-agent-principles.md#principle-informed-plan-agreement) | Present validation findings and ask how to handle them before agreement. | [Informed Change Agreement](./double-agent-concepts.md#concept-informed-change-agreement), [Human Direction](./double-agent-concepts.md#concept-human-direction), [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency) |
-| [Respect Local Choice and Public Foundations](./double-agent-principles.md#principle-local-and-public-boundaries) | Preserve local choice and the distinct public contribution boundary. | [Local and Public Contexts](./double-agent-concepts.md#concept-local-public-contexts), [Human Direction](./double-agent-concepts.md#concept-human-direction), [Consistency Across Three Areas](./double-agent-concepts.md#concept-two-dimensions-consistency) |
-| [Treat Project and Group Rules as Scoped Knowledge](./double-agent-principles.md#principle-scoped-rules-as-knowledge) | Use two ancestor levels and resolve whole knowledge items by nearest valid scope. | [Project and Group Knowledge](./double-agent-concepts.md#concept-scoped-project-knowledge), [Active Assistance](./double-agent-concepts.md#concept-active-assistance) |
-| [Enter Collaborative Work Explicitly](./double-agent-principles.md#principle-explicit-collaborative-entry) | Start or continue shared work on explicit request and surface overlap before handoff. | [Collaborative Work](./double-agent-concepts.md#concept-collaborative-work), [Work Session](./double-agent-concepts.md#concept-work-session), [Human Direction](./double-agent-concepts.md#concept-human-direction) |
-| [Integrate Checked Contributions](./double-agent-principles.md#principle-integrate-checked-contributions) | Check selected contributions against the current integration target and preserve them during conflicts. | [Contribution](./double-agent-concepts.md#concept-contribution), [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work), [Human Direction](./double-agent-concepts.md#concept-human-direction) |
-| [Guide Parallel Work From Its State](./double-agent-principles.md#principle-guide-parallel-work-from-state) | Enter local parallel work explicitly and offer actions based on observed state. | [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work), [Work Session](./double-agent-concepts.md#concept-work-session) |
-| [Separate Integration and Publication Decisions](./double-agent-principles.md#principle-separate-integration-and-publication) | Keep selection, local integration, remote publication, and release decisions distinct. | [Parallel Project Work](./double-agent-concepts.md#concept-parallel-project-work), [Contribution](./double-agent-concepts.md#concept-contribution), [Human Direction](./double-agent-concepts.md#concept-human-direction) |
+| [Active Assistance Under Human Direction](./double-agent-principles.md#Active%20Assistance%20Under%20Human%20Direction) | Actively support project work while the person directs significant decisions. | [Active Assistance](./double-agent-concepts.md#Active%20Assistance), [Human Direction](./double-agent-concepts.md#Human%20Direction) |
+| [Develop Machines With Accumulated Experience](./double-agent-principles.md#Develop%20Machines%20With%20Accumulated%20Experience) | Apply explicit analysis and experience to machine development. | [Machine Development](./double-agent-concepts.md#Machine%20Development), [Formalized Analysis and Experience](./double-agent-concepts.md#Formalized%20Analysis%20and%20Experience) |
+| [Examine Three Areas of Consistency](./double-agent-principles.md#Examine%20Three%20Areas%20of%20Consistency) | Examine consistency with Double's foundations, the machine's own concepts and principles, and other machines. | [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas), [Formalized Analysis and Experience](./double-agent-concepts.md#Formalized%20Analysis%20and%20Experience) |
+| [Reveal Findings Before Plan Agreement](./double-agent-principles.md#Reveal%20Findings%20Before%20Plan%20Agreement) | Present validation findings and ask how to handle them before agreement. | [Informed Change Agreement](./double-agent-concepts.md#Informed%20Change%20Agreement), [Human Direction](./double-agent-concepts.md#Human%20Direction), [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas) |
+| [Respect Local Choice and Public Foundations](./double-agent-principles.md#Respect%20Local%20Choice%20and%20Public%20Foundations) | Preserve local choice and the distinct public contribution boundary. | [Local and Public Contexts](./double-agent-concepts.md#Local%20and%20Public%20Contexts), [Human Direction](./double-agent-concepts.md#Human%20Direction), [Consistency Across Three Areas](./double-agent-concepts.md#Consistency%20Across%20Three%20Areas) |
+| [Treat Project and Group Rules as Scoped Knowledge](./double-agent-principles.md#Treat%20Project%20and%20Group%20Rules%20as%20Scoped%20Knowledge) | Use two ancestor levels and resolve whole knowledge items by nearest valid scope. | [Project and Group Knowledge](./double-agent-concepts.md#Project%20and%20Group%20Knowledge), [Active Assistance](./double-agent-concepts.md#Active%20Assistance) |
+| [Enter Collaborative Work Explicitly](./double-agent-principles.md#Enter%20Collaborative%20Work%20Explicitly) | Start or continue shared work on explicit request and surface overlap before handoff. | [Collaborative Work](./double-agent-concepts.md#Collaborative%20Work), [Work Session](./double-agent-concepts.md#Work%20Session), [Human Direction](./double-agent-concepts.md#Human%20Direction) |
+| [Integrate Checked Contributions](./double-agent-principles.md#Integrate%20Checked%20Contributions) | Check selected contributions against the current integration target and preserve them during conflicts. | [Contribution](./double-agent-concepts.md#Contribution), [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work), [Human Direction](./double-agent-concepts.md#Human%20Direction) |
+| [Guide Parallel Work From Its State](./double-agent-principles.md#Guide%20Parallel%20Work%20From%20Its%20State) | Enter local parallel work explicitly and offer actions based on observed state. | [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work), [Work Session](./double-agent-concepts.md#Work%20Session) |
+| [Separate Integration and Publication Decisions](./double-agent-principles.md#Separate%20Integration%20and%20Publication%20Decisions) | Keep selection, local integration, remote publication, and release decisions distinct. | [Parallel Project Work](./double-agent-concepts.md#Parallel%20Project%20Work), [Contribution](./double-agent-concepts.md#Contribution), [Human Direction](./double-agent-concepts.md#Human%20Direction) |

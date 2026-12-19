@@ -12,7 +12,7 @@ shared community agent.
 
 The project's central aim is an open system for accumulating and exchanging
 knowledge. Double's project knowledge is available free of charge; other
-artifacts may have different access terms. Read the full [project idea](Double.md#grand-idea).
+artifacts may have different access terms. Read the full [project idea](Double.md#Grand%20Idea).
 
 ## Screencast
 
@@ -61,8 +61,8 @@ The bootstrap needs `curl`, `jq`, standard shell utilities, and either
 
 ## Ideas and Goals of the Double project
 
-- [Double's grand idea](Double.md#grand-idea) — a personal digital twin and shared knowledge.
-- [Machine of Ideas](ideas/machine-of-ideas/machine-of-ideas.md#machine-of-ideas) — develop raw thoughts into structured ideas, concepts, and principles.
-- [Machine of Goals](ideas/machine-of-goals/machine-of-goals.md#machine-of-goals) — formulate verifiable goals, explore paths, plan, and validate results.
-- [Machine of Knowledge](ideas/machine-of-knowledge/machine-of-knowledge.md#machine-of-knowledge) — extract and preserve knowledge for later use.
+- [Double's grand idea](Double.md#Grand%20Idea) — a personal digital twin and shared knowledge.
+- [Machine of Ideas](ideas/machine-of-ideas/machine-of-ideas.md) — develop raw thoughts into structured ideas, concepts, and principles.
+- [Machine of Goals](ideas/machine-of-goals/machine-of-goals.md) — formulate verifiable goals, explore paths, plan, and validate results.
+- [Machine of Knowledge](ideas/machine-of-knowledge/machine-of-knowledge.md) — extract and preserve knowledge for later use.
 - [Ideas catalog](ideas/ideas.md) and [Goals catalog](goals/) — explore the project's work.

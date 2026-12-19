@@ -18,13 +18,11 @@ derived-from:
   - user-request-2026-12-09-plugin-maintenance
 ---
 
-<a id="plugin-maintenance"></a>
-
 # Goal: Maintain Obsidian Plugins for Double
 
 ## 1. Summary
 
-Contributors can keep the Obsidian plugins that Double relies on usable as the project, Obsidian and the plugins evolve. Parent goal: [Double in Obsidian](../double-obsidian.md#double-obsidian).
+Contributors can keep the Obsidian plugins that Double relies on usable as the project, Obsidian and the plugins evolve. Parent goal: [Double in Obsidian](../double-obsidian.md).
 
 ## 2. Subject of the Goal
 
@@ -36,17 +34,17 @@ When a plugin changes, a maintainer needs to know which Double task depends on i
 
 ## 4. Current State
 
-The first two tasks are navigating relationships between Double artifacts and invoking Double skills from a chat inside Obsidian.
+Folder notes is the first selected plugin. The owner confirmed folder navigation on 2026-12-17. Graph extensions and AI chat remain candidates in the catalog.
 
 ## 5. Target State
 
-Contributors maintain a publishable catalog of plugin descriptions, selection decisions and user assessments across maintenance cycles. For each plugin in scope, a contributor can identify its purpose in Double, the version and settings used, and a representative task that exercises it. A maintainer can evaluate an update against that task and record which version works.
+Contributors can achieve and verify the target states of the selected plugin subgoals. The publishable catalog connects each selection to its goal, reusable plan and dated user assessments.
 
 ## 6. Success Criteria
 
-- A contributor can configure a plugin in scope and complete its documented task in a Double vault.
-- A contributor can navigate linked Double artifacts in the vault graph and invoke an existing project skill from a chat alongside an open note. Record the agent and adapter used for the chat check.
-- After a plugin change, the maintainer can reproduce the check and identify the plugin and Obsidian versions associated with the result.
+- Each selected plugin has a linked subgoal and plan. Candidates can be evaluated without creating a subgoal.
+- A maintainer can apply the plan to another vault by supplying its identity and a representative task.
+- Each assessment identifies the task, relevant settings, observed result and user verdict. Previous assessments remain available after updates or removal.
 
 ## 7. Constraints
 
@@ -58,7 +56,7 @@ The Double vault, a representative project document or task, and the selected pl
 
 ## 9. Open Questions
 
-None. The user trial for Extended Graph addresses the remaining graph question in the catalog.
+None. Candidate-specific questions remain in the catalog.
 
 ## 10. Boundaries / Non-Goals
 
@@ -66,8 +64,10 @@ This subgoal covers plugins used inside Obsidian. Garden builds, renderer plugin
 
 ## 11. Goals Artifacts
 
-The [Obsidian plugin catalog](./plugin-catalog.md#plugin-catalog) is the maintained deliverable of this subgoal. It is published in the digital garden under the project’s document status rule.
+The [Obsidian plugin catalog](./plugin-catalog.md) is the maintained deliverable of this subgoal. It is published in the digital garden under the project’s document status rule.
+
+Subgoals: [Folder notes](./folder-notes/folder-notes.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| catalog | 1 | [Maintain the selected plugins](./plan.md#upkeep) |
+| catalog | 8 | [Maintain the selected plugins](./plan.md) |
