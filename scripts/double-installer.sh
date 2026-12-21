@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # Release packaging verifies this value against the immutable release tag.
-installer_version='0.1.18'
+installer_version='0.1.19'
 
 # Git Bash needs LF jq output, literal JSON string values and explicit native
 # input filenames: MSYS conversion is unreliable for paths containing quotes.
@@ -80,7 +80,8 @@ Double Installer
   double-installer.sh update --global [--agent codex|claude|antigravity] [--machine ID] [--channel CHANNEL]
   double-installer.sh remove --global --machine ID [--agent codex|claude|antigravity] [--yes]
   double-installer.sh update-all [--channel CHANNEL] [--non-interactive] [--backup-policy keep|delete|ask]
-  double-installer.sh backups-clean [--project [DIR]] [--machine ID] [--yes]
+  double-installer.sh clean all|backups|cache [--machine ID] [--keep-latest] [--yes]
+  double-installer.sh clean backups [--project [DIR]] [--machine ID] [--keep-latest] [--yes]
   double-installer.sh cron-add --schedule 'CRON EXPRESSION'
   double-installer.sh cron-remove
   double-installer.sh uninstall-all [--yes]
@@ -109,7 +110,7 @@ Project selection:
 
 Common automation options:
   --non-interactive         Never prompt; required consent needs --yes.
-  --yes                    Approve consent for add/dev/remove/backups-clean/uninstall-all.
+  --yes                    Approve consent for add/dev/remove/clean/uninstall-all.
   --backup-policy POLICY   add/dev/update/update-all: keep, delete, or ask (default).
                            Non-interactive defaults to keep; ask is incompatible.
                            --yes suppresses optional prompts and retains backups
@@ -345,7 +346,7 @@ remove
   Global removal with --agent detaches that agent; other connections retain the
   shared payload. Removing all connections also removes the global payload.
   Destructive removal requires confirmation or --yes. Cache and existing backups
-  are separate; use backups-clean or uninstall-all when appropriate.
+  are separate; use clean backups or uninstall-all when appropriate.
 EOF
       ;;
     status)
@@ -413,10 +414,23 @@ update-all
   or --backup-policy keep to retain them. ask is interactive only.
 EOF
       ;;
+    clean)
+      cat <<'EOF'
+clean
+  Remove installer backups, downloaded archives or both after one confirmation.
+  Usage: double-installer.sh clean all|backups|cache [--machine ID] [--keep-latest] [--yes]
+  Only clean backups accepts --project [DIR] (current directory if omitted).
+  Cache is shared across projects. all selects both backups and cache.
+  --keep-latest retains the newest backup per project and machine by metadata
+  modification time, and the highest numeric version per machine and channel.
+  Review paths and estimated disk usage before deletion. Use --yes to approve
+  without a prompt. Installed machines, styles and cron jobs are unaffected.
+EOF
+      ;;
     backups-clean)
       cat <<'EOF'
 backups-clean
-  Delete saved installer backups, optionally limited to one project or machine.
+  Compatibility alias for clean backups.
   Usage: double-installer.sh backups-clean [--project [DIR]] [--machine ID] [--yes]
   With no filters, select all owned backups. Show selected backups and require
   confirmation or --yes. Does not uninstall machines or clear downloaded archives.
@@ -456,7 +470,7 @@ EOF
     *) usage_error "Unknown command: $1" ;;
   esac
   case "$1" in
-    releases|download|install|add|dev|remove|update|backups-clean) machine_aliases ;;
+    releases|download|install|add|dev|remove|update|clean|backups-clean) machine_aliases ;;
   esac
 }
 
@@ -478,7 +492,7 @@ JSON processing requires jq, and packages use tar and a SHA-256 utility.
 Command explanations:
 EOF
   local name
-  for name in help explain doctor releases download install add dev remove status update update-all backups-clean cron-add cron-remove uninstall-all; do
+  for name in help explain doctor releases download install add dev remove status update update-all clean backups-clean cron-add cron-remove uninstall-all; do
     printf '\n';explain_command "$name"
   done
 }
@@ -1787,12 +1801,10 @@ update_machine() {
   offer_backup_cleanup "$backup"
 }
 
-clean_backups() {
-  local entry selected=0 p m
-  state_init;mutation_begin
+select_backups() {
+  local entry p m key i count=0
+  local -a keys newest
   no_symlinks "$state/backups"
-  [ -d "$state/backups" ] || { printf 'No backups.\n';return 0; }
-  : > "$work_dir/selected-backups"
   for entry in "$state"/backups/backup.*; do
     [ -e "$entry" ] || continue
     no_symlinks "$entry";no_symlinks "$entry/installation.json"
@@ -1800,12 +1812,81 @@ clean_backups() {
     m=$(jq -er '.machine|select(type=="string")' "$entry/installation.json") || fail 'Invalid backup metadata.'
     [ -z "$project" ] || [ "$p" = "$project" ] || continue
     [ -z "$machine" ] || [ "$m" = "$machine" ] || continue
+    if [ "$keep_latest" = true ];then
+      key="$m:$p"
+      for ((i=0;i<count;i++));do
+        if [ "${keys[i]}" = "$key" ];then break;fi
+      done
+      if [ "$i" -eq "$count" ];then
+        keys[i]="$key";newest[i]="$entry";count=$((count+1));continue
+      fi
+      if [[ "$entry/installation.json" -nt "${newest[i]}/installation.json" ]];then
+        local previous="${newest[i]}"
+        newest[i]="$entry";entry="$previous"
+      fi
+    fi
     printf 'Delete backup: %s (%s / %s)\n' "$entry" "$p" "$m"
-    printf '%s\n' "$entry" >> "$work_dir/selected-backups";selected=$((selected+1))
+    printf '%s\0' "$entry" >> "$work_dir/selected"
   done
-  [ "$selected" -gt 0 ] || { printf 'No matching backups.\n';return 0; }
+}
+
+select_cache() {
+  local entry tag m version channel file
+  no_symlinks "$state/releases"
+  : > "$work_dir/cache.jsonl"
+  for entry in "$state/releases/"*;do
+    [ -d "$entry" ] || continue
+    tag=${entry##*/}
+    [[ "$tag" =~ ^(machine-[a-z0-9-]+|double-agent)-([0-9]+\.[0-9]+\.[0-9]+)(-(rc|dev))?$ ]] || continue
+    m=${BASH_REMATCH[1]};version=${BASH_REMATCH[2]};channel=${BASH_REMATCH[4]:-stable}
+    [ -z "$machine" ] || [ "$m" = "$machine" ] || continue
+    no_symlinks "$entry"
+    if [ ! -e "$entry/release.json" ] && [ ! -L "$entry/release.json" ];then continue;fi
+    for file in release.json SHA256SUMS.txt "double-$tag.tar.gz";do
+      [ -f "$entry/$file" ] && [ ! -L "$entry/$file" ] || fail "Incomplete or unsafe cache: $entry"
+    done
+    jq -e --arg tag "$tag" '.tag==$tag' "$entry/release.json" >/dev/null || fail "Invalid cache metadata: $entry"
+    jq -cn --arg tag "$tag" --arg m "$m" --arg v "$version" --arg c "$channel" \
+      '[$m,$c,($v|split(".")|map(tonumber)),$tag]' >> "$work_dir/cache.jsonl"
+  done
+  jq -sr --argjson keep "$keep_latest" '
+    group_by(.[0:2])[] | sort_by(.[2]) | if $keep then .[:-1] else . end | .[][3]
+  ' "$work_dir/cache.jsonl" > "$work_dir/tags"
+  while IFS= read -r tag;do
+    entry="$state/releases/$tag"
+    printf 'Delete cache: %s\n' "$entry"
+    printf '%s\0' "$entry" >> "$work_dir/selected"
+  done < "$work_dir/tags"
+}
+
+clean_selected() {
+  local entry tag size total=0
+  state_init;mutation_begin
+  : > "$work_dir/selected"
+  [ "$scope" = cache ] || select_backups
+  [ "$scope" = backups ] || select_cache
+  [ -s "$work_dir/selected" ] || { printf 'No matching entries.\n';return 0; }
+  while IFS= read -r -d '' entry;do
+    if [ "${entry%/*}" = "$state/releases" ];then
+      tag=${entry##*/}
+      size=$(du -k "$entry/release.json" "$entry/SHA256SUMS.txt" "$entry/double-$tag.tar.gz" | awk '{s+=$1} END {print s}')
+    else
+      size=$(du -sk "$entry" | awk 'NR==1 {print $1}')
+    fi
+    total=$((total+size))
+  done < "$work_dir/selected"
+  printf 'Estimated disk usage: %s KiB\n' "$total"
   confirm_action
-  while IFS= read -r entry; do rm -rf -- "$entry" || fail 'Backup cleanup failed.';done < "$work_dir/selected-backups"
+  while IFS= read -r -d '' entry;do
+    no_symlinks "$entry"
+    if [ "${entry%/*}" = "$state/releases" ];then
+      tag=${entry##*/}
+      rm -f -- "$entry/release.json" "$entry/SHA256SUMS.txt" "$entry/double-$tag.tar.gz"
+      rmdir "$entry" 2>/dev/null || printf 'Retained directory with other files: %s\n' "$entry"
+    else
+      rm -rf -- "$entry" || fail 'Backup cleanup failed.'
+    fi
+  done < "$work_dir/selected"
 }
 
 
@@ -2545,7 +2626,7 @@ case "$command_name" in
       [ -z "$project" ] || break
       [ -d "$cached" ] && [ ! -L "$cached" ] || continue
       tag=${cached##*/}
-      [[ "$tag" =~ ^(machine-[a-z0-9-]+)-([0-9]+\.[0-9]+\.[0-9]+)(-(rc|dev))?$ ]] || continue
+      [[ "$tag" =~ ^(machine-[a-z0-9-]+|double-agent)-([0-9]+\.[0-9]+\.[0-9]+)(-(rc|dev))?$ ]] || continue
       machine=${BASH_REMATCH[1]};version=${BASH_REMATCH[2]};channel=${BASH_REMATCH[4]:-stable}
       archive="$cached/double-$tag.tar.gz"
       [ -f "$archive" ] && [ ! -L "$archive" ] || continue
@@ -2596,13 +2677,38 @@ case "$command_name" in
       fi
     fi
     ;;
-  update|update-all|backups-clean)
+  clean|backups-clean)
+    shift;scope=backups;project='';machine='';keep_latest=false;yes=false
+    if [ "$command_name" = clean ];then
+      case "${1:-}" in all|backups|cache) scope=$1;shift ;; *) usage_error 'Expected clean all, backups or cache.' ;; esac
+    fi
+    while [ "$#" -gt 0 ];do
+      case "$1" in
+        --yes) yes=true ;;
+        --keep-latest) keep_latest=true ;;
+        --machine)
+          [ -n "${2:-}" ] || usage_error 'Missing machine ID.'
+          machine=$(resolve_machine "$2");shift ;;
+        --project)
+          [ "$scope" = backups ] || usage_error 'Only clean backups supports --project; cache is shared.'
+          project="$PWD"
+          if [ "$#" -gt 1 ] && [[ "$2" != -* ]];then project="$2";shift;fi
+          [ -n "$project" ] || usage_error 'Empty project path.' ;;
+        *) usage_error "Unknown cleanup option: $1" ;;
+      esac
+      shift
+    done
+    doctor >/dev/null || fail 'Missing dependencies.'
+    work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
+    [ -z "$project" ] || project_init
+    clean_selected
+    ;;
+  update|update-all)
     shift;project='' machine='' channel='' version='' yes=false global=false agent='' all=false
     while [ "$#" -gt 0 ]; do
       case "$1" in
         --global) [ "$command_name" = update ] || usage_error '--global is for update';global=true;shift;continue ;;
         --all) [ "$command_name" = update ] || usage_error '--all is for update';all=true;shift;continue ;;
-        --yes) [ "$command_name" = backups-clean ] || usage_error '--yes is for backup cleanup';yes=true;shift;continue ;;
       esac
       # A bare --project selects the current directory; do not consume the
       # following option as a directory name.
@@ -2615,7 +2721,7 @@ case "$command_name" in
         --agent) agent="$2" ;;
         --project) [ "$command_name" != update-all ] || usage_error 'update-all does not accept --project';project="$2" ;;
         --machine) [ "$command_name" != update-all ] || usage_error 'update-all does not accept --machine';machine=$(resolve_machine "$2") ;;
-        --channel) [ "$command_name" != backups-clean ] || usage_error 'Cleanup has no channel';channel="$2" ;;
+        --channel) channel="$2" ;;
         *) usage_error "Unknown option: $1" ;;
       esac;shift 2
     done
@@ -2630,9 +2736,6 @@ case "$command_name" in
       global_update
     elif [ "$command_name" = update ] && [ -n "$project" ]; then
       if [ -n "$machine" ];then update_machine;else project_update_all;fi
-    elif [ "$command_name" = backups-clean ]; then
-      [ -z "$project" ] || project_init
-      clean_backups
     else
       [ -z "$machine" ] || usage_error '--machine requires --project or --global.'
       state_init;registry_check

@@ -9,7 +9,7 @@ knowledge-type: static
 type: static
 value-type: text
 access: free-of-charge
-observed-at: 2026-12-20
+observed-at: 2026-12-21
 ttl: two years
 derived-from:
   - user-approved independent stable style library releases on 2026-11-23
@@ -82,7 +82,7 @@ See `scripts/double-installer.sh help` for syntax.
 | `status` | Show downloaded machine archives and registered installations |
 | `update` | Update registered machines across all installations, or restrict updates to a project or global scope |
 | `update-all` | Update registered installations and report per-installation results |
-| `backups-clean` | Delete selected installer backups after explicit confirmation |
+| `clean all`, `clean backups`, `clean cache` | Delete selected backups, cached downloads or both after confirmation |
 | `cron-add` | Create one marked update task with the specified schedule |
 | `cron-remove` | Remove only this installer's marked tasks |
 | `uninstall-all` | Remove all registered machines, cron tasks, and installer-owned state |
@@ -140,7 +140,7 @@ For example:
 ```bash
 bash scripts/double-installer.sh update-all --non-interactive --backup-policy delete
 bash scripts/double-installer.sh add --project DIR --machine machine-of-goals --non-interactive --yes --backup-policy keep
-bash scripts/double-installer.sh backups-clean --non-interactive --yes
+bash scripts/double-installer.sh clean backups --non-interactive --yes
 ```
 
 Interactive updates
@@ -284,9 +284,28 @@ fails. Each child operation holds the shared mutation lock. A terminal update
 asks whether to delete its new backup; `--non-interactive` retains it by
 default. `--backup-policy delete` removes the new backup without prompting,
 including when invoked through bulk or global update commands.
-`backups-clean` optionally filters by canonical project and machine, lists the
-matching copies, and requires confirmation or `--yes`. It does not delete
-release downloads or project files.
+
+### Clean backups and cached downloads
+
+`clean all` selects both inventories. `clean backups` selects only saved
+backups; `clean cache` selects only downloaded machine packages and their
+metadata. `backups-clean` remains an alias for `clean backups`.
+Each command lists matching paths and estimated disk usage before asking
+once for confirmation. Use `--yes` for unattended deletion. Installed machines,
+styles and scheduled jobs stay in place.
+
+All three accept `--machine ID` (including aliases) and `--keep-latest`.
+The latter keeps the highest numeric version per machine and channel in
+the cache and the newest backup per project and machine by the modification
+time of `installation.json`. Only `clean backups` accepts `--project [DIR]`
+because downloads are shared across projects. Bare `--project` selects the
+current directory.
+
+```bash
+bash scripts/double-installer.sh clean all --keep-latest
+bash scripts/double-installer.sh clean cache --machine mog
+bash scripts/double-installer.sh clean backups --project --machine moi
+```
 
 ### Usage
 
@@ -316,7 +335,7 @@ bash scripts/double-installer.sh update --project /path/to/project --all
 bash scripts/double-installer.sh update
 bash scripts/double-installer.sh status
 bash scripts/double-installer.sh update-all --non-interactive
-bash scripts/double-installer.sh backups-clean --project /path/to/project
+bash scripts/double-installer.sh clean backups --project /path/to/project
 bash scripts/double-installer.sh cron-add --schedule '0 3 * * *'
 bash scripts/double-installer.sh cron-remove
 bash scripts/double-installer.sh remove --project /path/to/project --machine machine-of-ideas

@@ -97,7 +97,7 @@ else: shutil.copyfile(root/'assets'/url.rsplit('/',1)[-1],target)
  import re
  assert re.fullmatch(r'double-installer \d+\.\d+\.\d+(?:-(?:rc|dev))?',run('--version',extra={'HTTP_FAIL':'1'}).strip())
  run('--version','unexpected',code=2)
- commands=('help','explain','doctor','releases','download','install','add','dev','remove','status','update','update-all','backups-clean','cron-add','cron-remove','uninstall-all')
+ commands=('help','explain','doctor','releases','download','install','add','dev','remove','status','update','update-all','clean','backups-clean','cron-add','cron-remove','uninstall-all')
  guide=run('explain',extra={'HTTP_FAIL':'1'})
  assert 'Double Installer — detailed guide' in guide
  for command in commands:
@@ -321,10 +321,43 @@ else: shutil.copyfile(root/'assets'/url.rsplit('/',1)[-1],target)
  run('status','--json','--non-interactive')
  # Explicit backup cleanup filters by canonical project and requires confirmation.
  run('backups-clean','--project',posix_path(a),code=1)
- run('backups-clean','--project',posix_path(a),'--yes')
+ run('clean','backups','--project',posix_path(a),'--yes')
  assert all(json.loads((x/'installation.json').read_text())['project']!=posix_path(a) for x in backups.glob('backup.*'))
  assert any(json.loads((x/'installation.json').read_text())['project']==posix_path(b) for x in backups.glob('backup.*'))
  run('backups-clean','--yes');assert not list(backups.glob('backup.*'))
+ # Separate cleanup fixture: one consent for both inventories, no network.
+ scratch=root/'cleanup'; store=scratch/'installer'
+ def clean(*args,code=0):
+  return run('clean',*args,extra={'DOUBLE_STATE_DIR':posix_path(scratch),'HTTP_FAIL':'1'},code=code)
+ for args in [(),('unknown',),('all','--project'),('cache','--project'),('cache','--machine','')]:
+  clean(*args,code=2)
+ def cache_entry(tag):
+  folder=store/'releases'/tag;folder.mkdir(parents=True)
+  (folder/'release.json').write_text(json.dumps({'tag':tag}))
+  (folder/'SHA256SUMS.txt').touch()
+  (folder/f'double-{tag}.tar.gz').touch()
+  return folder
+ low,high,preview,other=map(cache_entry,['machine-of-ideas-1.9.0','machine-of-ideas-1.10.0','machine-of-ideas-2.0.0-rc','double-agent-0.1.0'])
+ def snapshot(n,project):
+  folder=store/'backups'/f'backup.{n}';folder.mkdir(parents=True)
+  meta=folder/'installation.json'
+  meta.write_text(json.dumps({'project':posix_path(project),'machine':'machine-of-ideas'}))
+  os.utime(meta,(1700000000+n,)*2)
+  return folder
+ old,new,second=snapshot(1,a),snapshot(2,a),snapshot(3,b)
+ out=clean('all','--non-interactive',code=1)
+ assert 'Delete backup:' in out and 'Delete cache:' in out and 'KiB' in out
+ assert all(x.exists() for x in (old,new,second,low,high,preview,other))
+ clean('all','--machine','moi','--keep-latest','--yes')
+ assert not low.exists() and not old.exists()
+ assert all(x.exists() for x in (new,second,high,preview,other))
+ clean('cache','--machine','da','--yes')
+ assert not other.exists() and high.exists() and new.exists()
+ (high/'unrelated').touch()
+ clean('all','--yes')
+ assert (high/'unrelated').exists() and not (high/'release.json').exists()
+ assert not any(x.exists() for x in (new,second,preview))
+ assert 'No matching' in clean('all')
  # RC follows newer RCs while stable is older; explicit RC suppresses promotion.
  c=root/'channel promotion';c.mkdir();rc4=release('4.0.0','rc');pages([rc4]);package(rc4)
  run('add','--yes','--project',posix_path(c),'--machine','machine-of-ideas','--channel','rc')
