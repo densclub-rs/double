@@ -128,7 +128,7 @@ export function build(root, quartz, url, scheme = "warm") {
     if (plugin.source === "@quartz-community/footer") {
       plugin.options.links = {
         GitHub: "https://github.com/densclub-rs/double",
-        "Telegram @densklubchat": "https://t.me/densklubchat",
+        Telegram: "https://t.me/densklubchat",
       }
     }
     if (plugin.source === "@quartz-community/graph") {
