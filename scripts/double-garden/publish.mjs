@@ -75,7 +75,9 @@ export function build(root, quartz, url) {
     let html = readFileSync(path, "utf8")
     if (url.protocol === "http:") html = html.replaceAll(`https://${prefix}`, `http://${prefix}`)
     if (file.endsWith(".html")) {
-      if (file !== "404.html") {
+      // Quartz may emit auxiliary HTML documents without a Graph component.
+      // Indexed content pages are checked for Graph View by the garden checker.
+      if (file !== "404.html" && html.includes('class="global-graph-container"')) {
         html = setGraphDepth(html, "global-graph-container", file === "index.html" ? -1 : 1)
       }
       if (file === "index.html") html = expandHomeGraph(html)
