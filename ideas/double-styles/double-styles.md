@@ -257,10 +257,10 @@ Working contracts now describe style selection, loading, and Double Agent assist
 
 Concept artifact: [Double Styles: Concepts](./double-styles-concepts.md)
 
-| Concept | Summary |
-| --- | --- |
-| [Style](./double-styles-concepts.md#Style) | Reusable behavioral recommendations separate from role and mode obligations. |
-| [Style Selection](./double-styles-concepts.md#Style%20Selection) | Resolve one style for an active plan or the applicable rule scope. |
+| Concept                                                          | Summary                                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Style](./double-styles-concepts.md#Style)                       | Reusable behavioral recommendations separate from role and mode obligations. |
+| [Style Selection](./double-styles-concepts.md#Style%20Selection) | Resolve one style for an active plan or the applicable rule scope.           |
 
 ### 13.2 Principles
 
