@@ -40,12 +40,13 @@ A clean checkout passed the prefix check, and a disposable copy missing a refere
 
 ## 5. Target State
 
-GitHub Actions builds the garden on pushes to main, checks the exact revision and deploys the checked artifact. The deployment record identifies the commit, workflow run and public URL.
+GitHub Actions builds the garden on pushes to `main` using the `warm` palette, checks the exact revision and deploys the checked artifact. A manual workflow dispatch can select `warm` or the earlier `cool` palette. The deployment record identifies the commit, workflow run, selected palette and public URL.
 
 ## 6. Success Criteria
 
 - Readers can open the [plugin selection](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection) in the plugin maintenance goal and see the entries and user assessments recorded in the deployed main commit.
 - The live inventory matches the local build of the same main commit. Drafts and excluded documents stay outside the pages, search and graph.
+- The automatic push deployment uses `warm`; an authorized manual dispatch can publish either supported palette. The deployed palette matches the selected workflow input.
 - All published pages, media, internal links and fragments resolve under the deployed base path. The graph opens its document nodes, and external links preserve their URLs.
 - A published edit is visible at the live address. Failed checks prevent deployment, and an older run cannot overwrite a newer publication.
 
@@ -71,4 +72,4 @@ The [Double in Obsidian plan](../plan.md) delegates GitHub Pages publication to 
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| actions | 2 | [Publish and verify the Double garden on GitHub Pages](./plan.md) |
+| actions | 3 | [Publish and verify the Double garden on GitHub Pages](./plan.md) |

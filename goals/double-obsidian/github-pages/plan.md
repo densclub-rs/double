@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: github-pages
 branch: actions
-plan-revision: 2
+plan-revision: 3
 derived-from:
   - ./github-pages.md
   - ../path-options.md
@@ -29,7 +29,7 @@ Enter from [S02.3](../plan.md#S02.3:%20Publish%20on%20GitHub%20Pages) with a sel
 
 ### Target State
 
-Each push to `main` builds the exact pushed commit, verifies the static output under the project prefix and deploys that same output to [Double on Pages](https://densclub-rs.github.io/double/). The home page inline Graph View shows the full global graph; subsection pages use a depth of two.
+Each push to `main` builds the exact pushed commit with the `warm` palette, verifies the static output under the project prefix and deploys that same output to [Double on Pages](https://densclub-rs.github.io/double/). A manual workflow dispatch can select either `warm` or the previous `cool` palette. The home page inline Graph View shows the full graph; subsection pages use depth 1.
 
 ### Success Criteria
 
@@ -84,7 +84,7 @@ Require S01 evidence, reviewed changes and permission to enable Pages and push. 
 
 ### Actions
 
-Create `.github/workflows/pages.yml` with a `push` trigger limited to `main`. Use read-only repository access for the build. Run S03 checks before `actions/upload-pages-artifact`. Make deployment depend on a successful build, use the `github-pages` environment and grant `pages: write` and `id-token: write` only to the deployment job. Use `actions/deploy-pages` and expose its `page_url`. Serialize deployments in one concurrency group and recheck the branch head inside the group before deploying. Skip superseded commits, including old reruns.
+Create `.github/workflows/pages.yml` with a `push` trigger limited to `main` and a `workflow_dispatch` choice input for `warm` or `cool`. Automatic pushes use `warm`; manual dispatch uses the selected scheme, defaulting to `warm`. Use read-only repository access for the build. Run S03 checks before `actions/upload-pages-artifact`. Make deployment depend on a successful build, use the `github-pages` environment and grant `pages: write` and `id-token: write` only to the deployment job. Use `actions/deploy-pages` and expose its `page_url`. Serialize deployments in one concurrency group and recheck the branch head inside the group before deploying. Skip superseded commits, including old reruns.
 
 Validate workflow syntax, dependencies, failure handling and stale-run behavior before pushing. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions** if not already configured. Confirm `gh api repos/densclub-rs/double/pages --jq .build_type` returns `workflow`. Push only the approved changes, including a visible documentation update that can be verified on the live site.
 
@@ -108,7 +108,7 @@ Require `refs/heads/main` and a clean Actions checkout with `git rev-parse HEAD`
 
 ### Actions
 
-Repeat the S01 production build and positive checks on this SHA. Retain the verified inventory and resolved toolchain details as run evidence outside the site. Upload only `.quartz-public/site/`. Deploy the artifact from this run without rebuilding. Check `gh run view <run-id> --json headSha,conclusion,jobs,url` and the Pages deployment record.
+Repeat the S01 production build and positive checks on this SHA using the run's selected palette (`warm` on pushes). Retain the selected scheme, verified inventory and resolved toolchain details as run evidence outside the site. Upload only `.quartz-public/site/`. Deploy the artifact from this run without rebuilding. Check `gh run view <run-id> --json headSha,conclusion,jobs,url` and the Pages deployment record.
 
 ### Output Conditions
 
@@ -132,7 +132,7 @@ Use the deployed URL, commit and checked build inventory from S03. Confirm the d
 
 Run `node scripts/double-garden/cli.mjs check --base-url https://densclub-rs.github.io/double/` from the matching build workspace. Compare the live content index and media with the checked artifact. Inspect draft exclusion by source identity; a folder listing at a former document URL is not the draft. Check that the approved edit is visible.
 
-In a browser open the home page and confirm the inline graph uses the full global depth. Open a subsection and confirm its inline graph shows two link levels. Follow the [plugin selection example](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection), compare entries and owner assessments with the selected commit, search for a published note and open a node from Graph View. Check local media and preserved external destinations.
+In a browser open the home page and confirm the selected palette and full graph. Open a subsection and confirm its inline and expanded graphs use depth 1 and the current page node is amber. Follow the [plugin selection example](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection), compare entries and owner assessments with the selected commit, search for a published note and open a node from Graph View. Check local media and preserved external destinations.
 
 ### Output Conditions
 

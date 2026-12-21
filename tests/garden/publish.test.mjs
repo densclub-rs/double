@@ -1,6 +1,17 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { expandHomeGraph, setGraphDepth } from "../../scripts/double-garden/publish.mjs"
+import { applyColorScheme, colorSchemes, expandHomeGraph, setGraphDepth } from "../../scripts/double-garden/publish.mjs"
+
+test("selects named palettes for both light and dark mode and rejects unknown names", () => {
+  const colors = { lightMode: {}, darkMode: {} }
+  applyColorScheme(colors, "warm")
+  assert.deepEqual(colors.lightMode, colorSchemes.warm.lightMode)
+  assert.deepEqual(colors.darkMode, colorSchemes.warm.darkMode)
+  applyColorScheme(colors, "cool")
+  assert.deepEqual(colors.lightMode, colorSchemes.cool.lightMode)
+  assert.deepEqual(colors.darkMode, colorSchemes.cool.darkMode)
+  assert.throws(() => applyColorScheme(colors, "unknown"), /choose warm or cool/)
+})
 
 test("keeps the homepage inline graph unlimited", () => {
   const html = `<div class="graph-container" data-cfg="{&quot;depth&quot;:2,&quot;drag&quot;:true}"></div>

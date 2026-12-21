@@ -8,6 +8,40 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, wr
 const stat = file => lstatSync(file, { throwIfNoEntry: false })
 const marker = "Double garden output\n"
 
+export const colorSchemes = {
+  cool: {
+    lightMode: {
+      light: "#ffffff", lightgray: "#e2e8ed", gray: "#718096", darkgray: "#425066",
+      dark: "#172738", secondary: "#12776e", tertiary: "#188e82", highlight: "#e8f6f3",
+      textHighlight: "#fff23688",
+    },
+    darkMode: {
+      light: "#161618", lightgray: "#393639", gray: "#7f7f7f", darkgray: "#d4d4d4",
+      dark: "#ebebec", secondary: "#7b97aa", tertiary: "#84a59d",
+      highlight: "rgba(143, 159, 169, 0.15)", textHighlight: "#b3aa0288",
+    },
+  },
+  warm: {
+    lightMode: {
+      light: "#fffaf4", lightgray: "#eee2d6", gray: "#88796f", darkgray: "#594d45",
+      dark: "#2d2521", secondary: "#a85745", tertiary: "#c07a4d", highlight: "#f5e9dd",
+      textHighlight: "#f1d78c88",
+    },
+    darkMode: {
+      light: "#211c19", lightgray: "#403831", gray: "#aa9b90", darkgray: "#e1d6cd",
+      dark: "#f6eee7", secondary: "#e39b7c", tertiary: "#d7a16e", highlight: "#49372d",
+      textHighlight: "#d7a16e66",
+    },
+  },
+}
+
+export function applyColorScheme(colors, name = "warm") {
+  const scheme = colorSchemes[name]
+  if (!scheme) throw new Error(`Unknown color scheme "${name}"; choose warm or cool`)
+  Object.assign(colors.lightMode, scheme.lightMode)
+  Object.assign(colors.darkMode, scheme.darkMode)
+}
+
 export function expandHomeGraph(html) {
   return setGraphDepth(html, "graph-container", -1)
 }
@@ -21,7 +55,7 @@ export function setGraphDepth(html, className, depth) {
   return html.slice(0, graph.index) + graph[1] + encoded + graph[3] + html.slice(graph.index + graph[0].length)
 }
 
-export function build(root, quartz, url) {
+export function build(root, quartz, url, scheme = "warm") {
   const output = join(root, ".quartz-public")
   const owner = join(output, ".owner")
   if (stat(output) && (!stat(output).isDirectory() || !stat(owner)?.isFile() || readFileSync(owner, "utf8") !== marker)) {
@@ -37,10 +71,7 @@ export function build(root, quartz, url) {
   for (const type of ["folder", "tag", "404"]) delete settings.layout.byPageType[type].positions.right
   const theme = settings.configuration.theme
   theme.typography.header = theme.typography.body = "Inter"
-  Object.assign(theme.colors.lightMode, {
-    light: "#ffffff", lightgray: "#e2e8ed", gray: "#718096", darkgray: "#425066",
-    dark: "#172738", secondary: "#12776e", tertiary: "#188e82", highlight: "#e8f6f3",
-  })
+  applyColorScheme(theme.colors, scheme)
   Object.assign(settings.configuration, {
     pageTitle: "Double",
     baseUrl: url.host + url.pathname.replace(/\/$/, ""),

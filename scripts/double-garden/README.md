@@ -31,6 +31,12 @@ the run before replacing the previous tree. Do not serve a failed build.
 `/readme`. Quartz renders folder navigation and the interactive graph. The
 responsive theme lives in `scripts/double-garden/garden.css`.
 
+Choose a palette with `--scheme warm` or `--scheme cool` on `preview` and
+`build`. The default is `warm`. `warm` is the current ivory-and-terracotta
+palette; `cool` restores the earlier white-and-teal palette. The same choice
+sets both light and dark mode. The Pages workflow uses `warm` for automatic
+pushes and offers both palettes for a manual publication.
+
 Both `preview` and `build` run setup and staging first. The static files are in
 `.quartz-public/site/`. Only this directory is served. Quartz scans a disposable
 Git boundary in staging to avoid inheriting the checkout's staging exclusion.
