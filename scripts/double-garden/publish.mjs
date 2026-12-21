@@ -36,6 +36,9 @@ export function build(root, quartz, url) {
     links: { markdownLinkResolution: "relative" },
   })
   for (const plugin of settings.plugins) {
+    if (plugin.source === "@quartz-community/footer") {
+      plugin.options.links.GitHub = "https://github.com/densclub-rs/double"
+    }
     if (plugin.source === "@quartz-community/graph") {
       plugin.options = { localGraph: { depth: 2, fontSize: 0.75, linkDistance: 42, scale: 0.9 } }
     }
