@@ -49,7 +49,7 @@ Each subgoal selected by the goal owner reaches its target state.
 - Every eligible document appears in the local publication. Drafts are absent from the generated pages and graph.
 - In the locally served garden, every internal link between published documents opens the intended page and, where specified, the intended heading or anchor. Navigation exposes no dead links to documents excluded by status.
 - Links to documents outside the garden open their ordinary external URLs. Those documents stay outside the published collection and its graph.
-- Obsidian and the published graph use the Double node palette: concepts and principles have distinct blue hues close to the goal color, while other artifact types retain their assigned colors. The graph reflects links across the whole published collection, and selecting a document opens its published page.
+- Obsidian and the published graph use the Double node palette: concepts and principles have distinct blue hues close to the goal color, knowledge nodes are leaf green, and other artifact types retain their assigned colors. The graph reflects links across the whole published collection, and selecting a document opens its published page.
 - A contributor can inspect an edit in a local build before it reaches `main`.
 
 ## 7. Constraints
@@ -76,4 +76,4 @@ The [path options](./path-options.md) compare two ways to publish the garden.
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| staging | 32 | [Work with Double in Obsidian](./plan.md) |
+| staging | 33 | [Work with Double in Obsidian](./plan.md) |
