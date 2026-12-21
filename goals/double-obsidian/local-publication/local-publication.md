@@ -36,7 +36,7 @@ An edit can look correct in Obsidian while its rendered link, image or graph con
 
 On 2026-12-21 the owner accepted the local preview at `http://127.0.0.1:8080/`. The [garden CLI](../../../scripts/double-garden/README.md) implements the [shared publication path](../path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory). Each build resolves the latest stable Quartz release. The macOS arm64 check used Node.js 26.15.0 and npm 11.21.3.
 
-The accepted Graph View configuration shows the full graph on `Double.md`; the inline and expanded graphs on other pages use depth 1. The current-page node uses amber `#d97706`, scoped to Graph View. Two publication palettes are available: `cool` preserves the earlier white-and-teal appearance; `warm` uses an ivory background and terracotta accents and is the default. The latest inventory check found 75 documents, 6 navigation entries, 271 graph edges, 2,852 fragments, 173 external links and 7 media files with no discrepancies. Chromium verified the current-page highlight, plugin selection, search and global-graph navigation. A disposable build under `/double/` showed two successive uncommitted edits and removed the draft from the content index. Its former URL served a folder listing without the draft text.
+The accepted Graph View configuration shows the full graph on `Double.md`; the inline and expanded graphs on other pages use depth 1. The current-page node uses amber `#d97706`, scoped to Graph View; the `Double.md` root remains gold. Node categories mirror the Obsidian palette, including separate blue hues for concept and principle artifacts. Two publication palettes are available: `cool` preserves the earlier white-and-teal appearance; `warm` uses an ivory background and terracotta accents and is the default. The latest inventory check found 75 documents, 6 navigation entries, 271 graph edges, 2,853 fragments, 173 external links and 7 media files with no discrepancies. Chromium verified the current-page highlight, plugin selection, search and global-graph navigation. A disposable build under `/double/` showed two successive uncommitted edits and removed the draft from the content index. Its former URL served a folder listing without the draft text.
 
 ## 5. Target State
 
@@ -72,4 +72,4 @@ The owner selects local publication at [S02.2](../plan.md#S02.2:%20Publish%20Loc
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| quartz | 6 | [Build and verify the local garden](./plan.md) |
+| quartz | 7 | [Build and verify the local garden](./plan.md) |

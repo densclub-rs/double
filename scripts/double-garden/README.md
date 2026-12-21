@@ -30,6 +30,8 @@ the run before replacing the previous tree. Do not serve a failed build.
 `Double.md` is the home article (`index.md` in staging). `README.md` stays at
 `/readme`. Quartz renders folder navigation and the interactive graph. The
 responsive theme lives in `scripts/double-garden/garden.css`.
+Graph nodes use the Obsidian path/`kind` palette: concepts and principles are
+separate blue shades, while the current page remains amber and `Double.md` gold.
 
 Choose a palette with `--scheme warm` or `--scheme cool` on `preview` and
 `build`. The default is `warm`. `warm` is the current ivory-and-terracotta

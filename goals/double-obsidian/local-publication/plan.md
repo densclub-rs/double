@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: local-publication
 branch: quartz
-plan-revision: 6
+plan-revision: 7
 derived-from:
   - ./local-publication.md
   - ../path-options.md
@@ -33,7 +33,9 @@ A contributor runs `node scripts/double-garden/cli.mjs preview` and opens `http:
 
 ### Graph and color schemes
 
-The `cool` scheme preserves the earlier white-and-teal appearance (`light: #ffffff`, `secondary: #12776e`, `tertiary: #188e82`). The `warm` scheme is the current default, with an ivory background (`#fffaf4`), terracotta links (`#a85745`) and a clay accent (`#c07a4d`). Both schemes define coordinated light and dark palettes; their full token maps are maintained in [`colorSchemes`](../../../scripts/double-garden/publish.mjs). Selecting a scheme changes only the site palette, not graph depth or the amber current-page node.
+The `cool` scheme preserves the earlier white-and-teal appearance (`light: #ffffff`, `secondary: #12776e`, `tertiary: #188e82`). The `warm` scheme is the current default, with an ivory background (`#fffaf4`), terracotta links (`#a85745`) and a clay accent (`#c07a4d`). Both schemes define coordinated light and dark palettes; their full token maps are maintained in [`colorSchemes`](../../../scripts/double-garden/publish.mjs). Selecting a scheme changes only the site palette, not graph depth, node categories or the amber current-page node.
+
+Graph node categories mirror the Obsidian groups in [S01.3](../plan.md#S01.3:%20Filter%20and%20Color%20the%20Graph): `Double.md` is gold; goal artifacts blue and goal support muted blue; idea artifacts violet; concept artifacts blue (`#5B91CC`); principle artifacts light blue (`#8CB6DA`); other idea support lavender; knowledge sage; people terracotta. The focused current page remains amber, except `Double.md`, which keeps its gold root color.
 
 ### Success Criteria
 
@@ -112,7 +114,7 @@ Require S02 and an available loopback port. Use `http://127.0.0.1:8080/` by defa
 
 ### Actions
 
-Implement `node scripts/double-garden/cli.mjs build --base-url http://127.0.0.1:8080/` to stage and render into a clean, ignored `.quartz-public/`. Configure Quartz search and a visible, interactive Graph View on every page with a global graph control. On the `Double.md` home page, show the full graph (`depth: -1`). On other pages, limit both the inline graph and the expanded graph to one link level (`depth: 1`). Highlight the node for the current page in amber (`#d97706`), scoped to Graph View so the rest of the site palette is unchanged. Support `--scheme warm|cool` on both `preview` and `build`, defaulting to `warm`, with the two palettes defined above. Use a light, modern layout with readable typography, restrained colors and generous spacing. Keep the graph beside the article on wide screens and above it on narrow screens. Derive links and asset paths from the supplied URL, including its path prefix. Implement `preview` using that build and serve only its output on `127.0.0.1`. Print the URL. Stop with Ctrl+C and rerun `preview` after a saved edit.
+Implement `node scripts/double-garden/cli.mjs build --base-url http://127.0.0.1:8080/` to stage and render into a clean, ignored `.quartz-public/`. Configure Quartz search and a visible, interactive Graph View on every page with a global graph control. On the `Double.md` home page, show the full graph (`depth: -1`). On other pages, limit both the inline graph and the expanded graph to one link level (`depth: 1`). Color graph nodes by the Double groups defined above, using frontmatter `kind` and root path; highlight the current page in amber (`#d97706`), except the gold `Double.md` root. Support `--scheme warm|cool` on both `preview` and `build`, defaulting to `warm`, with the two palettes defined above. Use a light, modern layout with readable typography, restrained colors and generous spacing. Keep the graph beside the article on wide screens and above it on narrow screens. Derive links and asset paths from the supplied URL, including its path prefix. Implement `preview` using that build and serve only its output on `127.0.0.1`. Print the URL. Stop with Ctrl+C and rerun `preview` after a saved edit.
 
 ### Output Conditions
 
@@ -136,7 +138,7 @@ Use the running preview and its source revision plus working-tree edits. Use a d
 
 Implement `node scripts/double-garden/cli.mjs check --base-url http://127.0.0.1:8080/`. Crawl from home, compare reachable source routes, search entries and graph nodes with the independent eligible set, and check graph edges against resolved document links. Check each local destination, fragment and media response, including under the test prefix. Compare external destinations without requiring remote access.
 
-Check the home article and Graph View on desktop and mobile, and check graph presence on every page. Confirm that the home graph is unlimited, subsection graphs use depth one, and the current page's node is amber. In a browser follow the [plugin selection example](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection), inspect its heading and open a note from the global graph. In the copy, add a unique text marker to that note without committing. Rebuild and reload, correct the marker and repeat. Change its status to `draft`, rebuild again and check the old route, search and graph. Restore the fixture or discard it.
+Check the home article and Graph View on desktop and mobile, and check graph presence on every page. Confirm that the home graph is unlimited, subsection graphs use depth one, node colors match their frontmatter/path categories, and the current page's node is amber (gold for the root). In a browser follow the [plugin selection example](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection), inspect its heading and open a note from the global graph. In the copy, add a unique text marker to that note without committing. Rebuild and reload, correct the marker and repeat. Change its status to `draft`, rebuild again and check the old route, search and graph. Restore the fixture or discard it.
 
 ### Output Conditions
 

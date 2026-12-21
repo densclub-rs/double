@@ -72,4 +72,4 @@ The [Double in Obsidian plan](../plan.md) delegates GitHub Pages publication to 
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| actions | 3 | [Publish and verify the Double garden on GitHub Pages](./plan.md) |
+| actions | 4 | [Publish and verify the Double garden on GitHub Pages](./plan.md) |

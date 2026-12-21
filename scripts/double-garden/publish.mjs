@@ -42,6 +42,51 @@ export function applyColorScheme(colors, name = "warm") {
   Object.assign(colors.darkMode, scheme.darkMode)
 }
 
+export function graphCategory(filePath, kind) {
+  if (typeof filePath !== "string") return
+  const file = filePath === "index.md" ? "Double.md" : filePath
+  if (file === "Double.md") return "double"
+  if (file.startsWith("goals/")) return kind === "goal-artifact" ? "goal" : "goalSupport"
+  if (file.startsWith("ideas/")) {
+    if (kind === "idea-artifact") return "idea"
+    if (kind === "concept-artifact") return "concept"
+    if (kind === "principle-artifact") return "principle"
+    return "ideaSupport"
+  }
+  if (file.startsWith("knowledge/")) return "knowledge"
+  if (file.startsWith("people/")) return "people"
+}
+
+function replaceUnique(source, search, replacement, label) {
+  const first = source.indexOf(search)
+  if (first < 0 || source.indexOf(search, first + search.length) >= 0) {
+    throw new Error(`Unexpected Quartz Graph script: ${label}`)
+  }
+  return source.slice(0, first) + replacement + source.slice(first + search.length)
+}
+
+export function patchGraphScript(source) {
+  const colors = 'var r={node:"color-fill",focused:"color-fill-focused",tag:"color-fill-tag",line:"color-line",lineHighlight:"color-line-highlight",text:"color-text"}'
+  const categorizedColors = 'var r={node:"color-fill",focused:"color-fill-focused",tag:"color-fill-tag",line:"color-line",lineHighlight:"color-line-highlight",text:"color-text",double:"color-fill-double",goal:"color-fill-goal",goalSupport:"color-fill-goal-support",idea:"color-fill-idea",concept:"color-fill-concept",principle:"color-fill-principle",ideaSupport:"color-fill-idea-support",knowledge:"color-fill-knowledge",people:"color-fill-people"}'
+  const currentNode = 'function ct(D){var _=D.id===g;return _?it:D.id.startsWith("tags/")?at:G.has(D.id)?st:ot}'
+  const categorizedNode = 'function ct(D){var C=nu.get(D.id),_=D.id===g;return _?(C?.gardenGraphCategory==="double"?rt.double:it):D.id.startsWith("tags/")?at:G.has(D.id)?st:C?.gardenGraphCategory&&rt[C.gardenGraphCategory]?rt[C.gardenGraphCategory]:ot}'
+  return replaceUnique(replaceUnique(source, colors, categorizedColors, "color map"), currentNode, categorizedNode, "node color selector")
+}
+
+export function addGraphCategories(index, contentRoot, yaml) {
+  for (const item of Object.values(index)) {
+    const file = item.filePath
+    if (typeof file !== "string") continue
+    const path = join(contentRoot, file)
+    const content = stat(path)?.isFile() ? readFileSync(path, "utf8") : ""
+    const header = /^---\r?\n([\s\S]*?)^---[ \t]*\r?$/m.exec(content)
+    const kind = header ? yaml.parse(header[1])?.kind : undefined
+    const category = graphCategory(file, kind)
+    if (category) item.gardenGraphCategory = category
+  }
+  return index
+}
+
 export function expandHomeGraph(html) {
   return setGraphDepth(html, "graph-container", -1)
 }
@@ -98,6 +143,19 @@ export function build(root, quartz, url, scheme = "warm") {
   for (const file of ["index.html", "static/contentIndex.json"]) {
     if (!stat(join(site, file))?.isFile()) throw new Error(`Missing Quartz output: ${file}`)
   }
+  const indexPath = join(site, "static/contentIndex.json")
+  const index = addGraphCategories(JSON.parse(readFileSync(indexPath, "utf8")), join(staging, "content"), yaml)
+  writeFileSync(indexPath, JSON.stringify(index))
+  let graphScripts = 0
+  for (const file of readdirSync(site, { recursive: true })) {
+    if (!file.endsWith(".js")) continue
+    const path = join(site, file)
+    const script = readFileSync(path, "utf8")
+    if (!script.includes('var r={node:"color-fill",focused:"color-fill-focused"')) continue
+    writeFileSync(path, patchGraphScript(script))
+    graphScripts++
+  }
+  if (graphScripts !== 1) throw new Error(`Expected one Quartz Graph script; found ${graphScripts}`)
   const css = readFileSync(fileURLToPath(new URL("./garden.css", import.meta.url)), "utf8")
   const prefix = settings.configuration.baseUrl + "/"
   for (const file of readdirSync(site, { recursive: true })) {

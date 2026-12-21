@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-obsidian
 branch: staging
-plan-revision: 31
+plan-revision: 32
 derived-from:
   - ./double-obsidian.md
   - ./path-options.md#staging
@@ -166,14 +166,14 @@ Use node color to distinguish primary goals and ideas from their supporting docu
 - The baseline global graph filter for Double is `-path:/^(tests|scripts|[.]dist|_media)\//`. It excludes the four root directories and their descendants. Manual searches are temporary; do not copy them into this baseline. For another vault, agree on its root exclusions separately.
 - When the owner asks to restore the baseline filter, set only the global Graph view's search field to the query above. Preserve the palette, unrelated graph settings and plugin filters. Re-read `search` from `.obsidian/graph.json` and compare its decoded value with the query.
 - Highlight the root Double.md node in bright gold (`#FFD21F`) with the exact path filter `path:/^Double[.]md$/`.
-- Within goals/, use azure (`#349EF5`) for goal-artifact and muted blue (`#6689B0`) for plans and other supporting files. Within ideas/, use violet (`#B27BEA`) for idea-artifact and lavender (`#9981B1`) for principles, concepts and other supporting files. Keep sage for knowledge/ (`#729B85`) and terracotta for people/ (`#BF856E`).
+- Within goals/, use azure (`#349EF5`) for goal-artifact and muted blue (`#6689B0`) for plans and other supporting files. Within ideas/, use violet (`#B27BEA`) for idea-artifact, blue (`#5B91CC`) for concept-artifact, and light blue (`#8CB6DA`) for principle-artifact. Keep lavender (`#9981B1`) for other supporting idea files, sage for knowledge/ (`#729B85`), and terracotta for people/ (`#BF856E`).
 - Apply the chosen colors to groups filtered by path and kind in Graph view. Preserve unrelated groups, their order, and other graph settings.
 
 #### Output Conditions
 
 ##### S01.3-O01: Distinguishable groups
 
-Check `graph: true` in `.obsidian/core-plugins.json`. In `.obsidian/graph.json`, compare `search` with the agreed filter and match the required color groups by query and color, preserving their relative priority. Additional groups are allowed. This is the Double profile; adapt the paths, kinds and colors to the target vault.
+Check `graph: true` in `.obsidian/core-plugins.json`. In `.obsidian/graph.json`, compare `search` with the agreed filter and match the required color groups by query and color, preserving their relative priority. Concepts and principles must have distinct blue colors near the goal azure. Additional groups are allowed. This is the Double profile; adapt the paths, kinds and colors to the target vault.
 
 ```json
 {
@@ -194,7 +194,21 @@ Check `graph: true` in `.obsidian/core-plugins.json`. In `.obsidian/graph.json`,
       }
     },
     {
-      "query": "path:\"ideas/\" -[kind:idea-artifact]",
+      "query": "path:\"ideas/\" [kind:concept-artifact]",
+      "color": {
+        "a": 1,
+        "rgb": 6001100
+      }
+    },
+    {
+      "query": "path:\"ideas/\" [kind:principle-artifact]",
+      "color": {
+        "a": 1,
+        "rgb": 9221850
+      }
+    },
+    {
+      "query": "path:\"ideas/\" -[kind:idea-artifact] -[kind:concept-artifact] -[kind:principle-artifact]",
       "color": {
         "a": 1,
         "rgb": 10060209
