@@ -9,10 +9,14 @@ const stat = file => lstatSync(file, { throwIfNoEntry: false })
 const marker = "Double garden output\n"
 
 export function expandHomeGraph(html) {
-  const graph = /(<div class="graph-container"[^>]*\bdata-cfg=")([^"]*)(")/.exec(html)
-  if (!graph) throw new Error("Missing homepage Graph View configuration")
+  return setGraphDepth(html, "graph-container", -1)
+}
+
+export function setGraphDepth(html, className, depth) {
+  const graph = new RegExp(`(<div class="${className}"[^>]*\\bdata-cfg=")([^"]*)(")`).exec(html)
+  if (!graph) throw new Error(`Missing ${className} Graph View configuration`)
   const config = JSON.parse(graph[2].replaceAll("&quot;", '"').replaceAll("&amp;", "&"))
-  config.depth = -1
+  config.depth = depth
   const encoded = JSON.stringify(config).replaceAll('"', "&quot;")
   return html.slice(0, graph.index) + graph[1] + encoded + graph[3] + html.slice(graph.index + graph[0].length)
 }
@@ -49,7 +53,7 @@ export function build(root, quartz, url) {
       plugin.options.links = { GitHub: "https://github.com/densclub-rs/double" }
     }
     if (plugin.source === "@quartz-community/graph") {
-      plugin.options = { localGraph: { depth: 2, fontSize: 0.75, linkDistance: 42, scale: 0.9 } }
+      plugin.options = { localGraph: { depth: 1, fontSize: 0.75, linkDistance: 42, scale: 0.9 } }
     }
     if (plugin.source === "@quartz-community/created-modified-date") plugin.options.priority = ["frontmatter", "filesystem"]
     if (["@quartz-community/graph", "@quartz-community/search"].includes(plugin.source)) plugin.enabled = true
@@ -71,6 +75,9 @@ export function build(root, quartz, url) {
     let html = readFileSync(path, "utf8")
     if (url.protocol === "http:") html = html.replaceAll(`https://${prefix}`, `http://${prefix}`)
     if (file.endsWith(".html")) {
+      if (file !== "404.html") {
+        html = setGraphDepth(html, "global-graph-container", file === "index.html" ? -1 : 1)
+      }
       if (file === "index.html") html = expandHomeGraph(html)
       html = html.replace("</head>", `<style>${css}</style></head>`)
       if (file === "index.html") {
