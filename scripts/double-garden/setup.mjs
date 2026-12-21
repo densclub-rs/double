@@ -9,7 +9,10 @@ const run = (cwd, command, ...args) =>
   execFileSync(command, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim()
 
 async function latest() {
+  const headers = { Accept: "application/vnd.github+json" }
+  if (process.env.GH_TOKEN) headers.Authorization = `Bearer ${process.env.GH_TOKEN}`
   const response = await fetch("https://api.github.com/repos/jackyzha0/quartz/releases/latest", {
+    headers,
     signal: AbortSignal.timeout(30000),
   })
   if (!response.ok) throw new Error(`Quartz release lookup failed: HTTP ${response.status}`)
