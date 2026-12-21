@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { createRequire } from "node:module"
 import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs"
 import { join, posix } from "node:path"
+import { graphCategory } from "./publish.mjs"
 
 const read = path => readFileSync(path, "utf8")
 const route = slug => slug.replace(/(^|\/)index$/, "$1")
@@ -54,6 +55,11 @@ export async function check(root, base) {
   const nodes = new Map(Object.entries(index).map(([slug, item]) => [route(slug), item]))
   const nav = new Set()
   for (const [path, item] of nodes) {
+    const sourcePath = item.filePath === "index.md" ? "Double.md" : item.filePath
+    const sourceText = sources.get(sourcePath)
+    const header = sourceText && /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(sourceText)
+    const kind = header ? yaml.parse(header[1])?.kind : undefined
+    expect(item.gardenGraphCategory === graphCategory(sourcePath, kind), `Wrong graph category: ${sourcePath}`)
     if (sources.has(item.filePath)) {
       expect(routes.get(item.filePath) === path, `Wrong indexed route: ${item.filePath}`)
     } else if (map.indexes.includes(item.filePath) || (item.filePath.endsWith("/index.md") &&

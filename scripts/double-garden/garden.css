@@ -39,6 +39,15 @@ article blockquote { border-left: 2px solid var(--tertiary); padding: 0 1rem; ma
 .graph .graph-outer { border-radius: 16px; border: 1px solid var(--line); background: radial-gradient(var(--line) .8px, transparent .9px) center / 16px 16px var(--wash); }
 .graph .graph-outer .graph-container { height: 255px; }
 .graph .graph-view.color-fill-focused { color: #d97706; }
+.graph .graph-view.color-fill-double { color: #FFD21F; }
+.graph .graph-view.color-fill-goal { color: #349EF5; }
+.graph .graph-view.color-fill-goal-support { color: #6689B0; }
+.graph .graph-view.color-fill-idea { color: #B27BEA; }
+.graph .graph-view.color-fill-concept { color: #5B91CC; }
+.graph .graph-view.color-fill-principle { color: #8CB6DA; }
+.graph .graph-view.color-fill-idea-support { color: #9981B1; }
+.graph .graph-view.color-fill-knowledge { color: #729B85; }
+.graph .graph-view.color-fill-people { color: #BF856E; }
 .sidebar .toc, .sidebar .backlinks { font-size: .88rem; }
 @media (min-width: 801px) {
   #quartz-body {
