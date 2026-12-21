@@ -76,4 +76,4 @@ The [path options](./path-options.md) compare two ways to publish the garden.
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| staging | 30 | [Work with Double in Obsidian](./plan.md) |
+| staging | 31 | [Work with Double in Obsidian](./plan.md) |

@@ -34,7 +34,7 @@ Readers need a public address for the documentation. A separate publication goal
 
 ## 4. Current State
 
-The [shared publication path](../path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory) describes the reusable build and checks. Hosted realization can start once these checks pass on the selected main revision and the repository has access to deploy to Pages.
+On 2026-12-21, `densclub-rs/double` was public, `main` pointed to [45a24dd](https://github.com/densclub-rs/double/commit/45a24ddd86b2ff890e3323cc14f61666c721c9a7), and the active GitHub account had repository admin access. The repository API reported `has_pages: false`. No Pages deployment workflow was present. The [local garden](../local-publication/local-publication.md) was accepted, including a local `/double/` trial. A clean build of the deployment commit and public behavior remain unverified.
 
 ## 5. Target State
 
@@ -66,4 +66,7 @@ This subgoal owns GitHub Pages deployment and verification. The parent owns Obsi
 ## 11. Goals Artifacts
 
 The [Double in Obsidian plan](../plan.md) delegates GitHub Pages publication to this subgoal at stage S02.3.
-If this subgoal gets a separate plan, retain the parent plan’s `precise-repr-plan` style.
+
+| Branch | Review revision | Plan |
+| --- | --- | --- |
+| actions | 1 | [Publish and verify the Double garden on GitHub Pages](./plan.md) |
