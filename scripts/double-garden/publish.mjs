@@ -8,6 +8,15 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, wr
 const stat = file => lstatSync(file, { throwIfNoEntry: false })
 const marker = "Double garden output\n"
 
+export function expandHomeGraph(html) {
+  const graph = /(<div class="graph-container"[^>]*\bdata-cfg=")([^"]*)(")/.exec(html)
+  if (!graph) throw new Error("Missing homepage Graph View configuration")
+  const config = JSON.parse(graph[2].replaceAll("&quot;", '"').replaceAll("&amp;", "&"))
+  config.depth = -1
+  const encoded = JSON.stringify(config).replaceAll('"', "&quot;")
+  return html.slice(0, graph.index) + graph[1] + encoded + graph[3] + html.slice(graph.index + graph[0].length)
+}
+
 export function build(root, quartz, url) {
   const output = join(root, ".quartz-public")
   const owner = join(output, ".owner")
@@ -62,6 +71,7 @@ export function build(root, quartz, url) {
     let html = readFileSync(path, "utf8")
     if (url.protocol === "http:") html = html.replaceAll(`https://${prefix}`, `http://${prefix}`)
     if (file.endsWith(".html")) {
+      if (file === "index.html") html = expandHomeGraph(html)
       html = html.replace("</head>", `<style>${css}</style></head>`)
       if (file === "index.html") {
         const sections = ["README", "Ideas", "Goals", "Knowledge", "People"]

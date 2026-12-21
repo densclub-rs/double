@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: github-pages
 branch: actions
-plan-revision: 1
+plan-revision: 2
 derived-from:
   - ./github-pages.md
   - ../path-options.md
@@ -29,7 +29,7 @@ Enter from [S02.3](../plan.md#S02.3:%20Publish%20on%20GitHub%20Pages) with a sel
 
 ### Target State
 
-Each push to `main` builds the exact pushed commit, verifies the static output under the project prefix and deploys that same output to [Double on Pages](https://densclub-rs.github.io/double/).
+Each push to `main` builds the exact pushed commit, verifies the static output under the project prefix and deploys that same output to [Double on Pages](https://densclub-rs.github.io/double/). The home page inline Graph View shows the full global graph; subsection pages use a depth of two.
 
 ### Success Criteria
 
@@ -132,7 +132,7 @@ Use the deployed URL, commit and checked build inventory from S03. Confirm the d
 
 Run `node scripts/double-garden/cli.mjs check --base-url https://densclub-rs.github.io/double/` from the matching build workspace. Compare the live content index and media with the checked artifact. Inspect draft exclusion by source identity; a folder listing at a former document URL is not the draft. Check that the approved edit is visible.
 
-In a browser open the home page, follow the [plugin selection example](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection), compare entries and owner assessments with the selected commit, search for a published note and open a node from Graph View. Check local media and preserved external destinations.
+In a browser open the home page and confirm the inline graph uses the full global depth. Open a subsection and confirm its inline graph shows two link levels. Follow the [plugin selection example](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection), compare entries and owner assessments with the selected commit, search for a published note and open a node from Graph View. Check local media and preserved external destinations.
 
 ### Output Conditions
 
