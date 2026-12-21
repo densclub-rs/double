@@ -14,6 +14,9 @@ The project's central aim is an open system for accumulating and exchanging
 knowledge. Double's project knowledge is available free of charge; other
 artifacts may have different access terms. Read the full [project idea](Double.md#Grand%20Idea).
 
+Explore the [Double garden](https://densclub-rs.github.io/double/) to browse
+the documentation, search for a topic or follow connections in Graph View.
+
 ## Screencast
 
 See the installer set up a test project and a Codex agent create an idea, a

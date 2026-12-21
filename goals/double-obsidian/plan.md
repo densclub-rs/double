@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-obsidian
 branch: staging
-plan-revision: 30
+plan-revision: 31
 derived-from:
   - ./double-obsidian.md
   - ./path-options.md#staging
@@ -348,7 +348,7 @@ Publish and verify the documentation from main.
 
 #### Actions
 
-- Follow the [GitHub Pages subgoal](./github-pages/github-pages.md) using the [shared publication path](./path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory) for that revision.
+- Pass the selected main revision and repository access to the [GitHub Pages plan](./github-pages/plan.md) for the [hosted subgoal](./github-pages/github-pages.md). Start at S01 for initial setup or S03 for an ordinary main push after setup. Return S04 evidence here.
 
 #### Output Conditions
 
