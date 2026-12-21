@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-obsidian
 branch: staging
-plan-revision: 28
+plan-revision: 30
 derived-from:
   - ./double-obsidian.md
   - ./path-options.md#staging
@@ -324,7 +324,7 @@ Review documentation changes from the working tree.
 
 #### Actions
 
-- Follow the [local publication subgoal](./local-publication/local-publication.md) using the [shared publication path](./path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory).
+- Follow the [local publication plan](./local-publication/plan.md) for the [local subgoal](./local-publication/local-publication.md). Enter at S01 for every preview to check for the latest stable Quartz release. Return the S04 results here.
 
 #### Output Conditions
 

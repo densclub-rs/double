@@ -34,7 +34,7 @@ Quartz supports a graph backed by its content index. Its documented publication 
 
 Included in the plan. Generate the Quartz input in `.quartz-staging/` at the repository root. Git ignores this directory. Each build starts with a clean directory, preserves repository-relative paths for eligible documents, and copies referenced assets. Resolve directory links to navigable garden indexes. Keep existing external URLs. For a relative link to a repository document outside the publication set, use its GitHub URL in the generated page, preserving the link label and any target fragment. External targets stay outside the generated pages and graph. Contributors continue editing the original files.
 
-This requires a small selection and link-processing tool plus a pinned Quartz environment shared by local preview and CI. A clean rebuild must remove pages that have become drafts. The main cost is maintaining the path mapping, particularly for fragments and directory links. The benefit is an inspectable set of inputs before Quartz builds its index. Both publication substages use this path: [local](./plan.md#S02.2:%20Publish%20Locally) and [GitHub Pages](./plan.md#S02.3:%20Publish%20on%20GitHub%20Pages). Pin the build environment, use a configurable base URL, and compare the rendered pages, links, assets and graph with the eligible source inventory. Rebuild after a status change to check that stale pages disappear.
+This requires a small selection and link-processing tool plus a Quartz environment refreshed to the latest stable release for each build shared by local preview and CI. A clean rebuild must remove pages that have become drafts. The main cost is maintaining the path mapping, particularly for fragments and directory links. The benefit is an inspectable set of inputs before Quartz builds its index. Both publication substages use this path: [local](./plan.md#S02.2:%20Publish%20Locally) and [GitHub Pages](./plan.md#S02.3:%20Publish%20on%20GitHub%20Pages). Report the resolved release for each build, use a configurable base URL, and compare the rendered pages, links, assets and graph with the eligible source inventory. Rebuild after a status change to check that stale pages disappear.
 
 ### 3.2 Filter the repository inside Quartz
 
@@ -47,7 +47,7 @@ This avoids generating Markdown copies. It requires familiarity with Quartz filt
 | Path | Fit | Cost | Risk and uncertainty | Expected value |
 | --- | --- | --- | --- | --- |
 | [Generated directory](#3.1%20Build%20from%20a%20generated%20content%20directory) | High | Moderate | Link rewriting may alter fragments or lose directory routes | The publication inputs can be inspected before rendering |
-| [Quartz filter](#3.2%20Filter%20the%20repository%20inside%20Quartz) | High | Moderate to high | Filter ordering and asset handling need verification against the pinned version | A single source tree feeds the publishing pipeline directly |
+| [Quartz filter](#3.2%20Filter%20the%20repository%20inside%20Quartz) | High | Moderate to high | Filter ordering and asset handling need verification against the current release | A single source tree feeds the publishing pipeline directly |
 
 Both paths need the same end-to-end check. Compare the eligible source inventory with the rendered pages, check every internal destination and fragment under the selected base path, and compare the graph's document nodes and connections with the published collection. Each publication subgoal applies these checks at its own URL.
 
