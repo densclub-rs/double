@@ -3,6 +3,14 @@ name: Publish Double garden
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      scheme:
+        description: Color scheme for this publication
+        required: true
+        type: choice
+        options: [warm, cool]
+        default: warm
 
 permissions: {}
 
@@ -37,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          node scripts/double-garden/cli.mjs build --base-url "$(cat "$RUNNER_TEMP/pages-url")" | tee "$RUNNER_TEMP/garden-build.log"
+          node scripts/double-garden/cli.mjs build --scheme "${{ inputs.scheme || 'warm' }}" --base-url "$(cat "$RUNNER_TEMP/pages-url")" | tee "$RUNNER_TEMP/garden-build.log"
           node scripts/double-garden/verify-pages.mjs
           mkdir "$RUNNER_TEMP/garden-evidence"
           cp .quartz-staging/routes.json .quartz-public/site/static/contentIndex.json "$RUNNER_TEMP/garden-build.log" "$RUNNER_TEMP/garden-evidence/"

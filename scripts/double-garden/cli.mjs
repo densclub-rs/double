@@ -11,11 +11,16 @@ try {
   if (!["setup", "stage", "build", "preview", "check"].includes(command)) {
     throw new Error("Usage: node scripts/double-garden/cli.mjs setup|stage|build|preview|check")
   }
-  const options = ["build", "check"].includes(command) ? { "base-url": { type: "string" } }
-    : command === "preview" ? { port: { type: "string" } } : {}
+  const options = command === "build" ? { "base-url": { type: "string" }, scheme: { type: "string" } }
+    : command === "check" ? { "base-url": { type: "string" } }
+      : command === "preview" ? { port: { type: "string" }, scheme: { type: "string" } } : {}
   const { values } = parseArgs({ args: process.argv.slice(3), options })
   const port = values.port ?? "8080"
   if (!/^[1-9]\d{0,4}$/.test(port) || Number(port) > 65535) throw new Error("Invalid port")
+  const scheme = values.scheme ?? "warm"
+  if (["preview", "build"].includes(command) && !["warm", "cool"].includes(scheme)) {
+    throw new Error(`Unknown color scheme "${scheme}"; choose warm or cool`)
+  }
   const url = new URL(values["base-url"] ?? `http://127.0.0.1:${port}/`)
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
     throw new Error("Expected an HTTP(S) base URL without credentials, query or fragment")
@@ -26,7 +31,7 @@ try {
     const quartz = await setup()
     if (command !== "setup") await stage(root, quartz)
     if (command === "build" || command === "preview") {
-      const output = build(root, quartz, url)
+      const output = build(root, quartz, url, scheme)
       if (command === "preview") await serve(output, quartz, Number(port))
     }
   }

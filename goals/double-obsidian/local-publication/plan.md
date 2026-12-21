@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: local-publication
 branch: quartz
-plan-revision: 5
+plan-revision: 6
 derived-from:
   - ./local-publication.md
   - ../path-options.md
@@ -29,7 +29,11 @@ Enter from [S02.2](../plan.md#S02.2:%20Publish%20Locally) with a Double working 
 
 ### Target State
 
-A contributor runs `node scripts/double-garden/cli.mjs preview` and opens `http://127.0.0.1:8080/` to review saved changes without committing. A separate `build` command produces the same static site for a configurable URL without starting a server.
+A contributor runs `node scripts/double-garden/cli.mjs preview` and opens `http://127.0.0.1:8080/` to review saved changes without committing. A separate `build` command produces the same static site for a configurable URL without starting a server. Both commands accept `--scheme warm|cool`; the default is `warm`.
+
+### Graph and color schemes
+
+The `cool` scheme preserves the earlier white-and-teal appearance (`light: #ffffff`, `secondary: #12776e`, `tertiary: #188e82`). The `warm` scheme is the current default, with an ivory background (`#fffaf4`), terracotta links (`#a85745`) and a clay accent (`#c07a4d`). Both schemes define coordinated light and dark palettes; their full token maps are maintained in [`colorSchemes`](../../../scripts/double-garden/publish.mjs). Selecting a scheme changes only the site palette, not graph depth or the amber current-page node.
 
 ### Success Criteria
 
@@ -108,7 +112,7 @@ Require S02 and an available loopback port. Use `http://127.0.0.1:8080/` by defa
 
 ### Actions
 
-Implement `node scripts/double-garden/cli.mjs build --base-url http://127.0.0.1:8080/` to stage and render into a clean, ignored `.quartz-public/`. Configure Quartz search and a visible, interactive Graph View on every page with a global graph control. On the `Double.md` home page, show the full graph (`depth: -1`). On other pages, limit both the inline graph and the expanded graph to one link level (`depth: 1`). Highlight the node for the current page in amber (`#d97706`), scoped to Graph View so the rest of the site palette is unchanged. Use a light, modern layout with readable typography, restrained colors and generous spacing. Keep the graph beside the article on wide screens and above it on narrow screens. Derive links and asset paths from the supplied URL, including its path prefix. Implement `preview` using that build and serve only its output on `127.0.0.1`. Print the URL. Stop with Ctrl+C and rerun `preview` after a saved edit.
+Implement `node scripts/double-garden/cli.mjs build --base-url http://127.0.0.1:8080/` to stage and render into a clean, ignored `.quartz-public/`. Configure Quartz search and a visible, interactive Graph View on every page with a global graph control. On the `Double.md` home page, show the full graph (`depth: -1`). On other pages, limit both the inline graph and the expanded graph to one link level (`depth: 1`). Highlight the node for the current page in amber (`#d97706`), scoped to Graph View so the rest of the site palette is unchanged. Support `--scheme warm|cool` on both `preview` and `build`, defaulting to `warm`, with the two palettes defined above. Use a light, modern layout with readable typography, restrained colors and generous spacing. Keep the graph beside the article on wide screens and above it on narrow screens. Derive links and asset paths from the supplied URL, including its path prefix. Implement `preview` using that build and serve only its output on `127.0.0.1`. Print the URL. Stop with Ctrl+C and rerun `preview` after a saved edit.
 
 ### Output Conditions
 
