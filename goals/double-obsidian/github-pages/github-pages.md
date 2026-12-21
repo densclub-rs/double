@@ -34,7 +34,9 @@ Readers need a public address for the documentation. A separate publication goal
 
 ## 4. Current State
 
-On 2026-12-21, `densclub-rs/double` was public, `main` pointed to [45a24dd](https://github.com/densclub-rs/double/commit/45a24ddd86b2ff890e3323cc14f61666c721c9a7), and the active GitHub account had repository admin access. The repository API reported `has_pages: false`. No Pages deployment workflow was present. The [local garden](../local-publication/local-publication.md) was accepted, including a local `/double/` trial. A clean build of the deployment commit and public behavior remain unverified.
+On 2026-12-21 [Actions run 50861683648](https://github.com/densclub-rs/double/actions/runs/50861683648) published [14c282f](https://github.com/densclub-rs/double/commit/14c282f928b581f6056820a99b3d816ff5c65f5d) to the [Double garden](https://densclub-rs.github.io/double/). The live content index matched the checked artifact byte for byte. The inventory contained 75 documents, 6 navigation entries, 271 graph edges and 7 media files. Chromium verified the README link, plugin selection and assessments, search, and a global graph transition to Concept Extraction.
+
+A clean checkout passed the prefix check, and a disposable copy missing a referenced image failed it. A simulated stale commit skipped deployment. The initial live checker misclassified absolute links to the site's own domain; respecting Quartz's external link classification resolved all three discrepancies in the test copy.
 
 ## 5. Target State
 

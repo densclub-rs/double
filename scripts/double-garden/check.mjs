@@ -82,7 +82,11 @@ export async function check(root, base) {
       const raw = node.tagName === "a" ? attrs.href : attrs.src
       if (!raw) return
       const url = new URL(raw, page)
-      if (url.origin !== base.origin) { outside.add(url.href); return }
+      // Quartz keeps explicitly external URLs outside its graph even on their own host.
+      if (url.origin !== base.origin || (/^https?:\/\//i.test(raw) && attrs.class?.split(/\s+/).includes("external"))) {
+        outside.add(url.href)
+        return
+      }
       if (!url.pathname.startsWith(base.pathname)) { errors.add(`${path}: outside base ${raw}`); return }
       const dest = decodeURIComponent(url.pathname.slice(base.pathname.length))
       if (nodes.has(dest)) {
