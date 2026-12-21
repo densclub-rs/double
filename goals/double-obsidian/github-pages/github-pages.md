@@ -65,5 +65,5 @@ This subgoal owns GitHub Pages deployment and verification. The parent owns Obsi
 
 ## 11. Goals Artifacts
 
-The parent plan identifies the handoff at [S02.3](../plan.md#S02.3:%20Publish%20on%20GitHub%20Pages).
-This stage uses the parent plan’s `precise-repr-plan` style. Retain that choice if this subgoal gets a separate plan.
+The [Double in Obsidian plan](../plan.md) delegates GitHub Pages publication to this subgoal at stage S02.3.
+If this subgoal gets a separate plan, retain the parent plan’s `precise-repr-plan` style.
