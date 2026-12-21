@@ -46,7 +46,7 @@ article blockquote { border-left: 2px solid var(--tertiary); padding: 0 1rem; ma
 .graph .graph-view.color-fill-concept { color: #5B91CC; }
 .graph .graph-view.color-fill-principle { color: #8CB6DA; }
 .graph .graph-view.color-fill-idea-support { color: #9981B1; }
-.graph .graph-view.color-fill-knowledge { color: #729B85; }
+.graph .graph-view.color-fill-knowledge { color: #78C98B; }
 .graph .graph-view.color-fill-people { color: #BF856E; }
 .sidebar .toc, .sidebar .backlinks { font-size: .88rem; }
 @media (min-width: 801px) {

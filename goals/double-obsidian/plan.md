@@ -12,7 +12,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-obsidian
 branch: staging
-plan-revision: 32
+plan-revision: 33
 derived-from:
   - ./double-obsidian.md
   - ./path-options.md#staging
@@ -166,7 +166,7 @@ Use node color to distinguish primary goals and ideas from their supporting docu
 - The baseline global graph filter for Double is `-path:/^(tests|scripts|[.]dist|_media)\//`. It excludes the four root directories and their descendants. Manual searches are temporary; do not copy them into this baseline. For another vault, agree on its root exclusions separately.
 - When the owner asks to restore the baseline filter, set only the global Graph view's search field to the query above. Preserve the palette, unrelated graph settings and plugin filters. Re-read `search` from `.obsidian/graph.json` and compare its decoded value with the query.
 - Highlight the root Double.md node in bright gold (`#FFD21F`) with the exact path filter `path:/^Double[.]md$/`.
-- Within goals/, use azure (`#349EF5`) for goal-artifact and muted blue (`#6689B0`) for plans and other supporting files. Within ideas/, use violet (`#B27BEA`) for idea-artifact, blue (`#5B91CC`) for concept-artifact, and light blue (`#8CB6DA`) for principle-artifact. Keep lavender (`#9981B1`) for other supporting idea files, sage for knowledge/ (`#729B85`), and terracotta for people/ (`#BF856E`).
+- Within goals/, use azure (`#349EF5`) for goal-artifact and muted blue (`#6689B0`) for plans and other supporting files. Within ideas/, use violet (`#B27BEA`) for idea-artifact, blue (`#5B91CC`) for concept-artifact, and light blue (`#8CB6DA`) for principle-artifact. Keep lavender (`#9981B1`) for other supporting idea files, leaf green for knowledge/ (`#78C98B`), and terracotta for people/ (`#BF856E`).
 - Apply the chosen colors to groups filtered by path and kind in Graph view. Preserve unrelated groups, their order, and other graph settings.
 
 #### Output Conditions
@@ -232,7 +232,7 @@ Check `graph: true` in `.obsidian/core-plugins.json`. In `.obsidian/graph.json`,
       "query": "path:\"knowledge/\"",
       "color": {
         "a": 1,
-        "rgb": 7510917
+        "rgb": 7915915
       }
     },
     {
