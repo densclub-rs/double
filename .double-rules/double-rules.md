@@ -11,6 +11,7 @@ status: stable
 - [Temporary drafts and agent notes](temporary-drafts/temporary-drafts.md)
 - [Machine artifact storage schema and changelog format](../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md)
 - [Container runtime fallback](container-runtime-fallback/container-runtime-fallback.md)
+- [Local Double garden](local-double-garden/local-double-garden.md)
 
 ## double-agent
 
