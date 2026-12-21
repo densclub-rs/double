@@ -18,6 +18,7 @@ Untitled*.md
 dist/
 /.dist/
 /.quartz-staging/
+/.quartz-public/
 scripts/test-machine-of-goals-navigation.sh
 scripts/validate-machine-of-goals-navigation.py
 

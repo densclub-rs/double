@@ -34,7 +34,9 @@ An edit can look correct in Obsidian while its rendered link, image or graph con
 
 ## 4. Current State
 
-The [shared publication path](../path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory) describes how to build and check the local site from the working tree.
+On 2026-12-21 the owner accepted the local preview at `http://127.0.0.1:8080/`. The [garden CLI](../../../scripts/double-garden/README.md) implements the [shared publication path](../path-options.md#3.1%20Build%20from%20a%20generated%20content%20directory). Each build resolves the latest stable Quartz release. The macOS arm64 check used Node.js 26.15.0 and npm 11.21.3.
+
+The final inventory check found 74 documents, 5 navigation entries, 268 graph edges, 2,809 fragments, 168 external links and 7 media files with no discrepancies. Chromium checks covered the Double home page, mobile and desktop layouts, plugin selection, search and navigation from the global graph. A disposable build under `/double/` showed two successive uncommitted edits and removed the draft from the content index. Its former URL served a folder listing without the draft text.
 
 ## 5. Target State
 
@@ -44,7 +46,7 @@ From the repository checkout, a contributor can use a documented command to rebu
 
 - A contributor can follow the link to the [plugin maintenance goal](../plugin-maintenance/plugin-maintenance.md#Plugin%20selection) and review its working-tree contents in the browser.
 - The local page shows a saved, uncommitted edit to an eligible document. Rebuilding after a correction displays the new text.
-- From the local home page, every eligible document is reachable. Internal links and fragments open their intended targets, referenced media load, and graph nodes open the corresponding local pages.
+- The home page displays `Double.md` rather than an automatically generated file list. Every eligible document is reachable through navigation. Every page has a visible Graph View in a light, modern responsive layout. Internal links and fragments open their intended targets, referenced media load, and graph nodes open the corresponding local pages.
 - The local inventory matches the shared build rules. Drafts and excluded documents stay outside the pages, search and graph. External links retain their external destinations.
 - The local URL, inventory check results and a browser observation of the edited page and graph establish the outcome.
 
@@ -67,4 +69,7 @@ This subgoal owns serving and checking the site locally. The [GitHub Pages subgo
 ## 11. Goals Artifacts
 
 The owner selects local publication at [S02.2](../plan.md#S02.2:%20Publish%20Locally).
-This stage uses the parent plan’s `precise-repr-plan` style. Retain that choice if this subgoal gets a separate plan.
+
+| Branch | Review revision | Plan |
+| --- | --- | --- |
+| quartz | 4 | [Build and verify the local garden](./plan.md) |

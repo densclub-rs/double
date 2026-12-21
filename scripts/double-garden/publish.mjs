@@ -1,0 +1,104 @@
+import { execFileSync } from "node:child_process"
+import { createServer } from "node:http"
+import { createRequire } from "node:module"
+import { basename, join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs"
+
+const stat = file => lstatSync(file, { throwIfNoEntry: false })
+const marker = "Double garden output\n"
+
+export function build(root, quartz, url) {
+  const output = join(root, ".quartz-public")
+  const owner = join(output, ".owner")
+  if (stat(output) && (!stat(output).isDirectory() || !stat(owner)?.isFile() || readFileSync(owner, "utf8") !== marker)) {
+    throw new Error(`Unrecognized output directory: ${output}`)
+  }
+  const staging = join(root, ".quartz-staging")
+  // Quartz's globby honors ancestor .gitignore files. Bound discovery to
+  // this disposable input, otherwise Double's staging exclusion hides every page.
+  execFileSync("git", ["init", "--quiet"], { cwd: staging })
+  const config = join(staging, "quartz.config.yaml")
+  const yaml = createRequire(join(quartz, "package.json"))("yaml")
+  const settings = yaml.parse(readFileSync(join(quartz, "quartz.config.default.yaml"), "utf8"))
+  for (const type of ["folder", "tag", "404"]) delete settings.layout.byPageType[type].positions.right
+  const theme = settings.configuration.theme
+  theme.typography.header = theme.typography.body = "Inter"
+  Object.assign(theme.colors.lightMode, {
+    light: "#ffffff", lightgray: "#e2e8ed", gray: "#718096", darkgray: "#425066",
+    dark: "#172738", secondary: "#12776e", tertiary: "#188e82", highlight: "#e8f6f3",
+  })
+  Object.assign(settings.configuration, {
+    pageTitle: "Double",
+    baseUrl: url.host + url.pathname.replace(/\/$/, ""),
+    analytics: null,
+    ignorePatterns: [],
+    links: { markdownLinkResolution: "relative" },
+  })
+  for (const plugin of settings.plugins) {
+    if (plugin.source === "@quartz-community/graph") {
+      plugin.options = { localGraph: { depth: 2, fontSize: 0.75, linkDistance: 42, scale: 0.9 } }
+    }
+    if (plugin.source === "@quartz-community/created-modified-date") plugin.options.priority = ["frontmatter", "filesystem"]
+    if (["@quartz-community/graph", "@quartz-community/search"].includes(plugin.source)) plugin.enabled = true
+    if (["@quartz-community/og-image", "@quartz-community/cname", "@quartz-community/content-meta",
+      "@quartz-community/reader-mode"].includes(plugin.source)) plugin.enabled = false
+  }
+  writeFileSync(config, yaml.stringify(settings))
+  const site = join(staging, "site")
+  execFileSync(process.execPath, ["quartz/bootstrap-cli.mjs", "build", "-C", config,
+    "-d", join(staging, "content"), "-o", site], { cwd: quartz, stdio: "inherit" })
+  for (const file of ["index.html", "static/contentIndex.json"]) {
+    if (!stat(join(site, file))?.isFile()) throw new Error(`Missing Quartz output: ${file}`)
+  }
+  const css = readFileSync(fileURLToPath(new URL("./garden.css", import.meta.url)), "utf8")
+  const prefix = settings.configuration.baseUrl + "/"
+  for (const file of readdirSync(site, { recursive: true })) {
+    if (!/\.(html|xml)$/.test(file)) continue
+    const path = join(site, file)
+    let html = readFileSync(path, "utf8")
+    if (url.protocol === "http:") html = html.replaceAll(`https://${prefix}`, `http://${prefix}`)
+    if (file.endsWith(".html")) {
+      html = html.replace("</head>", `<style>${css}</style></head>`)
+      if (file === "index.html") {
+        const sections = ["README", "Ideas", "Goals", "Knowledge", "People"]
+          .map(label => `<a href="./${label.toLowerCase()}${label === "README" ? "" : "/"}">${label}</a>`).join("")
+        html = html.replace('<div class="page-header">', `<nav class="garden-nav" aria-label="Sections">${sections}</nav><div class="page-header">`)
+      }
+    }
+    writeFileSync(path, html)
+  }
+  if (!stat(output)) {
+    mkdirSync(output)
+    writeFileSync(owner, marker)
+  }
+  const target = join(output, "site")
+  rmSync(target, { recursive: true, force: true })
+  renameSync(site, target)
+  writeFileSync(join(output, "toolchain"), basename(quartz))
+  console.log(`Built ${target} for ${url.href}`)
+  return target
+}
+
+export async function serve(output, quartz, port, prefix = "/") {
+  const handler = createRequire(join(quartz, "package.json"))("serve-handler")
+  const server = createServer((req, res) => {
+    if (!req.url.startsWith(prefix)) {
+      res.writeHead(404).end()
+      return
+    }
+    req.url = req.url.slice(prefix.length - 1)
+    res.setHeader("Cache-Control", "no-store")
+    handler(req, res, { public: output, directoryListing: false, cleanUrls: true })
+      .catch(error => {
+        console.error(error.message)
+        res.destroy()
+      })
+  })
+  await new Promise((resolve, reject) => {
+    server.once("error", reject)
+    server.listen(port, "127.0.0.1", resolve)
+  })
+  console.log(`Preview: http://127.0.0.1:${port}/ (Ctrl+C to stop)`)
+  return server
+}
