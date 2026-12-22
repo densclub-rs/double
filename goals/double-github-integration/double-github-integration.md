@@ -182,4 +182,4 @@ Possible paths: [Path options](./path-options.md)
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| release-infrastructure | 5 | [githubbridge](./plan.md) |
+| release-infrastructure | 6 | [githubbridge](./plan.md) |

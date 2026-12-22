@@ -1,6 +1,7 @@
 ---
 id: gitclarity
 kind: plan-model
+style: precise-repr-plan
 status: stable
 template-id: plan-model-template
 project-id: double
@@ -9,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: git-double-integration
 branch: incremental-inspection
-plan-revision: 7
+plan-revision: 8
 derived-from:
   - ./git-double-integration.md
   - ./path-options.md
@@ -76,15 +77,15 @@ Goal: [Git Double Integration](./git-double-integration.md#git-double-integratio
 
 ## Stages
 
-| Stage | Input | Output | Next |
-| --- | --- | --- | --- |
-| [S01: Local Visibility](#stage-s01) | Local Git/document scope | Opt-in check/sync/watch implementation | [S02](#stage-s02) |
-| [S02: Baseline Contract](#stage-s02) | S01 outputs | Isolated regression checks and setup instructions | [S03](#stage-s03) |
-| [S03: Inspection Contract](#stage-s03) | Applicable baseline and release rules | CLI, source and comparison contracts | [S04](#stage-s04) |
-| [S04: Local Release Inspection](#stage-s04) | S03 contract | Local versions and tags inspection | [S05](#stage-s05) |
-| [S05: Remote Comparison](#stage-s05) | S04 outputs | Remote tags, Releases and discrepancy report | [S06](#stage-s06) |
-| [S06: Agent Integration](#stage-s06) | Stable inspection commands | Indexed rules, usable entry point and scoped permissions | [S07](#stage-s07) |
-| [S07: Goal Acceptance](#stage-s07) | S01–S06 evidence | Goal-wide validation and documented limits | End |
+| Stage | Type | Input | Output | Next |
+| --- | --- | --- | --- | --- |
+| [S01: Local Visibility](#stage-s01) | 🔹 | Local Git/document scope | Opt-in check/sync/watch implementation | [S02](#stage-s02) |
+| [S02: Baseline Contract](#stage-s02) | 🔹 | S01 outputs | Isolated regression checks and setup instructions | [S03](#stage-s03) |
+| [S03: Inspection Contract](#stage-s03) | 🔹 | Applicable baseline and release rules | CLI, source and comparison contracts | [S04](#stage-s04) |
+| [S04: Local Release Inspection](#stage-s04) | ♾️ | S03 contract | Local versions and tags inspection | [S05](#stage-s05) |
+| [S05: Remote Comparison](#stage-s05) | ♾️ | S04 outputs | Remote tags, Releases and discrepancy report | [S06](#stage-s06) |
+| [S06: Agent Integration](#stage-s06) | 🔹 | Stable inspection commands | Indexed rules, usable entry point and scoped permissions | [S07](#stage-s07) |
+| [S07: Goal Acceptance](#stage-s07) | 🔹 | S01–S06 evidence | Goal-wide validation and documented limits | End |
 
 <a id="stage-s01"></a>
 
@@ -112,6 +113,12 @@ Provide local maturity-based visibility without changing document contents or th
 
 - Verify draft/ready transitions, tracked exemptions, stale rule cleanup and read-only check; verify no content, staging or unrelated ignore-rule changes.
 
+### Transitions
+
+Continue to S02 when visibility behavior and the baseline checks match the
+documented scope. Return implementation or rule conflicts to S01; do not broaden
+the managed paths silently.
+
 <a id="stage-s02"></a>
 
 ## S02: Baseline Contract
@@ -138,6 +145,11 @@ Establish reproducible checks and contributor instructions for the visibility in
 
 - Run `python3 scripts/test-git-double.py` in the project root; inspect actual test coverage and documentation. Record gaps rather than treating passing tests as proof of every edge case.
 
+### Transitions
+
+Continue to S03 when baseline tests and contributor instructions are reviewable.
+Repair regressions or documentation mismatches before continuing.
+
 <a id="stage-s03"></a>
 
 ## S03: Inspection Contract
@@ -157,8 +169,10 @@ Describe each existing or proposed command as a separate review item within S03.
 expand the existing design action; they are not new execution stages. For each,
 specify invocation/options, source provenance, human/JSON output, errors, exit
 codes, read/write boundaries and acceptance fixtures. Review items independently;
-all eight feed the common S03-O01 contract. Their observed design/review progress
-belongs in the [S03 realization record](./_realizations/2026-11-09T16-21-27/s03-inspection-contract.md#command-design-review).
+all eight feed the common S03-O01 contract. The goal's
+[Current State](./git-double-integration.md#4.%20Current%20State) summarizes
+the accepted design review and remaining implementation status; this plan
+and its linked source/tests retain the reusable contract.
 
 1. **`check` — Ignore Inspection.** Preserve the existing read-only check of
    Git visibility against document status: untracked drafts should be ignored,
@@ -208,6 +222,16 @@ execute release tooling merely to inspect state.
 - Review a complete CLI/output contract covering existing check/sync/watch,
   their distinct read/write effects and regression checks, plus all four new
   inspection sources, mismatches, unavailable sources and unsupported inputs. Resolve design choices before implementation; return model changes to review.
+- Require the accepted design to distinguish local versions, local tags,
+  remote tags and GitHub Releases; incomplete or unavailable sources are unknown,
+  not absent. Verify command, source, output/error and read/write boundaries
+  against the reviewed contract.
+
+### Transitions
+
+Proceed to S04 only after the combined command contract and material design
+choices are accepted. Return scope or interface changes to plan review before
+implementation.
 
 <a id="stage-s04"></a>
 
@@ -234,6 +258,13 @@ Expose local machine versions and release tag identity with reproducible source 
 #### S04-O01: Local Inspection Evidence
 
 - Use isolated fixtures for valid and conflicting version sources, dirty worktrees, missing/incorrect annotations, channel mismatches and tagged-tree differences. Verify reads preserve refs, index and configuration.
+- Attribute observations and test results to the exact candidate. A local
+  discrepancy is reported, not repaired by an inspection command.
+
+### Transitions
+
+Continue to S05 when local inspection fixtures pass and the read-only boundary
+is intact. Keep remote sources outside S04 claims.
 
 <a id="stage-s05"></a>
 
@@ -263,6 +294,13 @@ Compare remote tag identity and GitHub Release state with local machine state.
 #### S05-O01: Four Source Comparison
 
 - Test deterministic transport fixtures for agreement, all discrepancy classes, pagination and failures; check human/structured output and exit codes. Perform an authorized read-only live smoke check when access is available; unavailable live evidence remains an explicit limitation.
+- Treat incomplete or DNS-unavailable remote sources as unknown rather than
+  absent. Verify that remote inspection performs no fetch or local ref mutation.
+
+### Transitions
+
+Proceed to S06 when deterministic comparison checks pass and any live-access
+limitation is explicit. Never infer absence from an unavailable source.
 
 <a id="stage-s06"></a>
 
@@ -293,6 +331,15 @@ Make the inspected interface usable by contributors and agents under an agreed p
 #### S06-O01: Usable Scoped Integration
 
 - Provide indexed usage knowledge, setup evidence and selected-executor permission checks. Markdown instructions alone and repeated sandbox escalation do not establish confirmation-free execution. Stop if the executor cannot express the required boundary.
+- Verify the selected executor allows only the reviewed invocation set and
+  continues to exclude sync/watch, arbitrary shell or hooks, ref mutation, push
+  and publication unless separately authorized.
+
+### Transitions
+
+Proceed to S07 only after the user-selected executor, scope and commands have
+positive and negative permission evidence. Stop and return to S06 if the allowed
+boundary is broader than agreed.
 
 <a id="stage-s07"></a>
 
@@ -320,3 +367,12 @@ Validate the combined behavior against the goal rather than assuming individual 
 #### S07-O01: Goal Criteria Decision
 
 - Require applicable local test evidence, inspection/comparison evidence, usable setup, indexed rules and positive/negative executor checks. A script or successful network call alone is insufficient; incomplete required outcomes leave the goal unaccepted.
+- Map every applicable goal criterion to evidence or a specific gap. Do not
+  accept the goal while permission checks or required live-source outcomes remain
+  unverified.
+
+### Transitions
+
+End with acceptance only when all applicable goal criteria are supported.
+Otherwise retain the precise gaps and return each failure to its responsible
+stage for a separately reviewed repair.

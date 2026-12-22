@@ -147,4 +147,4 @@ Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 4 | [Plan](./plan.md) |
+| main | 5 | [Plan](./plan.md) |

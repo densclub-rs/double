@@ -1,6 +1,7 @@
 ---
 id: doublebootstrap
 kind: plan-model
+style: precise-repr-plan
 status: stable
 template-id: plan-model-template
 project-id: double
@@ -9,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-system-installer
 branch: main
-plan-revision: 3
+plan-revision: 4
 derived-from:
   - ./double-system-installer.md
   - ./path-options.md
@@ -19,35 +20,49 @@ derived-from:
 
 Goal: [Double System Installer](./double-system-installer.md)
 
-## Model
+## Conditions
 
-- Initial state: a Double Installer script and release packaging exist; a published system bootstrap and its installation contract are not established.
-- Target state: a shell bootstrap installs the supported distribution entry point for a user or system and prints instructions for separate invocation.
-- Success criteria: the first iteration demonstrates the goal's scope, usability, failure handling and adaptability criteria on Linux and macOS. Evidence must show no automatic launch and a subsequent user-initiated invocation. Windows Git Bash remains required for the overall goal and is deferred to a separately reviewed second iteration; first-iteration completion is partial goal achievement.
-- Evidence: prefer source, release records, logs and platform observations; an explicit user statement may be used as an identified fallback where documentary evidence is unavailable.
+### Initial State
+
+A Double Installer script and release packaging exist; a published system
+bootstrap and its installation contract are not established. Inspect the
+candidate, release behavior and target environment before choosing changes.
+
+### Target State
+
+A reviewed shell bootstrap installs the supported distribution entry point for
+the selected user or system scope and displays instructions for separate,
+user-initiated invocation without launching it automatically.
+
+### Success Criteria
+
+Meet the applicable [goal success criteria](./double-system-installer.md#6.%20Success%20Criteria).
+First-iteration Linux/macOS evidence is partial while required Windows Git Bash
+coverage or any other applicable criterion remains unverified.
 
 ## Selection and Control Boundaries
 
 - Recommended path: [published release asset](./path-options.md#3.1.%20Path:%20Bootstrap%20from%20a%20published%20release%20asset), using existing installer packaging. [Versioned bundle](./path-options.md#3.2.%20Path:%20Bootstrap%20from%20a%20versioned%20distribution%20bundle) and [pinned repository source](./path-options.md#3.3.%20Path:%20Bootstrap%20from%20a%20pinned%20repository%20source) remain alternatives requiring model revision before their execution.
 - Entry stage: [S01](#S01:%20Define%20Distribution%20Contract). Each subsequent stage requires accepted output of its predecessor.
 - First iteration covers Linux and macOS, both user and system scopes. Windows Git Bash support, its system-wide path, PATH handling and platform evidence belong to a second iteration; do not claim the overall goal fully achieved until those requirements are verified and accepted.
-- The previous realization's S01 decisions and evidence remain historical; check their applicability against this revision before reusing them. Unconfirmed outputs do not become accepted merely through succession.
-- Resolve release selection, hosting, installation locations, permissions, dependencies, integrity and replacement semantics in S01; present material choices for user decision. If these decisions materially change this model, revise and review it before further action.
+- A previous plan note refers to S01 realization decisions and evidence, but no corresponding realization record is present in this checkout. Treat those outcomes as unverified and re-establish applicable inputs in S01.
+- Resolve release selection, hosting, installation locations, permissions, dependencies, integrity and replacement semantics in S01; present material choices for user decision. If these decisions materially change this plan, revise and review it before further action.
 - Work covers bootstrap, its documentation, tests and necessary release integration. The installed installer retains machine management. Do not automatically launch it, implement future distributions, publish a release, or perform system-wide installation without the applicable separate authorization. Missing tools, unavailable platforms or unsafe/conflicting existing files stop the affected action and are reported.
 - Validate each observed stage output before continuing. User consent for the exact model and a separate authorized start are required before execution.
+- Prefer source, release records, logs and platform observations; identify an explicit user statement when used as a fallback.
 
 ## Stages
 
-| Stage | Input | Output | Next |
-| --- | --- | --- | --- |
-| [S01: Define Distribution Contract](#S01:%20Define%20Distribution%20Contract) | Goal and release evidence | Reviewed distribution and installation decisions | [S02](#S02:%20Implement%20Bootstrap) |
-| [S02: Implement Bootstrap](#S02:%20Implement%20Bootstrap) | Accepted contract | Bootstrap and documentation | [S03](#S03:%20Validate%20Installation) |
-| [S03: Validate Installation](#S03:%20Validate%20Installation) | Bootstrap and test environments | Platform and failure evidence | [S04](#S04:%20Prepare%20Distribution) |
-| [S04: Prepare Distribution](#S04:%20Prepare%20Distribution) | Accepted validation evidence | Reviewable publication package and goal assessment | End |
+| Stage | Type | Input | Output | Next |
+| --- | --- | --- | --- | --- |
+| [S01: Define Distribution Contract](#S01:%20Define%20Distribution%20Contract) | 🔹 | Goal and release evidence | Reviewed distribution and installation decisions | [S02](#S02:%20Implement%20Bootstrap) |
+| [S02: Implement Bootstrap](#S02:%20Implement%20Bootstrap) | ♾️ | Accepted contract | Bootstrap and documentation | [S03](#S03:%20Validate%20Installation) |
+| [S03: Validate Installation](#S03:%20Validate%20Installation) | ♾️ | Bootstrap and test environments | Platform and failure evidence | [S04](#S04:%20Prepare%20Distribution) |
+| [S04: Prepare Distribution](#S04:%20Prepare%20Distribution) | ♾️ | Accepted validation evidence | Reviewable publication package and goal assessment | End |
 
 ## S01: Define Distribution Contract
 
-Stage slug: `define-distribution-contract`
+Define release selection, installation scope and invocation boundaries.
 
 ### Input Conditions
 
@@ -63,9 +78,14 @@ Inspect release and hosting options and define the initial artifact selection, i
 - S01-O01: A coherent, user-decided first-iteration contract covers release selection, hosting, tools, integrity, both scopes on Linux and macOS, replacement, failure reporting and separate invocation, and records Windows as deferred; check decisions and sources in the stage record.
 - S01-O02: The contract fits the goal and approved model, or a material change is returned to model revision and review; compare it with the linked goal and model.
 
+### Transitions
+
+Proceed to S02 only after the user accepts the contract. Return material changes
+in distribution, scope or permissions to plan review.
+
 ## S02: Implement Bootstrap
 
-Stage slug: `implement-bootstrap`
+Implement the bootstrap and instructions against the accepted contract.
 
 ### Input Conditions
 
@@ -81,9 +101,14 @@ Implement the bootstrap and appropriate release integration against the accepted
 - S02-O01: Source and documentation implement the accepted contract, including separate invocation; inspect changes against S01 and the goal.
 - S02-O02: Relevant automated tests pass or outstanding failures are recorded; inspect test commands and results.
 
+### Transitions
+
+Proceed to S03 when the implementation and tests meet S02 outputs. Repair
+failures in S02 before validating installation.
+
 ## S03: Validate Installation
 
-Stage slug: `validate-installation`
+Verify installation and separate invocation across available target environments.
 
 ### Input Conditions
 
@@ -99,9 +124,14 @@ Exercise documented bootstrap and separate invocation for user and system scopes
 - S03-O01: Evidence demonstrates the documented flow, separate invocation and both scopes on Linux and macOS, or explicitly identifies missing evidence; record Windows as deferred and review results against the goal criteria.
 - S03-O02: Error and safety behaviors are checked and any failures or limitations are recorded; inspect test and observation results.
 
+### Transitions
+
+Proceed to S04 with evidence for available platforms and scopes. Record an
+unavailable required environment as a gap; do not claim full goal success.
+
 ## S04: Prepare Distribution
 
-Stage slug: `prepare-distribution`
+Prepare a reviewable package and assess the goal against recorded evidence.
 
 ### Input Conditions
 
@@ -116,3 +146,9 @@ Prepare and check the distribution material and instructions for review. Assess 
 
 - S04-O01: The distribution material and instructions are reviewable and consistent with the accepted contract; inspect artifacts and checks.
 - S04-O02: The goal assessment identifies evidence and acceptance for each applicable criterion, including availability of the entry point, or records the precise remaining blocker; compare with the goal and actual release evidence.
+
+### Transitions
+
+Return the assessment to the goal. Publish only after separate authorization.
+If any applicable criterion remains unverified, report the gap rather than
+claiming full achievement.
