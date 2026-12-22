@@ -175,6 +175,11 @@ export function build(root, quartz, url, scheme = "warm") {
       if (file === "index.html") html = expandHomeGraph(html)
       html = html.replace("</head>", `<style>${css}</style></head>`)
       if (file === "index.html") {
+        // Quartz uses the same default image URL for Open Graph and Twitter.
+        const cover = "_media/human-filling-ai-with-meaning.png"
+        if (!stat(join(site, cover))?.isFile()) throw new Error(`Missing home cover: ${cover}`)
+        html = html.replaceAll(new URL("static/og-image.png", url).href, new URL(cover, url).href)
+          .replace('property="og:image:type" content="image/.png"', 'property="og:image:type" content="image/png"')
         const sections = ["README", "Ideas", "Goals", "Knowledge", "People"]
           .map(label => `<a href="./${label.toLowerCase()}${label === "README" ? "" : "/"}">${label}</a>`).join("")
         html = html.replace('<div class="page-header">', `<nav class="garden-nav" aria-label="Sections">${sections}</nav><div class="page-header">`)

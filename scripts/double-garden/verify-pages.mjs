@@ -16,6 +16,17 @@ const index = JSON.parse(read("site/static/contentIndex.json"))
 for (const slug of Object.keys(index)) {
   const page = parse(read(`site/${slug}.html`))
   const head = page.childNodes.find(n => n.tagName === "html").childNodes.find(n => n.tagName === "head")
+  if (slug === "index") {
+    const meta = head.childNodes.filter(n => n.tagName === "meta")
+      .map(n => Object.fromEntries(n.attrs.map(a => [a.name, a.value])))
+    const cover = new URL("_media/human-filling-ai-with-meaning.png", base).href
+    for (const key of ["og:image", "og:image:url", "twitter:image", "og:image:type"]) {
+      const tags = meta.filter(tag => (tag.property ?? tag.name) === key)
+      if (tags.length !== 1 || tags[0].content !== (key === "og:image:type" ? "image/png" : cover)) {
+        throw new Error(`Unexpected home page ${key}`)
+      }
+    }
+  }
   const canonical = head.childNodes.filter(n => n.tagName === "link")
     .map(n => Object.fromEntries(n.attrs.map(a => [a.name, a.value])))
     .filter(link => link.rel === "canonical")
