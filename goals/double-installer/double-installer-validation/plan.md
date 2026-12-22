@@ -1,6 +1,7 @@
 ---
 id: installproof
 kind: plan-model
+style: precise-repr-plan
 status: release-candidate
 template-id: plan-model-template
 project-id: double
@@ -9,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-installer-validation
 branch: main
-plan-revision: 8
+plan-revision: 9
 derived-from:
   - ./double-installer-validation.md
   - ./path-options.md
@@ -20,33 +21,48 @@ derived-from:
 Goal: [Double Installer Validation](./double-installer-validation.md).
 Paths: [Path options](./path-options.md).
 
-## Model
+## Conditions
 
-- Initial state: the installer and test infrastructure exist; inspect the candidate, existing scenarios, release gate and available environments before choosing checks or changes.
-- Target state and success criteria: see the linked goal; verify all applicable conditions before acceptance.
-- Evidence: prefer documentary evidence; an explicit user statement may be recorded as a fallback.
+### Initial State
+
+The installer and test infrastructure exist. Inspect the candidate, existing
+scenarios, release gate and available environments before selecting checks or
+changes.
+
+### Target State
+
+Local checks, required cross-platform CI and an exact-candidate release gate
+provide attributable validation evidence. An authorized release can be checked
+against its published assets; results and gaps return to the parent goal.
+
+### Success Criteria
+
+Meet each applicable criterion in the [validation goal](./double-installer-validation.md).
+Unavailable local environments and missing release evidence remain explicit
+gaps, not passes.
 
 ## Selection and Control Boundaries
 
 - Review this model and select any applicable path and entry before execution.
 - Stop for missing inputs, unsafe operations, unavailable evidence or actions outside the authorized scope.
 - Publication, host changes and real installations require explicit authorization.
+- Prefer documentary evidence; identify an explicit user statement when used as a fallback.
 
 - Parent entry: [S06](../plan.md#S06:%20Validate%20and%20document%20the%20installer) supplies the candidate and scenarios; return validation evidence and gaps for the parent goal decision. S04 is conditional on an authorized release; S05 may consolidate available evidence without S04, while recording release verification as outstanding.
 
 ## Stages
 
-| Stage | Input | Output | Next |
-| --- | --- | --- | --- |
-| [S01: Prepare and run local scenarios](#S01:%20Prepare%20and%20run%20local%20scenarios) | Installer candidate, tests and available local environments are identified. | Executed checks have reproducible results and coverage gaps are explicit. | S02 |
-| [S02: Establish the release validation matrix](#S02:%20Establish%20the%20release%20validation%20matrix) | Shared scenarios and candidate commit are available. | Required jobs report results tied to the exact candidate and missing or failing rows block release. | S03 |
-| [S03: Prepare the installer release gate](#S03:%20Prepare%20the%20installer%20release%20gate) | The candidate and required test contract are available. | The release gate requires the exact candidate to pass required checks before publication. | S05, or S04 if release is authorized |
-| [S04: Verify an authorized release](#S04:%20Verify%20an%20authorized%20release) | S03 gate and passing required evidence exist, and publication is explicitly authorized. | Published assets match the tested candidate and verification evidence is available. | S05 |
-| [S05: Consolidate validation evidence](#S05:%20Consolidate%20validation%20evidence) | Applicable local, CI and release results are available. | Evidence and limitations support an explicit parent goal validation decision. | End |
+| Stage | Type | Input | Output | Next |
+| --- | --- | --- | --- | --- |
+| [S01: Prepare and run local scenarios](#S01:%20Prepare%20and%20run%20local%20scenarios) | ♾️ | Installer candidate, tests and available local environments are identified. | Executed checks have reproducible results and coverage gaps are explicit. | S02 |
+| [S02: Establish the release validation matrix](#S02:%20Establish%20the%20release%20validation%20matrix) | ♾️ | Shared scenarios and candidate commit are available. | Required jobs report results tied to the exact candidate and missing or failing rows block release. | S03 |
+| [S03: Prepare the installer release gate](#S03:%20Prepare%20the%20installer%20release%20gate) | 🔹 | The candidate and required test contract are available. | The release gate requires the exact candidate to pass required checks before publication. | S05, or S04 if release is authorized |
+| [S04: Verify an authorized release](#S04:%20Verify%20an%20authorized%20release) | ♾️ | S03 gate and passing required evidence exist, and publication is explicitly authorized. | Published assets match the tested candidate and verification evidence is available. | S05 |
+| [S05: Consolidate validation evidence](#S05:%20Consolidate%20validation%20evidence) | ♾️ | Applicable local, CI and release results are available. | Evidence and limitations support an explicit parent goal validation decision. | End |
 
 ## S01: Prepare and run local scenarios
 
-Stage slug: `local-scenarios`
+Run local lifecycle scenarios and establish actual host/VM coverage.
 
 ### Input Conditions
 
@@ -58,11 +74,11 @@ Run shared lifecycle scenarios locally and record actual platforms and unavailab
 
 ### Output Conditions
 
-- S01-O01: Executed checks have reproducible results and coverage gaps are explicit. Verify against documented results or an explicit user statement.
+- S01-O01: Record the host/VM operating system, actual architecture, test commands, scenario results and unavailable environments. An unavailable environment is a gap, not a pass; verify against logs or an identified user statement.
 
 ## S02: Establish the release validation matrix
 
-Stage slug: `ci-matrix`
+Require CI to report complete, candidate-specific results for every required platform row.
 
 ### Input Conditions
 
@@ -74,11 +90,11 @@ Provide required Linux, macOS and Windows Git Bash CI across intended architectu
 
 ### Output Conditions
 
-- S02-O01: Required jobs report results tied to the exact candidate and missing or failing rows block release. Verify against documented results or an explicit user statement.
+- S02-O01: Required Linux, macOS and Windows Git Bash jobs across x86_64 and ARM64 report results for the exact candidate. Every required row passes; a missing, skipped or failing row blocks release. Verify workflow output against the candidate commit.
 
 ## S03: Prepare the installer release gate
 
-Stage slug: `release-gate`
+Make the release workflow fail closed on missing or failing required checks.
 
 ### Input Conditions
 
@@ -90,11 +106,11 @@ Prepare versioning, package, checksum and a fail-closed release workflow.
 
 ### Output Conditions
 
-- S03-O01: The release gate requires the exact candidate to pass required checks before publication. Verify against documented results or an explicit user statement.
+- S03-O01: The gate binds publication to the exact candidate and blocks on missing or failing required checks without silent skip or continue-on-error. Verify with workflow inspection and failure fixtures.
 
 ## S04: Verify an authorized release
 
-Stage slug: `release-verification`
+When separately authorized, verify the release assets against the tested candidate.
 
 ### Input Conditions
 
@@ -106,11 +122,11 @@ Publish the selected release and verify downloaded assets, checksums, source ide
 
 ### Output Conditions
 
-- S04-O01: Published assets match the tested candidate and verification evidence is available. Verify against documented results or an explicit user statement.
+- S04-O01: For an authorized release, verify tag/commit identity, package membership, checksum and disposable install smoke against the tested candidate. If no release is authorized, leave this condition outstanding; verify from published assets and attributable run evidence.
 
 ## S05: Consolidate validation evidence
 
-Stage slug: `evidence-handoff`
+Return a criterion-by-criterion evidence and gap assessment to the parent goal.
 
 ### Input Conditions
 
@@ -122,4 +138,4 @@ Document coverage, remaining gaps and usage knowledge; return evidence to the pa
 
 ### Output Conditions
 
-- S05-O01: Evidence and limitations support an explicit parent decision. A missing required release result remains outstanding and does not establish full goal achievement. Verify against documented results or an explicit user statement.
+- S05-O01: Map each applicable goal criterion to evidence or a specific gap, retaining tool/runner versions, actual architecture and logs. Distinguish fixtures from real releases and scheduler runs. Missing required release evidence remains outstanding; verify the handoff against the linked goal.

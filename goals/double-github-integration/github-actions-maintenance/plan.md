@@ -1,6 +1,7 @@
 ---
 id: releaseguard
 kind: plan-model
+style: precise-repr-plan
 status: stable
 template-id: plan-model-template
 project-id: double
@@ -9,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: github-actions-maintenance
 branch: release-maintenance
-plan-revision: 5
+plan-revision: 6
 derived-from:
   - ./github-actions-maintenance.md
   - ./path-options.md
@@ -74,13 +75,13 @@ maintenance; it does not exhaust the goal or authorize another extension.
 
 ## Stages
 
-| Stage | Input | Output | Next |
-| --- | --- | --- | --- |
-| [S01: Specify Release Contract](#S01:%20Specify%20Release%20Contract) | S01-I01, S01-I02 | S01-O01 | [S02](#S02:%20Validate%20Local%20Packaging) |
-| [S02: Validate Local Packaging](#S02:%20Validate%20Local%20Packaging) | S02-I01, S02-I02 | S02-O01, S02-O02 | [S03](#S03:%20Validate%20Workflow%20Adapter) |
-| [S03: Validate Workflow Adapter](#S03:%20Validate%20Workflow%20Adapter) | S03-I01, S03-I02 | S03-O01 | [S04](#S04:%20Validate%20Hosted%20Operation) |
-| [S04: Validate Hosted Operation](#S04:%20Validate%20Hosted%20Operation) | S04-I01, S04-I02 | S04-O01, S04-O02 | End baseline; [S05](#S05:%20Evolve%20Release%20Functionality) on a new request |
-| [S05: Evolve Release Functionality](#S05:%20Evolve%20Release%20Functionality) | S05-I01, S05-I02 | S05-O01, S05-O02 | Return to maintenance; re-enter S05 on a new request |
+| Stage | Type | Input | Output | Next |
+| --- | --- | --- | --- | --- |
+| [S01: Specify Release Contract](#S01:%20Specify%20Release%20Contract) | 🔹 | S01-I01, S01-I02 | S01-O01 | [S02](#S02:%20Validate%20Local%20Packaging) |
+| [S02: Validate Local Packaging](#S02:%20Validate%20Local%20Packaging) | ♾️ | S02-I01, S02-I02 | S02-O01, S02-O02 | [S03](#S03:%20Validate%20Workflow%20Adapter) |
+| [S03: Validate Workflow Adapter](#S03:%20Validate%20Workflow%20Adapter) | ♾️ | S03-I01, S03-I02 | S03-O01 | [S04](#S04:%20Validate%20Hosted%20Operation) |
+| [S04: Validate Hosted Operation](#S04:%20Validate%20Hosted%20Operation) | ♾️ | S04-I01, S04-I02 | S04-O01, S04-O02 | End baseline; [S05](#S05:%20Evolve%20Release%20Functionality) on a new request |
+| [S05: Evolve Release Functionality](#S05:%20Evolve%20Release%20Functionality) | ♾️ | S05-I01, S05-I02 | S05-O01, S05-O02 | Return to maintenance; re-enter S05 on a new request |
 
 ## S01: Specify Release Contract
 

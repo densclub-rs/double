@@ -60,6 +60,9 @@ point in the style of shell-based installers commonly used by AI agent projects.
   direction for future compatibility, not a committed TypeScript implementation.
 - This formulation does not establish that a downloadable Double Installer
   script or a published bootstrap endpoint already exists.
+- A previous plan note refers to S01 realization decisions and evidence, but no
+  corresponding realization record is present in this checkout; those
+  historical outcomes are unverified.
 
 ### Relevant environment
 
@@ -192,4 +195,4 @@ Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 3 | [Double System Installer plan](./plan.md) |
+| main | 4 | [Double System Installer plan](./plan.md) |

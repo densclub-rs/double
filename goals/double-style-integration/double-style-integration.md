@@ -31,7 +31,11 @@ In [Double in Obsidian](../double-obsidian/double-obsidian.md), the owner wants 
 
 ## 4. Current State
 
-The four workflows now specify selection by ID. The [style library](../../styles/manifest.json) identifies [Precise Reproducible Plan](../../styles/precise-reproducible-plan.md) as `precise-repr-plan`. All four Obsidian plans resolve to that installed style in the local catalog check. On 2026-12-20 the owner confirmed the style check in a fresh OpenCode session. The owner limited the live check to OpenCode; no Codex or rendered graph result is claimed.
+The four workflows now specify selection by ID. The [style library](../../styles/manifest.json) identifies [Precise Reproducible Plan](../../styles/precise-reproducible-plan.md) as `precise-repr-plan`. All four Obsidian plans resolve to that installed style in the local catalog check. On 2026-12-20 the owner confirmed the style check in a fresh OpenCode session. The owner limited that live check to OpenCode; no Codex or rendered graph result is claimed.
+
+The 2026-12-19 realization recorded S01–S04 as complete: cross-module design and links, official-style installation and personal-name preservation, protocol parity and archive round trips, and the manual-without-a-journal contract. It recorded 26 release/library tests, 62 protocol/exchange tests, and 142 combined style/Goals/exchange checks passing. S05 verified temporary-search detection without writes, restoration of only `search`, an idempotent second restore, and unchanged source/rule hashes. The Obsidian CLI query returned 85 expected matches and excluded 9 service-directory matches. Independent OpenCode/Codex sessions and rendered-graph behavior remain unverified; the owner deferred those checks. The realization was paused at S05 and overall goal acceptance remains open. The release suite reported 147 passes and one candidate-specific skip because no tag was selected.
+
+The owner requested removal of an identical personal copy after byte comparison confirmed equality; support for independently named custom styles remains.
 
 ## 5. Target State
 
@@ -69,6 +73,6 @@ The first artifact-specific selection applies to plans. This goal does not requi
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| shared | 2 | [Integrate style selection across Double](./plan.md) |
+| shared | 3 | [Integrate style selection across Double](./plan.md) |
 
 [Double in Obsidian](../double-obsidian/double-obsidian.md) is an existing validation example and remains an independent goal.

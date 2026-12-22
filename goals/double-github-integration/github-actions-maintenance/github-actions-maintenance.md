@@ -274,4 +274,4 @@ Possible paths: [Path options](./path-options.md)
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| release-maintenance | 5 | [releaseguard](./plan.md) |
+| release-maintenance | 6 | [releaseguard](./plan.md) |

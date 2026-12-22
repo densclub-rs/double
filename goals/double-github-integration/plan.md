@@ -1,6 +1,7 @@
 ---
 id: githubbridge
 kind: plan-model
+style: precise-repr-plan
 status: stable
 template-id: plan-model-template
 project-id: double
@@ -9,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-github-integration
 branch: release-infrastructure
-plan-revision: 5
+plan-revision: 6
 derived-from:
   - ./double-github-integration.md
   - ./path-options.md
@@ -56,11 +57,11 @@ Goal: [Double GitHub Integration](./double-github-integration.md)
 
 ## Stages
 
-| Stage | Input | Output | Next |
-| --- | --- | --- | --- |
-| [S01: Ensure Workflow Directory](#S01:%20Ensure%20Workflow%20Directory) | S01-I01 | S01-O01 | [S02](#S02:%20Ensure%20Scripts%20Directory) |
-| [S02: Ensure Scripts Directory](#S02:%20Ensure%20Scripts%20Directory) | S02-I01 | S02-O01 | [S03](#S03:%20Validate%20Maintenance%20Subgoal) |
-| [S03: Validate Maintenance Subgoal](#S03:%20Validate%20Maintenance%20Subgoal) | S03-I01, S03-I02 | S03-O01 | End |
+| Stage | Type | Input | Output | Next |
+| --- | --- | --- | --- | --- |
+| [S01: Ensure Workflow Directory](#S01:%20Ensure%20Workflow%20Directory) | 🔹 | S01-I01 | S01-O01 | [S02](#S02:%20Ensure%20Scripts%20Directory) |
+| [S02: Ensure Scripts Directory](#S02:%20Ensure%20Scripts%20Directory) | 🔹 | S02-I01 | S02-O01 | [S03](#S03:%20Validate%20Maintenance%20Subgoal) |
+| [S03: Validate Maintenance Subgoal](#S03:%20Validate%20Maintenance%20Subgoal) | ♾️ | S03-I01, S03-I02 | S03-O01 | End |
 
 ## S01: Ensure Workflow Directory
 

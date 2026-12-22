@@ -281,7 +281,7 @@ Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 17 | [Plan](./plan.md) |
+| main | 18 | [Plan](./plan.md) |
 
 ## Installer Integration Requirements
 

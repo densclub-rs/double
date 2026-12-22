@@ -1,6 +1,7 @@
 ---
 id: installdouble
 kind: plan-model
+style: precise-repr-plan
 status: release-candidate
 template-id: plan-model-template
 project-id: double
@@ -9,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: double-installer
 branch: main
-plan-revision: 17
+plan-revision: 18
 derived-from:
   - ./double-installer.md
   - ./path-options.md
@@ -20,38 +21,51 @@ derived-from:
 Goal: [Minimal Double Bash Installer](./double-installer.md).
 Paths: [Path options](./path-options.md).
 
-## Model
+## Conditions
 
-- Initial state: an installer and test suite exist. Inspect the current implementation, release behavior and environment before deciding which changes are needed.
-- Target state and success criteria: see the linked goal; verify all applicable conditions before acceptance.
-- Evidence: prefer documentary evidence; an explicit user statement may be recorded as a fallback.
+### Initial State
+
+An installer and test suite exist. Inspect the current implementation, release
+behavior and environment before deciding which changes are needed.
+
+### Target State
+
+The selected release-consumer path produces a usable installation while keeping
+installation ownership, update, backup and cleanup behavior within the approved
+scope. The installer remains separately invoked by the user.
+
+### Success Criteria
+
+Meet the applicable [goal success criteria](./double-installer.md#6.%20Success%20Criteria).
+Record unavailable platforms, scopes or release evidence as gaps, not passes.
 
 ## Selection and Control Boundaries
 
-- Review this model and select any applicable path and entry before execution.
+- Review this plan and select any applicable path and entry before execution.
 - Stop for missing inputs, unsafe operations, unavailable evidence or actions outside the authorized scope.
 - Publication, host changes and real installations require explicit authorization.
+- Prefer documentary evidence; identify an explicit user statement when used as a fallback.
 
 - Inspect the existing GitHub release transport first. Retain or change it only after reviewing [direct API](./path-options.md#3.%20Path%20Options) and [GitHub CLI](./path-options.md#3.2.%20Path:%20GitHub%20CLI%20Release%20Consumer) against the desired change; both converge at S03.
 - S05R is optional: invoke the Podman subgoal only if Podman is selected and its VM needs preparation. Supply its readiness evidence to S06; other suitable Linux environments do not require S05R. S06 delegates validation and returns evidence and any gaps for the parent decision.
 
 ## Stages
 
-| Stage | Input | Output | Next |
-| --- | --- | --- | --- |
-| [S01: Establish installation contracts](#S01:%20Establish%20installation%20contracts) | The goal, path options and packaging interface are available for review. | The contracts cover the goal capabilities and identify ownership, dependencies and stop conditions. | S02A or S02B |
-| [S02A: Consume releases through the direct API](#S02A:%20Consume%20releases%20through%20the%20direct%20API) | S01 contracts and selection of the direct API path are available. | Fixtures verify pagination, Stable preference, RC fallback with notification and permission, unattended denial without prior permission, channels, errors and checksums; a selected published package can be checked without project mutation. | S03 |
-| [S02B: Consume releases through GitHub CLI](#S02B:%20Consume%20releases%20through%20GitHub%20CLI) | S01 contracts and selection of the GitHub CLI path are available. | Equivalent channel, integrity and failure checks pass, including missing client or credentials. | S03 |
-| [S03: Establish managed installation lifecycle](#S03:%20Establish%20managed%20installation%20lifecycle) | S01 and either S02A or S02B provide a verified package interface. | Disposable multi-project tests demonstrate correct ownership, collision handling, removal and recoverable failure. | S04 |
-| [S04: Establish updates and backups](#S04:%20Establish%20updates%20and%20backups) | S03 provides managed installations and inventories. | Tests verify backups, no implicit downgrade, registry consistency and partial failure reporting. | S05 |
-| [S05: Establish scheduling and cleanup](#S05:%20Establish%20scheduling%20and%20cleanup) | S04 provides the update and backup lifecycle. | Isolated tests establish idempotent scheduling, preservation of unrelated content and recoverable cleanup. | S05A |
-| [S05R: Prepare the Linux validation environment](#S05R:%20Prepare%20the%20Linux%20validation%20environment) | Podman is selected as an available validation environment and its host context is known. | The selected Podman environment is usable and its startup evidence is available; otherwise the limitation is explicit and that environment is not treated as ready. | S06 |
-| [S05A: Provide download and agent integration](#S05A:%20Provide%20download%20and%20agent%20integration) | The release and managed-installation interfaces are specified. | Isolated tests cover download selection, consent, agent discovery, collision handling, updates and removal. | S05R if needed, otherwise S06 |
-| [S06: Validate and document the installer](#S06:%20Validate%20and%20document%20the%20installer) | The candidate installer, scenarios and applicable environment are available. | Required platform, lifecycle, release and documentation evidence satisfies the goal criteria, or gaps are recorded. | End |
+| Stage | Type | Input | Output | Next |
+| --- | --- | --- | --- | --- |
+| [S01: Establish installation contracts](#S01:%20Establish%20installation%20contracts) | 🔹 | The goal, path options and packaging interface are available for review. | The contracts cover the goal capabilities and identify ownership, dependencies and stop conditions. | S02A or S02B |
+| [S02A: Consume releases through the direct API](#S02A:%20Consume%20releases%20through%20the%20direct%20API) | ♾️ | S01 contracts and selection of the direct API path are available. | Fixtures verify pagination, Stable preference, RC fallback with notification and permission, unattended denial without prior permission, channels, errors and checksums; a selected published package can be checked without project mutation. | S03 |
+| [S02B: Consume releases through GitHub CLI](#S02B:%20Consume%20releases%20through%20GitHub%20CLI) | ♾️ | S01 contracts and selection of the GitHub CLI path are available. | Equivalent channel, integrity and failure checks pass, including missing client or credentials. | S03 |
+| [S03: Establish managed installation lifecycle](#S03:%20Establish%20managed%20installation%20lifecycle) | ♾️ | S01 and either S02A or S02B provide a verified package interface. | Disposable multi-project tests demonstrate correct ownership, collision handling, removal and recoverable failure. | S04 |
+| [S04: Establish updates and backups](#S04:%20Establish%20updates%20and%20backups) | ♾️ | S03 provides managed installations and inventories. | Tests verify backups, no implicit downgrade, registry consistency and partial failure reporting. | S05 |
+| [S05: Establish scheduling and cleanup](#S05:%20Establish%20scheduling%20and%20cleanup) | ♾️ | S04 provides the update and backup lifecycle. | Isolated tests establish idempotent scheduling, preservation of unrelated content and recoverable cleanup. | S05A |
+| [S05R: Prepare the Linux validation environment](#S05R:%20Prepare%20the%20Linux%20validation%20environment) | 🔹 | Podman is selected as an available validation environment and its host context is known. | The selected Podman environment is usable and its startup evidence is available; otherwise the limitation is explicit and that environment is not treated as ready. | S06 |
+| [S05A: Provide download and agent integration](#S05A:%20Provide%20download%20and%20agent%20integration) | 🔹 | The release and managed-installation interfaces are specified. | Isolated tests cover download selection, consent, agent discovery, collision handling, updates and removal. | S05R if needed, otherwise S06 |
+| [S06: Validate and document the installer](#S06:%20Validate%20and%20document%20the%20installer) | ♾️ | The candidate installer, scenarios and applicable environment are available. | Required platform, lifecycle, release and documentation evidence satisfies the goal criteria, or gaps are recorded. | End |
 
 ## S01: Establish installation contracts
 
-Stage slug: `installation-contract`
+Define release, platform, scope and ownership contracts before implementation.
 
 ### Input Conditions
 
@@ -67,7 +81,7 @@ Inspect the existing installer and test suite. Compare CLI, dependency, platform
 
 ## S02A: Consume releases through the direct API
 
-Stage slug: `direct-release-api`
+Consume published releases through the selected direct API path.
 
 ### Input Conditions
 
@@ -83,7 +97,7 @@ Assess and, where required by the reviewed change, update paginated release disc
 
 ## S02B: Consume releases through GitHub CLI
 
-Stage slug: `github-cli`
+Consume published releases through the GitHub CLI alternative.
 
 ### Input Conditions
 
@@ -99,7 +113,7 @@ If this alternative is selected, implement complete release enumeration and veri
 
 ## S03: Establish managed installation lifecycle
 
-Stage slug: `managed-lifecycle`
+Install and maintain only managed files and state, with recoverable failures.
 
 ### Input Conditions
 
@@ -115,7 +129,7 @@ Validate archive scope and links, manage owned file inventories and registry, se
 
 ## S04: Establish updates and backups
 
-Stage slug: `updates-backups`
+Update managed installations safely and verify backups and restoration.
 
 ### Input Conditions
 
@@ -131,7 +145,7 @@ Implement per-machine and bulk updates, preserve channel policy, back up managed
 
 ## S05: Establish scheduling and cleanup
 
-Stage slug: `scheduling-cleanup`
+Provide optional scheduling and safe cleanup of managed installations.
 
 ### Input Conditions
 
@@ -147,7 +161,7 @@ Implement optional marked cron scheduling and complete removal of installer-owne
 
 ## S05R: Prepare the Linux validation environment
 
-Stage slug: `podman-readiness`
+Prepare a disposable Linux validation environment only when Podman is selected.
 
 ### Input Conditions
 
@@ -163,7 +177,7 @@ Use the [Podman subgoal](./podman-krunkit-fix/plan.md) where needed, subject to 
 
 ## S05A: Provide download and agent integration
 
-Stage slug: `agent-integration`
+Integrate download selection and agent discovery for the agreed installer interface.
 
 ### Input Conditions
 
@@ -179,7 +193,7 @@ Implement bulk download, installation consent and project/global agent integrati
 
 ## S06: Validate and document the installer
 
-Stage slug: `installer-validation`
+Check documented behavior, platform coverage and goal criteria with evidence.
 
 ### Input Conditions
 
@@ -191,4 +205,4 @@ Delegate to the [validation plan](./double-installer-validation/plan.md); integr
 
 ### Output Conditions
 
-- S06-O01: Validation results and gaps are reported against the applicable goal criteria. Goal completion requires all applicable criteria to be accepted; gaps alone do not establish success. Verify against documented results or an explicit user statement.
+- S06-O01: For each applicable goal criterion, list supporting evidence or the precise gap, including platform, architecture, installation scope, release path and candidate identity. Missing required platforms or release evidence remain unverified, not achieved; compare the assessment with the goal and attributable records.

@@ -103,6 +103,22 @@ changed by this inspection. Original execution contracts remain unavailable;
 no retrospective realization or historical approval has been fabricated.
 The proposed continuation is S03 after checking baseline applicability.
 
+### Extension evidence — 2026-11-09
+
+The documented run records S03 command designs accepted through user review.
+S04 implemented local version/tag inspection; 19 inspection tests and the 8
+baseline tests passed. Inspection observed 12 local tags and 8 discrepancies;
+no tags were changed. S05 implemented remote tags, Releases and comparison;
+35 inspection tests and the 8 baseline tests passed. A live GitHub request
+remained unavailable because of DNS resolution, even after sandbox escalation;
+no refs, tags, Releases or permission settings were changed.
+
+S06 agent integration and S07 final goal acceptance were not started. The
+realization metadata says `in-progress` / `current-stage: S05`, while its Stage
+Map marks S05 complete and its result points to S06. Treat this as an unresolved
+record inconsistency; it does not establish S06 completion or overall goal
+acceptance.
+
 ### Relevant environment
 
 Local Git repositories, Python 3.9+, Markdown with opening YAML frontmatter,
@@ -242,10 +258,10 @@ and acceptance remain separate from planning.
 
 | Plan | Branch | Review revision |
 | --- | --- | --- |
-| [Git Double Integration](./plan.md) | incremental-inspection | 7 |
+| [Git Double Integration](./plan.md) | incremental-inspection | 8 |
 
 The parent's [release-infrastructure plan](../plan.md) retains its
 release scope. This subgoal has not been added as an executable parent stage.
-Current documented realization: [incremental-inspection, revision 3](./_realizations/2026-11-09T16-21-27/realization.md),
-linked to the [approved main plan](./plan.md). Its stage map owns progress;
-no retrospective realization has been created for the lost history.
+The former documented run's results and open S06/S07 requirements are summarized
+above. No realization record is retained; its original execution-status/Stage
+Map inconsistency is preserved as an unverified historical fact.

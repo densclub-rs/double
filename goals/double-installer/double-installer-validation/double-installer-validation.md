@@ -68,4 +68,4 @@ Possible paths: [Path options](./path-options.md).
 
 | Branch | Review revision | Plan |
 | --- | --- | --- |
-| main | 8 | [Plan](./plan.md) |
+| main | 9 | [Plan](./plan.md) |
