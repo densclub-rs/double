@@ -10,7 +10,7 @@ interaction-language: ru
 artifact-language: en
 goal-id: git-double-integration
 branch: incremental-inspection
-plan-revision: 8
+plan-revision: 9
 derived-from:
   - ./git-double-integration.md
   - ./path-options.md
@@ -19,11 +19,9 @@ derived-from:
   - ../../../scripts/scripts.md
 ---
 
-<a id="gitclarity"></a>
-
 # Plan: Git Double Integration / incremental-inspection
 
-Goal: [Git Double Integration](./git-double-integration.md#git-double-integration)
+Goal: [Git Double Integration](./git-double-integration.md)
 
 ## Conditions
 
@@ -33,7 +31,7 @@ Goal: [Git Double Integration](./git-double-integration.md#git-double-integratio
   are available. Preserve working changes and the document visibility policy.
 - S01–S02 model the baseline capabilities whose original plan was lost.
   Their reconstruction basis and current observations are recorded in the
-  [goal's Current State](./git-double-integration.md#reconstructed-baseline).
+  [reconstructed baseline](./git-double-integration.md#Reconstructed%20baseline%20—%202026-11-09).
   Missing historical dates, approvals and execution contracts remain unknown.
 - Version, tag and GitHub Release inspection and executor permission integration
   require design and implementation.
@@ -55,9 +53,9 @@ Goal: [Git Double Integration](./git-double-integration.md#git-double-integratio
 
 ## Selection and Control Boundaries
 
-- Proposed path: [incremental extension](./path-options.md#incremental-extension).
+- Proposed path: [incremental extension](./path-options.md#3.1.%20Path:%20Incremental%20Extension).
   A composed facade remains an alternative; choosing it requires model review.
-- Full entry is [S01](#stage-s01). Recommended continuation is [S03](#stage-s03)
+- Full entry is [S01](#S01:%20Local%20Visibility). Recommended continuation is [S03](#S03:%20Inspection%20Contract)
   after checking applicability of the reconstructed S01–S02 outputs. Reuse
   existing outputs instead of recreating code or inventing historical execution.
 - Planning does not install an alias, start a watcher, configure permissions,
@@ -68,26 +66,24 @@ Goal: [Git Double Integration](./git-double-integration.md#git-double-integratio
 - Executor, project scope and exact allowed invocations are selected with the
   user in S06 before configuration. No broad shell/interpreter permission.
 - Release preparation/publication remains owned by the existing release process.
-  Reuse [version/changelog rules](../../../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md#machine-version-and-changelog-locations).
+  Reuse [version/changelog rules](../../../knowledge/machine-version-and-changelog-locations/machine-version-and-changelog-locations.md).
 - Distribution of the helper to other projects and systemic integration for
   project W are outside this plan; they require a separate goal.
-- Parent context: [release-infrastructure plan](../plan.md#githubbridge).
+- Parent context: [release-infrastructure plan](../plan.md).
   This plan does not insert a new executable stage into that parent. A future
   integration must explicitly agree its entry, returned outputs and continuation.
 
 ## Stages
 
-| Stage | Type | Input | Output | Next |
-| --- | --- | --- | --- | --- |
-| [S01: Local Visibility](#stage-s01) | 🔹 | Local Git/document scope | Opt-in check/sync/watch implementation | [S02](#stage-s02) |
-| [S02: Baseline Contract](#stage-s02) | 🔹 | S01 outputs | Isolated regression checks and setup instructions | [S03](#stage-s03) |
-| [S03: Inspection Contract](#stage-s03) | 🔹 | Applicable baseline and release rules | CLI, source and comparison contracts | [S04](#stage-s04) |
-| [S04: Local Release Inspection](#stage-s04) | ♾️ | S03 contract | Local versions and tags inspection | [S05](#stage-s05) |
-| [S05: Remote Comparison](#stage-s05) | ♾️ | S04 outputs | Remote tags, Releases and discrepancy report | [S06](#stage-s06) |
-| [S06: Agent Integration](#stage-s06) | 🔹 | Stable inspection commands | Indexed rules, usable entry point and scoped permissions | [S07](#stage-s07) |
-| [S07: Goal Acceptance](#stage-s07) | 🔹 | S01–S06 evidence | Goal-wide validation and documented limits | End |
-
-<a id="stage-s01"></a>
+| Stage                                                                 | Type | Input                                 | Output                                                   | Next                                        |
+| --------------------------------------------------------------------- | ---- | ------------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| [S01: Local Visibility](#S01:%20Local%20Visibility)                   | 🔹   | Local Git/document scope              | Opt-in check/sync/watch implementation                   | [S02](#S02:%20Baseline%20Contract)          |
+| [S02: Baseline Contract](#S02:%20Baseline%20Contract)                 | 🔹   | S01 outputs                           | Isolated regression checks and setup instructions        | [S03](#S03:%20Inspection%20Contract)        |
+| [S03: Inspection Contract](#S03:%20Inspection%20Contract)             | 🔹   | Applicable baseline and release rules | CLI, source and comparison contracts                     | [S04](#S04:%20Local%20Release%20Inspection) |
+| [S04: Local Release Inspection](#S04:%20Local%20Release%20Inspection) | ♾️   | S03 contract                          | Local versions and tags inspection                       | [S05](#S05:%20Remote%20Comparison)          |
+| [S05: Remote Comparison](#S05:%20Remote%20Comparison)                 | ♾️   | S04 outputs                           | Remote tags, Releases and discrepancy report             | [S06](#S06:%20Agent%20Integration)          |
+| [S06: Agent Integration](#S06:%20Agent%20Integration)                 | 🔹   | Stable inspection commands            | Indexed rules, usable entry point and scoped permissions | [S07](#S07:%20Goal%20Acceptance)            |
+| [S07: Goal Acceptance](#S07:%20Goal%20Acceptance)                     | 🔹   | S01–S06 evidence                      | Goal-wide validation and documented limits               | End                                         |
 
 ## S01: Local Visibility
 
@@ -119,8 +115,6 @@ Continue to S02 when visibility behavior and the baseline checks match the
 documented scope. Return implementation or rule conflicts to S01; do not broaden
 the managed paths silently.
 
-<a id="stage-s02"></a>
-
 ## S02: Baseline Contract
 
 Establish reproducible checks and contributor instructions for the visibility interface.
@@ -149,8 +143,6 @@ Establish reproducible checks and contributor instructions for the visibility in
 
 Continue to S03 when baseline tests and contributor instructions are reviewable.
 Repair regressions or documentation mismatches before continuing.
-
-<a id="stage-s03"></a>
 
 ## S03: Inspection Contract
 
@@ -233,8 +225,6 @@ Proceed to S04 only after the combined command contract and material design
 choices are accepted. Return scope or interface changes to plan review before
 implementation.
 
-<a id="stage-s04"></a>
-
 ## S04: Local Release Inspection
 
 Expose local machine versions and release tag identity with reproducible source checks.
@@ -265,8 +255,6 @@ Expose local machine versions and release tag identity with reproducible source 
 
 Continue to S05 when local inspection fixtures pass and the read-only boundary
 is intact. Keep remote sources outside S04 claims.
-
-<a id="stage-s05"></a>
 
 ## S05: Remote Comparison
 
@@ -301,8 +289,6 @@ Compare remote tag identity and GitHub Release state with local machine state.
 
 Proceed to S06 when deterministic comparison checks pass and any live-access
 limitation is explicit. Never infer absence from an unavailable source.
-
-<a id="stage-s06"></a>
 
 ## S06: Agent Integration
 
@@ -340,8 +326,6 @@ Make the inspected interface usable by contributors and agents under an agreed p
 Proceed to S07 only after the user-selected executor, scope and commands have
 positive and negative permission evidence. Stop and return to S06 if the allowed
 boundary is broader than agreed.
-
-<a id="stage-s07"></a>
 
 ## S07: Goal Acceptance
 
