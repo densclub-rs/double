@@ -258,7 +258,7 @@ and acceptance remain separate from planning.
 
 | Plan | Branch | Review revision |
 | --- | --- | --- |
-| [Git Double Integration](./plan.md) | incremental-inspection | 8 |
+| [Git Double Integration](./plan.md) | incremental-inspection | 9 |
 
 The parent's [release-infrastructure plan](../plan.md) retains its
 release scope. This subgoal has not been added as an executable parent stage.
