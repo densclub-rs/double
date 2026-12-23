@@ -8,17 +8,18 @@ interaction-language: Russian
 artifact-language: English
 publication-path: ideas/machine-of-goals/machine-of-goals-principles.md
 derived-from:
+  - user-approved stage subdivision during execution on 2026-11-19
   - machine-of-goals
   - machine-of-goals-concepts
 ---
 
 # Principle Artifact: Machine of Goals
 
-Idea: [Machine of Goals](./machine-of-goals.md#machine-of-goals)
+Idea: [Machine of Goals](./machine-of-goals.md)
 
 ## 1. Principle Synthesis Summary
 
-Machine of Goals connects a verifiable goal with an understandable model, user-selected execution, and retained evidence. Its principles distinguish independent plan branches from evolution within a branch, and expected model states from the facts of a concrete realization. A model change creates a successor execution with applicable inherited results rather than rewriting history.
+Machine of Goals connects a verifiable goal with an understandable model, user-selected execution, and retained evidence. Its principles distinguish independent plan branches from evolution within a branch, and expected model states from the facts of a concrete realization. Compatible model evolution can continue in the same realization without rewriting history; incompatible changes require explicit preservation decisions.
 
 Manual walkthroughs already provide documentation and can be reused independently of automation. Optional collapsing, preparation of sharing copies, comparison of later experience, and requested branch cleanup preserve that value while keeping control, personal data, and factual context understandable.
 
@@ -29,9 +30,9 @@ It guides or constrains future decisions, but is not yet a requirement, task, de
 
 ## 3. Core Principles
 
-<a id="principle-goal-verifiability-before-planning"></a>
+### Goal Verifiability Before Planning
 
-### principle-goal-verifiability-before-planning: Goal Verifiability Before Planning
+ID: `principle-goal-verifiability-before-planning`
 
 #### Statement
 
@@ -39,7 +40,7 @@ Machine of Goals should begin with the goal as a verifiable target state, not wi
 
 #### Derived From
 
-- Source concept(s): [Goal as Verifiable Target State](./machine-of-goals-concepts.md#concept-goal-as-verifiable-target-state), [Success Criteria](./machine-of-goals-concepts.md#concept-success-criteria), [Initial State and Target State](./machine-of-goals-concepts.md#concept-initial-state-and-target-state)
+- Source concept(s): [Goal as Verifiable Target State](./machine-of-goals-concepts.md#Goal%20as%20Verifiable%20Target%20State), [Success Criteria](./machine-of-goals-concepts.md#Success%20Criteria), [Initial State and Target State](./machine-of-goals-concepts.md#Initial%20State%20and%20Target%20State)
 - Source relationship, boundary, or tension: a goal becomes manageable only through comparison of the result with the original specification and success criteria
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`
 - Explicit or inferred: explicit
@@ -71,9 +72,9 @@ If a goal is not represented as a verifiable state, the machine cannot honestly 
 
 - None.
 
-<a id="principle-plan-as-an-understandable-transition-graph"></a>
+### Plan as an Understandable Transition Graph
 
-### principle-plan-as-an-understandable-transition-graph: Plan as an Understandable Transition Graph
+ID: `principle-plan-as-an-understandable-transition-graph`
 
 #### Statement
 
@@ -81,7 +82,7 @@ A plan should connect initial and target states through understandable stages, a
 
 #### Derived From
 
-- Source concept(s): [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Initial State and Target State](./machine-of-goals-concepts.md#concept-initial-state-and-target-state), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization)
+- Source concept(s): [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Initial State and Target State](./machine-of-goals-concepts.md#Initial%20State%20and%20Target%20State), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization)
 - Source relationship, boundary, or tension: the model must be useful before execution without confusing expected states with observed progress
 - Source idea support: `Raw Description`, `Assumptions`, `Examples / Scenarios`
 - Explicit or inferred: explicit
@@ -110,9 +111,9 @@ An understandable transition is the minimum basis for choosing the next action a
 
 - None.
 
-<a id="principle-distinguish-branches-from-versions"></a>
+### Distinguish Branches from Versions
 
-### principle-distinguish-branches-from-versions: Distinguish Branches from Versions
+ID: `principle-distinguish-branches-from-versions`
 
 #### Statement
 
@@ -120,7 +121,7 @@ Use branch identity to distinguish independently maintained plans for one goal, 
 
 #### Derived From
 
-- Source concept(s): [Plan Branch](./machine-of-goals-concepts.md#concept-plan-branch), [Plan Model Version](./machine-of-goals-concepts.md#concept-plan-model-version), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model)
+- Source concept(s): [Plan Branch](./machine-of-goals-concepts.md#Plan%20Branch), [Plan Model Version](./machine-of-goals-concepts.md#Plan%20Model%20Version), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model)
 - Source relationship, boundary, or tension: parallel alternatives and historical evolution can coexist but mean different things
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`, branch evolution example
 - Explicit or inferred: explicit
@@ -132,7 +133,7 @@ A file numbered Plan 2 does not explain whether it replaces an earlier model or 
 #### Implications Without Implementation
 
 - Keep branch identity stable through the evolution of its model.
-- Treat compatible MINOR and PATCH changes within the model file; preserve a separate model for a MAJOR change.
+- Keep compatible changes in the main model file; decide explicitly how to preserve affected realizations before incompatible changes.
 - Evaluate new prerequisites and dependencies for compatibility rather than classifying by edit size.
 - Select a current version within the chosen branch.
 
@@ -152,9 +153,9 @@ A file numbered Plan 2 does not explain whether it replaces an earlier model or 
 
 - None.
 
-<a id="principle-plan-is-project-algorithm-is-realization"></a>
+### Plan Is Project, Algorithm Is Realization
 
-### principle-plan-is-project-algorithm-is-realization: Plan Is Project, Algorithm Is Realization
+ID: `principle-plan-is-project-algorithm-is-realization`
 
 #### Statement
 
@@ -162,7 +163,7 @@ Keep the model of intended achievement distinct from the way it is embodied in g
 
 #### Derived From
 
-- Source concept(s): [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Plan Algorithmization](./machine-of-goals-concepts.md#concept-plan-algorithmization), [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization)
+- Source concept(s): [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Plan Algorithmization](./machine-of-goals-concepts.md#Plan%20Algorithmization), [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization)
 - Source relationship, boundary, or tension: a reusable way of acting embodies the model but is not the model itself
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`
 - Explicit or inferred: explicit
@@ -192,17 +193,17 @@ The distinction permits the same model to guide a person, an AI agent, or an exe
 
 - None.
 
-<a id="principle-record-realization-at-start"></a>
+### Record a Realization at Its Start
 
-### principle-record-realization-at-start: Record a Realization at Its Start
+ID: `principle-record-realization-at-start`
 
 #### Statement
 
-The beginning of concrete execution should create one readable realization context that identifies the model and owns its stage map and records.
+When the owner chooses documented execution, create one readable realization context at the start that identifies the model and owns its stage map and records. For an explicitly journal-free run, verify each required condition directly and preserve earlier walkthroughs.
 
 #### Derived From
 
-- Source concept(s): [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Contextual Artifact Navigation](./machine-of-goals-concepts.md#concept-contextual-artifact-navigation)
+- Source concept(s): [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Contextual Artifact Navigation](./machine-of-goals-concepts.md#Contextual%20Artifact%20Navigation)
 - Source relationship, boundary, or tension: execution needs a durable factual beginning without extra registration and index layers
 - Source idea support: `Raw Description`, `Assumptions`, `Notes`
 - Explicit or inferred: explicit
@@ -232,17 +233,17 @@ A main realization document makes it clear when execution began, what model it f
 
 - None.
 
-<a id="principle-preserve-documented-execution"></a>
+### Preserve Execution as Evidence and Documentation
 
-### principle-preserve-documented-execution: Preserve Execution as Evidence and Documentation
+ID: `principle-preserve-documented-execution`
 
 #### Statement
 
-Record actual execution so that the same materials both substantiate results and explain how they were obtained.
+For a documented run, record actual execution so the same materials substantiate results and explain how they were obtained. In either mode, distinguish current observations from claims about past actions.
 
 #### Derived From
 
-- Source concept(s): [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization), [Success Criteria](./machine-of-goals-concepts.md#concept-success-criteria)
+- Source concept(s): [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Success Criteria](./machine-of-goals-concepts.md#Success%20Criteria)
 - Source relationship, boundary, or tension: factual proof and readable documentation should be preserved together
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`, manual walkthrough example
 - Explicit or inferred: explicit
@@ -274,29 +275,30 @@ A stage account with input, actions, output, and supporting evidence lets anothe
 
 - None.
 
-<a id="principle-model-changes-start-successor-realizations"></a>
+### Preserve Continuity Through Plan Evolution
 
-### principle-model-changes-start-successor-realizations: Model Changes Start Successor Realizations
+ID: `principle-model-changes-start-successor-realizations`
 
 #### Statement
 
-End the current realization when its model changes and continue in a linked successor, inheriting stage records and completed results only where they remain applicable.
+Continue a realization through compatible plan evolution, preserving its records and link to the main plan. For incompatible changes, decide explicitly how to preserve affected realizations before changing the plan.
 
 #### Derived From
 
-- Source concept(s): [Realization Succession and Inheritance](./machine-of-goals-concepts.md#concept-realization-succession-and-inheritance), [Plan Model Version](./machine-of-goals-concepts.md#concept-plan-model-version), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record)
+- Source concept(s): [Realization Succession and Inheritance](./machine-of-goals-concepts.md#Realization%20Succession%20and%20Inheritance), [Plan Model Version](./machine-of-goals-concepts.md#Plan%20Model%20Version), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record)
 - Source relationship, boundary, or tension: model improvement must preserve both factual continuity and the validity of carried-forward results
 - Source idea support: `Raw Description`, `Assumptions`, branch evolution example
 - Explicit or inferred: explicit
 
 #### Rationale
 
-One realization should not silently change what model its actions are judged against. A successor preserves useful work while making the model boundary explicit. Applicability depends on inputs and dependencies as well as unchanged stage text.
+Stage records retain the actual conditions and evidence under which work was performed. Applicability depends on inputs and dependencies as well as unchanged stage text.
 
 #### Implications Without Implementation
 
-- Record the closure reason and predecessor-successor relationship in the main documents.
-- Identify the updated model in the successor even when it is a compatible update in the same file.
+- Record and review the updated model before further action; keep compatible work linked to the main plan.
+- Refine a large stage into visible substages within the same realization, preserving the parent's identity, obligations and earlier evidence. Verify both the parts and their integrated result.
+- Preserve the old plan and repair references when preservation is chosen for incompatible change; deletion requires separate consent.
 - Carry unchanged stage records and evidence forward; retain completed status after checking dependencies and current conditions.
 - Include inherited materials in a readable retained walkthrough.
 
@@ -308,7 +310,7 @@ One realization should not silently change what model its actions are judged aga
 
 #### Anti-Patterns
 
-- Changing the model identity of an existing realization in place.
+- Reinterpreting historical actions as if they had been performed under newly introduced conditions.
 - Marking an inherited stage complete after its required inputs changed without rechecking.
 - Requiring readers to traverse every predecessor to understand a retained example.
 
@@ -316,9 +318,9 @@ One realization should not silently change what model its actions are judged aga
 
 - None.
 
-<a id="principle-repeatability-independent-of-automation"></a>
+### Repeatability Is Independent of Automation
 
-### principle-repeatability-independent-of-automation: Repeatability Is Independent of Automation
+ID: `principle-repeatability-independent-of-automation`
 
 #### Statement
 
@@ -326,7 +328,7 @@ Treat repeatability and degree of automation as separate concerns; manual walkth
 
 #### Derived From
 
-- Source concept(s): [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange)
+- Source concept(s): [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange)
 - Source relationship, boundary, or tension: reuse depends on understandable models and experience, not on registering an automatic mechanism
 - Source idea support: `Raw Description`, `Assumptions`, `Signals of Value`
 - Explicit or inferred: explicit
@@ -340,6 +342,7 @@ A reference manual walkthrough can help many people achieve a goal. Requiring au
 - Allow later users to begin their own walkthroughs from a shared reference.
 - Evaluate a reusable skill, program, and manual example according to their actual role.
 - Keep user-selected execution form distinct from model identity and version.
+- Describe expected frequency qualitatively for each stage: occasional or recurring, independently of automation. Neither label sets an exact count or grants permission to repeat; the plan’s transition conditions and control boundaries govern every return. Do not classify the whole plan as single-pass or multi-pass.
 
 #### Boundaries
 
@@ -355,9 +358,9 @@ A reference manual walkthrough can help many people achieve a goal. Requiring au
 
 - None.
 
-<a id="principle-automation-under-user-control"></a>
+### Automation Under User Control
 
-### principle-automation-under-user-control: Automation Under User Control
+ID: `principle-automation-under-user-control`
 
 #### Statement
 
@@ -365,7 +368,7 @@ Offer interactive execution and optional collapsing according to user intent, an
 
 #### Derived From
 
-- Source concept(s): [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization), [Plan Explanation and Control](./machine-of-goals-concepts.md#concept-plan-explanation-and-control)
+- Source concept(s): [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization), [Plan Explanation and Control](./machine-of-goals-concepts.md#Plan%20Explanation%20and%20Control)
 - Source relationship, boundary, or tension: automation is useful while manual and social action remain first-class ways of achieving goals
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`
 - Explicit or inferred: explicit
@@ -395,9 +398,9 @@ The same model may support guided action, a skill, an executable module, or a mi
 
 - None.
 
-<a id="principle-explanation-before-execution"></a>
+### Explanation Before Execution
 
-### principle-explanation-before-execution: Explanation Before Execution
+ID: `principle-explanation-before-execution`
 
 #### Statement
 
@@ -405,7 +408,7 @@ Explain the selected stage through its input, proposed action, expected output, 
 
 #### Derived From
 
-- Source concept(s): [Plan Explanation and Control](./machine-of-goals-concepts.md#concept-plan-explanation-and-control), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record)
+- Source concept(s): [Plan Explanation and Control](./machine-of-goals-concepts.md#Plan%20Explanation%20and%20Control), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record)
 - Source relationship, boundary, or tension: controlled action depends on understanding the transition and separating expectation from observation
 - Source idea support: `Raw Description`, `Assumptions`, manual walkthrough example
 - Explicit or inferred: explicit
@@ -436,9 +439,9 @@ The explanation tells a person what they are about to do and what evidence to br
 
 - None.
 
-<a id="principle-collapsing-format-should-follow-goal-type"></a>
+### Collapsing Format Should Follow Goal Type
 
-### principle-collapsing-format-should-follow-goal-type: Collapsing Format Should Follow Goal Type
+ID: `principle-collapsing-format-should-follow-goal-type`
 
 #### Statement
 
@@ -446,7 +449,7 @@ Choose a requested collapsed realization according to the goal, achievement envi
 
 #### Derived From
 
-- Source concept(s): [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization), [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context)
+- Source concept(s): [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization), [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context)
 - Source relationship, boundary, or tension: a reusable agent guide and an executable module support different kinds of action
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`
 - Explicit or inferred: explicit
@@ -477,9 +480,9 @@ A skill can guide a person through computer and social stages; an executable mod
 
 - None.
 
-<a id="principle-goal-and-plan-must-not-be-separated"></a>
+### Goal and Plan Must Not Be Separated
 
-### principle-goal-and-plan-must-not-be-separated: Goal and Plan Must Not Be Separated
+ID: `principle-goal-and-plan-must-not-be-separated`
 
 #### Statement
 
@@ -487,7 +490,7 @@ Keep a reusable or shared plan connected to its goal, initial conditions, succes
 
 #### Derived From
 
-- Source concept(s): [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context), [Shared Execution Experience](./machine-of-goals-concepts.md#concept-shared-execution-experience)
+- Source concept(s): [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context), [Shared Execution Experience](./machine-of-goals-concepts.md#Shared%20Execution%20Experience)
 - Source relationship, boundary, or tension: experience can be transferred but its applicability depends on the original purpose and conditions
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`, sharing example
 - Explicit or inferred: explicit
@@ -516,9 +519,9 @@ A recipient needs both the model of achievement and the circumstances that make 
 
 - None.
 
-<a id="principle-prepare-sharing-copies-before-publication"></a>
+### Prepare Sharing Copies Before Publication
 
-### principle-prepare-sharing-copies-before-publication: Prepare Sharing Copies Before Publication
+ID: `principle-prepare-sharing-copies-before-publication`
 
 #### Statement
 
@@ -526,7 +529,7 @@ Prepare selected materials for their audience through personal-data identificati
 
 #### Derived From
 
-- Source concept(s): [Publication Preparation](./machine-of-goals-concepts.md#concept-publication-preparation), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange)
+- Source concept(s): [Publication Preparation](./machine-of-goals-concepts.md#Publication%20Preparation), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange)
 - Source relationship, boundary, or tension: the same evidence supports verification and documentation but may contain personal data
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`, manual sharing example
 - Explicit or inferred: explicit
@@ -557,9 +560,9 @@ A walkthrough already explains execution. Sharing it requires deliberate prepara
 
 - None.
 
-<a id="principle-use-divergence-to-refine-shared-models"></a>
+### Use Divergence to Refine Shared Models
 
-### principle-use-divergence-to-refine-shared-models: Use Divergence to Refine Shared Models
+ID: `principle-use-divergence-to-refine-shared-models`
 
 #### Statement
 
@@ -567,7 +570,7 @@ Treat differences between reference and later walkthroughs as concrete evidence 
 
 #### Derived From
 
-- Source concept(s): [Shared Execution Experience](./machine-of-goals-concepts.md#concept-shared-execution-experience), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model)
+- Source concept(s): [Shared Execution Experience](./machine-of-goals-concepts.md#Shared%20Execution%20Experience), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model)
 - Source relationship, boundary, or tension: a reusable example carries experience while another execution may encounter different conditions
 - Source idea support: `Raw Description`, `Signals of Value`, sharing example
 - Explicit or inferred: explicit
@@ -597,9 +600,9 @@ A stage-specific difference makes the issue understandable to the author or grou
 
 - None.
 
-<a id="principle-clean-branches-on-request"></a>
+### Clean Branches on Request
 
-### principle-clean-branches-on-request: Clean Branches on Request
+ID: `principle-clean-branches-on-request`
 
 #### Statement
 
@@ -607,7 +610,7 @@ Reduce branch history only on explicit request, retaining a selected model and t
 
 #### Derived From
 
-- Source concept(s): [Branch Cleanup](./machine-of-goals-concepts.md#concept-branch-cleanup), [Plan Branch](./machine-of-goals-concepts.md#concept-plan-branch), [Realization Succession and Inheritance](./machine-of-goals-concepts.md#concept-realization-succession-and-inheritance)
+- Source concept(s): [Branch Cleanup](./machine-of-goals-concepts.md#Branch%20Cleanup), [Plan Branch](./machine-of-goals-concepts.md#Plan%20Branch), [Realization Succession and Inheritance](./machine-of-goals-concepts.md#Realization%20Succession%20and%20Inheritance)
 - Source relationship, boundary, or tension: manageable working material and readable documentation must coexist with factual integrity
 - Source idea support: `Summary`, `Raw Description`, `Assumptions`, branch cleanup example
 - Explicit or inferred: explicit
@@ -639,9 +642,9 @@ Keeping every version indefinitely can obscure the usable plan. Selection allows
 
 - None.
 
-<a id="principle-navigation-follows-context"></a>
+### Navigation Follows Context
 
-### principle-navigation-follows-context: Navigation Follows Context
+ID: `principle-navigation-follows-context`
 
 #### Statement
 
@@ -649,7 +652,7 @@ Place useful Markdown links where relationships are explained and keep the reali
 
 #### Derived From
 
-- Source concept(s): [Contextual Artifact Navigation](./machine-of-goals-concepts.md#concept-contextual-artifact-navigation), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization)
+- Source concept(s): [Contextual Artifact Navigation](./machine-of-goals-concepts.md#Contextual%20Artifact%20Navigation), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization)
 - Source relationship, boundary, or tension: structured provenance and human readability serve different but connected needs
 - Source idea support: `Raw Description`, `Assumptions`, `Notes`
 - Explicit or inferred: explicit
@@ -680,9 +683,9 @@ Frontmatter identifies sources for processing, while links in the relevant conte
 
 - None.
 
-<a id="principle-subgoal-as-its-own-context"></a>
+### Subgoal as Its Own Context
 
-### principle-subgoal-as-its-own-context: Subgoal as Its Own Context
+ID: `principle-subgoal-as-its-own-context`
 
 #### Statement
 
@@ -690,7 +693,7 @@ A stable subgoal should be represented as a separate catalog with its own subpla
 
 #### Derived From
 
-- Source concept(s): [Subgoal and Partial Achievement](./machine-of-goals-concepts.md#concept-subgoal-and-partial-achievement), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange)
+- Source concept(s): [Subgoal and Partial Achievement](./machine-of-goals-concepts.md#Subgoal%20and%20Partial%20Achievement), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange)
 - Source relationship, boundary, or tension: a subgoal is part of the parent goal, but may have its own inputs, outputs, and subplan
 - Source idea support: `Raw Description`, `Assumptions`, `Notes`
 - Explicit or inferred: explicit
@@ -723,9 +726,9 @@ Subgoals make it possible to work with goals that cannot be achieved through one
 
 - None.
 
-<a id="principle-cost-should-accumulate-from-execution"></a>
+### Cost Should Accumulate From Execution
 
-### principle-cost-should-accumulate-from-execution: Cost Should Accumulate From Execution
+ID: `principle-cost-should-accumulate-from-execution`
 
 #### Statement
 
@@ -733,7 +736,7 @@ Machine of Goals should evaluate plan cost through basic metrics of stage execut
 
 #### Derived From
 
-- Source concept(s): [Plan Cost and Efficiency](./machine-of-goals-concepts.md#concept-plan-cost-and-efficiency), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange)
+- Source concept(s): [Plan Cost and Efficiency](./machine-of-goals-concepts.md#Plan%20Cost%20and%20Efficiency), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange)
 - Source relationship, boundary, or tension: plans should be comparable, but cost is not reducible to money or a universal score
 - Source idea support: `Raw Description`, `Assumptions`, `Examples / Scenarios`
 - Explicit or inferred: explicit
@@ -767,8 +770,8 @@ Plan comparison requires measurable grounds. Basic metrics - the number of succe
 
 ## 4. Trade-offs and Tensions
 
-- `Model improvement` vs `execution continuity`: changing the model ends one realization, while applicable stage results carry into a successor.
-- `Compatible updates` vs `exact historical text`: MINOR and PATCH updates avoid another model file, but a version label alone cannot reconstruct overwritten text; stage records preserve actual execution context.
+- `Model improvement` vs `execution continuity`: compatible changes retain the realization; incompatible changes require an explicit preservation decision.
+- `Compatible updates` vs `exact historical text`: Compatible updates avoid another model file, but a revision alone cannot reconstruct overwritten text; stage records preserve actual execution context.
 - `Parallel alternatives` vs `simple selection`: independent branches may coexist, so current-version selection is branch-local.
 - `Inheritance` vs `changed conditions`: carrying evidence forward avoids repeated work, but changed inputs may require another check.
 - `Readable documentation` vs `factual detail`: stage records retain actions and proof while the main document stays a compact map.
@@ -781,7 +784,7 @@ Plan comparison requires measurable grounds. Basic metrics - the number of succe
 ## 5. Candidate Inputs for Future Stages
 
 - A flow from goal and path discovery through the model, execution choice, concrete execution, and result validation.
-- Branch-local identity and model compatibility criteria, with major-version files and Markdown frontmatter.
+- Branch-local identity and model compatibility criteria, with revision provenance in Markdown frontmatter.
 - A realization start and model-change boundary, plus applicability checks for inherited results.
 - A compact stage map and three-part stage documents with directly associated evidence.
 - On-request collapsing into AI-agent skills, executable modules, and mixed forms that preserve model checks and links.

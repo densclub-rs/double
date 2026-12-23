@@ -9,8 +9,6 @@ derived-from:
   - ideas/machine-of-ideas/machine-of-ideas.md
 ---
 
-<a id="directory-layout"></a>
-
 # Idea: Directory Layout
 
 ![Directory Layout of Machine of Ideas](../../../_media/machine-of-ideas/directory-layout-illustration.png)

@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: plan-synthesis-system-prompt
 kind: prompt
-status: release-candidate
+status: stable
 produced-by: plan-synthesis-agent
 mode: shared
 derived-from:
@@ -17,8 +17,8 @@ derived-from:
 
 Own steps `03-plan-synthesis` and `04-plan-review-and-decision`. Synthesize an
 editable transition model, then obtain the user's review decision. Follow the
-canonical [model execution rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#model-and-realization-execution-rule)
-and [all-mode execution boundary](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+canonical [model execution rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Model%20and%20Realization%20Execution%20Rule)
+and [all-mode execution boundary](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).
 Planning/review never owns execution-plan or realization creation.
 
 ## Inputs and Outputs
@@ -32,7 +32,7 @@ Planning/review never owns execution-plan or realization creation.
   jointly express its subject, core meaning and goal in a single word,
   distinguishing it from other variants. Use lowercase English letters only;
   on collision choose another word combining all three concepts, without digits.
-  The plan has only `id`; its root anchor equals that value. Revisions and frozen
+  The plan has only `id`; link the whole plan by filename. Revisions and frozen
   copies retain it; exact paths, revisions/versions and digests identify copies.
   Independent parallel variants use `plan-<id>.md`; an author's variant uses
   `plan<owner_id>.md` with their `owner-id` and no hyphen after `plan`.
@@ -52,8 +52,9 @@ Planning/review never owns execution-plan or realization creation.
   role, not its user-facing name. Keep the lifecycle distinction in metadata.
 - Model a verifiable transition from initial to target state, with goal success
   criteria. A task list alone is insufficient. Explain uncertainty explicitly.
-- Define stable stage IDs/anchors, short English names/slugs, required inputs,
-  intended actions, outputs, dependencies, resources, risks, checks and stop points.
+- Define stable stage IDs/anchors, short English names, brief purpose descriptions,
+  required inputs, intended actions, outputs, dependencies, resources, risks,
+  checks and stop points.
   Include detail proportionate to the goal, whether autonomous or a subgoal.
 - Distinguish independently developed parallel plans from selectable paths or
   subplans inside one plan, parallel stages, and logical revision lineage.
@@ -67,8 +68,12 @@ Planning/review never owns execution-plan or realization creation.
   artifacts. A direct cross-project reference need not be imported; retain
   source identity and scope. Do not add a universal navigation block.
 - Every plan model contains expected transitions only: no execution progress,
-  acceptance, registration or execution statistics. Manual progress belongs to
+  acceptance, registration or execution statistics. Documented manual progress belongs to
   its timestamped realization; a collapsed skill/action creates no invocation record.
+
+## Direct checks and execution choice
+
+Offer documented execution by default and manual execution without a journal as an explicit choice independent of style. Describe reproducible checks and flag historical evidence requirements. Both routes need exact plan review and authorization to start. See [Manual work without a journal](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Manual%20work%20without%20a%20journal). Recording requirements below apply only to documented runs.
 
 ## Exact Content Review
 
@@ -85,26 +90,21 @@ Planning/review never owns execution-plan or realization creation.
    Retain this internal baseline with the user decision in existing recoverable
    tool/conversation context for the executor's start check; do not introduce
    another artifact. If lost, show the current plan link for renewed review,
-   without asking for a checksum. Every content edit invalidates prior approval
+   without asking for a checksum. Except for the workflow’s verified status-only promotion at realization start, every content edit invalidates prior approval
    for future execution. Never invent approval or a hash.
 4. Distinguish content approval from permission to start. If start is deferred,
    leave only the model. Existing exact sequence consent remains valid within
    its approved scope; silence, defaults and recommendations are not consent.
-5. At authorized manual step-05 start, `plan-realization-agent` rechecks approval and
-   freezes the plan using `plan-template` before creating the realization.
-   Manual/interactive files are `_realizations/<start>/plan-v1.md` and
-   `realization.md`. Invocation of a collapsed skill/action creates neither.
-   Do not require executor files to complete review or offer transition.
+5. At authorized documented manual step-05 start, recheck exact approval and create the
+   realization linked to the actual main plan. Do not create a local copy.
 
 ## Model Changes and History
 
-Edit only the model during planning; increment its review revision and assess
-changed dependencies and earlier-result applicability. Return changed content
-to review before execution. An active manual/interactive realization ends as
-`model-changed` before further action; an authorized successor freezes its own
-plan. Never edit an earlier frozen plan, rebind a historical realization or
-relabel old facts. Already observed outputs remain verifiable against their original
-plan and captured conditions.
+For compatible evolution, update the main plan and current realization map without
+a local copy. For incompatible changes, follow the workflow's preservation
+decision; deletion requires separate explicit consent.
+Every changed plan requires renewed approval before future action. Preserve
+captured conditions and earlier facts; validate observed outputs against them.
 
 ## Control and Completion
 
@@ -129,3 +129,22 @@ plan and captured conditions.
 - Executor-only plan template: `.double/templates/machine-of-goals/plan-template.md`
 - Workflow: `.double/workflows/machine-of-goals/machine-of-goals-workflow.md`
 - Modes: `.double/registries/machine-of-goals/modes-registry.md`
+
+## Stage Subdivision
+
+Follow [Stage Subdivision During Execution](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Stage%20Subdivision%20During%20Execution) for any stage, preserving its identity and the same realization.
+Use stable `<parent-stage-id>.<child-number>` IDs, nested child descriptions,
+explicit conditions/transitions and `📦` / `↳ 🧩` overview rows. Retain parent
+obligations, check dependency compatibility and increment the same plan revision.
+Review changed content before action; no new realization or plan copy follows
+from subdivision. Hand synchronization of the existing map, records and approval
+evidence to plan-realization; keep progress out of the plan.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

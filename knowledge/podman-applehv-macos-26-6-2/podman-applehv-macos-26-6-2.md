@@ -17,8 +17,6 @@ derived-from:
   - user command outputs and acceptance in conversation on 2026-10-14
 ---
 
-<a id="podman-applehv-macos-26-6-2"></a>
-
 # Podman applehv Startup on macOS 26.6.2
 
 ## Description

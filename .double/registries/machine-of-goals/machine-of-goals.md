@@ -2,12 +2,12 @@
 style: double
 submodule: machine-of-goals
 mindmap-plugin: basic
-status: release-candidate
+status: stable
 ---
 
-# [Machine of Goals](../../.double.md)
+# [Machine of Goals](../../workflows/machine-of-goals/machine-of-goals.md)
 
-## [Registries](../registries.md)
+## Registries
 
 - [Agents Registry](./agents-registry.md)
 - [Modes Registry](./modes-registry.md)

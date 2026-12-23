@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: path-discovery-interaction-prompt
 kind: prompt
-status: release-candidate
+status: stable
 produced-by: path-discovery-agent
 mode: shared
 derived-from:
@@ -51,7 +51,7 @@ Keep stable path ids: `path-options.md` remains the evolving catalog of possible
 paths after planning, and new paths may be added later. Actual progress and
 evidence belong in documented realizations, outside the plan.
 
-Link `Source Goal`, give paths explicit anchors, and link a planned path to its
+Link `Source Goal`, give paths unique visible Markdown headings, and link a planned path to its
 plan element. Keep external authoritative artifacts as direct references unless
 adaptation is requested.
 
@@ -60,7 +60,7 @@ mode, responsible agent, and expected artifact when known.
 
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the
@@ -74,3 +74,12 @@ A No stops continuation without rejecting the completed result. If blocked,
 name the blocker and offer clarification or repair. At the workflow end, state
 completion instead of inventing a next step. After plan-stage execution, offer
 `06-plan-validation` before any further plan-stage execution.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

@@ -1,4 +1,5 @@
 ---
+double-repository: https://github.com/densclub-rs/double
 style: double
 submodule: machine-of-ideas
 id: idea-template
@@ -14,7 +15,9 @@ derived-from:
   - ideas/machine-of-ideas/machine-of-ideas-principles.md#principle-ask-and-integrate-open-questions
 ---
 
-# Template: Idea Artifact
+# Template: Idea
+
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
@@ -22,15 +25,15 @@ id: <idea-artifact-id>
 kind: idea-artifact
 status: draft
 produced-by: machine-of-ideas/idea-capture-agent
+double-repository: https://github.com/densclub-rs/double
+  # project-repository: <confirmed-project-repository-address; omit when absent>
 interaction-language: <language-code-or-name-used-for-dialogue>
 artifact-language: <language-code-or-name-used-for-this-artifact>
 derived-from:
   - <source-idea-or-conversation>
 ---
 
-<a id="<idea-artifact-id>"></a>
-
-# Idea: <Short title>
+# <Idea title>
 
 ## 1. Summary
 
@@ -77,7 +80,7 @@ Write freely, without unnecessary constraints.
 - What is still unclear?
 - Where does uncertainty remain?
 - Which questions should be asked to the human before this idea can mature?
-- When an answer has been supplied, first integrate it into the relevant main sections, then mark the question as done here.
+- When an answer has been supplied, first integrate it into the relevant main sections, then remove the answered question from this section.
 - Do not store answers, consequences, or resolved-question notes under the question itself.
 - Do not create a separate `Resolved Questions` section for normal idea questions.
 
@@ -87,6 +90,8 @@ Write freely, without unnecessary constraints.
 - Where are the boundaries?
 
 ## 11. Related Ideas
+
+List confirmed immediate sub-ideas by title and relative Markdown link here unless already linked as sub-ideas elsewhere in this artifact. Omit the list when none exist.
 
 - Similar or related thoughts
 
@@ -107,7 +112,7 @@ Concept artifact: [<Concept Artifact Title>](./<root-idea-id>-concepts.md)
 
 | Concept | Summary |
 | --- | --- |
-| [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-id>) | <one-sentence-description-of-the-concept> |
+| [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-heading>) | <one-sentence-description-of-the-concept> |
 
 ### 13.2 Principles
 
@@ -117,5 +122,5 @@ Principle artifact: [<Principle Artifact Title>](./<root-idea-id>-principles.md)
 
 | Principle | Statement | Related Concepts |
 | --- | --- | --- |
-| [`<principle-id>: <Principle Name>`](./<root-idea-id>-principles.md#<principle-id>) | <concise-normative-statement> | [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-id>) |
+| [`<principle-id>: <Principle Name>`](./<root-idea-id>-principles.md#<principle-heading>) | <concise-normative-statement> | [`<concept-id>: <Concept Name>`](./<root-idea-id>-concepts.md#<concept-heading>) |
 ```

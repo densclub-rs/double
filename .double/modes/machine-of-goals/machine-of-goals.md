@@ -2,14 +2,14 @@
 style: double
 submodule: machine-of-goals
 mindmap-plugin: basic
-status: release-candidate
+status: stable
 derived-from:
   - ../../workflows/machine-of-goals/machine-of-goals-workflow.md
 ---
 
 # [Machine of Goals](../../workflows/machine-of-goals/machine-of-goals.md)
 
-## [Modes](../modes.md)
+## Modes
 
 - [Clarification](./clarification/clarification.md)
 - [Research](./research/research.md)

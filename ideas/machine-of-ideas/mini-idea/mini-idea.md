@@ -9,8 +9,6 @@ derived-from:
   - ideas/machine-of-ideas/machine-of-ideas.md
 ---
 
-<a id="mini-idea"></a>
-
 # Idea: Mini-Idea
 
 ## 1. Summary

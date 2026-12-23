@@ -66,11 +66,10 @@ Optional source material:
 - create or update `13.2 Principles` and link it to
   `./<root-idea-id>-principles.md`
 - maintain a complete principle table whose principle names link to unique
-  explicit HTML anchors in the artifact and whose related concepts link to
-  unique explicit HTML anchors in the concept artifact
-- require every principle id to have exactly one matching explicit HTML anchor
-- add or preserve a compact backlink to the explicit root idea anchor matching
-  the root idea frontmatter `id`
+  visible Markdown headings in the artifact and whose related concepts link to
+  unique visible Markdown headings in the concept artifact
+- require each principle to have one readable heading and a separate stable ID
+- add or preserve a compact backlink to root idea file (without a fragment)
 - synchronize the table when principles or their concept relations change
 
 ## Supported Modes
@@ -110,7 +109,7 @@ Optional source material:
 - record an open question only in the `Questions` section of the corresponding principle
 - remind the user if individual principles still have questions in `Questions` that are available for discussion
 - integrate the user's answers into the active `principle artifact`
-- mark answered questions as done or remove them from the corresponding principle's `Questions` after integrating the answer into the artifact's main sections
+- remove answered questions from the corresponding principle's `Questions` after integrating the answer into the artifact's main sections
 - do not create a general `Open Questions` section in the principle artifact
 - do not store answers under questions and do not create a separate `Resolved Questions` section for ordinary principle questions
 - prepare candidate inputs for future stages without premature specification
@@ -148,3 +147,12 @@ The default mode, entry message policy, and repeat policy are defined in the wor
 ## Transition Rule
 
 The step is considered complete when a `principle-artifact` has been created in which the core principles are grounded in the input artifacts, distinguished from requirements and design decisions, and ready to serve as input for future stages.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

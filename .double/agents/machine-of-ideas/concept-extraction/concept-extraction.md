@@ -63,10 +63,9 @@ Optional source material:
 - after creating or updating the artifact, create or update
   `13. Development Artifacts > 13.1 Concepts` in the root idea
 - link the subsection to `./<root-idea-id>-concepts.md` and maintain a complete
-  table whose concept names link to unique explicit HTML anchors in the artifact
-- require every concept id to have exactly one matching explicit HTML anchor
-- add or preserve a compact backlink to the explicit root idea anchor matching
-  the root idea frontmatter `id`
+  table whose concept names link to unique visible Markdown headings in the artifact
+- require each concept to have one readable heading and a separate stable ID
+- add or preserve a compact backlink to root idea file (without a fragment)
 - synchronize the concept table when concepts are added, removed, renamed, or
   revised
 
@@ -104,7 +103,7 @@ Optional source material:
 - record each concept-level open question under the `Questions` subsection of the concept it belongs to
 - remind the user when unanswered concept `Questions` remain available for discussion
 - integrate user answers into the active `concept artifact`
-- after integrating an answer, mark the item as answered or remove it from the corresponding concept's `Questions` subsection
+- after integrating an answer, remove the answered item from the corresponding concept's `Questions` subsection
 - do not create an artifact-level `Open Questions` section in concept artifacts
 - do not store answers under questions or create a separate `Resolved Questions` section for normal concept questions
 - prepare candidate inputs for the next step `principle-synthesis`
@@ -138,3 +137,12 @@ Optional source material:
 The default mode, entry message policy, and repeat policy are defined in the workflow:
 
 - `.double/workflows/machine-of-ideas/machine-of-ideas-workflow.md`
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

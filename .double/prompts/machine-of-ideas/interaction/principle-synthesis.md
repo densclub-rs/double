@@ -34,15 +34,15 @@ By default, I will publish it next to the root idea as
 `<root-idea-id>-principles.md`. The root idea will remain the central navigation
 index: I will preserve its concept table and create or update
 `13.2 Principles` with a link to the artifact and a complete principle table.
-Every principle will link to its unique explicit anchor, and its related
-concepts will link to their unique explicit anchors in the concept artifact.
+Every principle will link to its unique visible Markdown heading, and its related
+concepts will link to their unique visible Markdown headings in the concept artifact.
 The principle artifact will link back to the root idea's explicit `idea-id`
 anchor. Relevant sub-ideas may be used as source material for that root
 principle artifact.
 
 If I ask open questions, your answers will be integrated into the active `principle-artifact`, not left only in the conversation.
 For principle artifacts, each unanswered item in the `Questions` subsection of a specific principle is an open question for that principle.
-After an answer is integrated into the appropriate main section, I will close the item in the corresponding principle's `Questions` subsection.
+After an answer is integrated into the appropriate main section, I will remove the item from the corresponding principle's `Questions` subsection.
 I will not store the answer under the question itself or create a separate `Resolved Questions` section for normal principle questions.
 
 If unresolved `Open Questions` already remain in the source idea, or unanswered concept `Questions` remain in the concept artifact, I should explicitly remind the user about them at step entry, but I should not block principle synthesis unless they prevent an honest principle artifact.
@@ -75,3 +75,12 @@ structured-choice rule: use exposed and permitted `request_user_input_async`,
 wait for the explicit response before dependent changes, and use a permitted
 alternative or text fallback if unavailable. Preserve free-form clarification
 and existing user choices; defaults and tool acknowledgements are not consent.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

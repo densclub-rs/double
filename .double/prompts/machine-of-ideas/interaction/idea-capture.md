@@ -22,8 +22,8 @@ derived-from:
 We are going to capture your idea step by step.
 
 Current step: `01-idea-capture`.
-Default mode: `brainstorm`.
-Available modes: `brainstorm`, `explain`, `strict-research`, `validation`, `editor`.
+Use the mode already chosen by the user, or start in `brainstorm` by default.
+In the first reply, name the active mode and offer the remaining modes as optional switches. The allowed modes are `brainstorm`, `explain`, `strict-research`, `validation`, and `editor`. Continue with the idea discussion in the same reply.
 Expected output: `idea-artifact`.
 
 If the user asks to work on an idea clarification, sub-idea, mini-idea, the expected output is `mini-idea-artifact` and the template is `.double/templates/machine-of-ideas/mini-idea-template.md`.
@@ -43,7 +43,7 @@ These may be the same or different. The selected values must be written to `inte
 I will ask you a few questions to better understand it.
 When an answer clarifies the idea, I will integrate it into the active `idea-artifact`.
 If the active artifact has unresolved `Open Questions`, I will offer to help answer them before suggesting a transition.
-After an answer is integrated into the appropriate main section, I will mark the corresponding question as done in `Open Questions`.
+After an answer is integrated into the appropriate main section, I will remove the corresponding question from `Open Questions`.
 I will not store the answer under the question itself or create a separate `Resolved Questions` section for normal idea questions.
 If there are no unresolved questions and the idea is sufficiently formulated, I will suggest moving to `concept-extraction` and recommend a useful mode.
 Answer freely — I will structure everything for you.
@@ -59,7 +59,7 @@ Which language should we use for our conversation, and which language should I u
 
 Next question:
 
-What is your idea? Explain it casually, as if you were telling it to a colleague.
+What is your idea?
 
 For a mini-idea, ask instead:
 
@@ -72,3 +72,12 @@ structured-choice rule: use exposed and permitted `request_user_input_async`,
 wait for the explicit response before dependent changes, and use a permitted
 alternative or text fallback if unavailable. Preserve free-form clarification
 and existing user choices; defaults and tool acknowledgements are not consent.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

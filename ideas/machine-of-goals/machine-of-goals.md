@@ -1,17 +1,16 @@
 ---
 id: machine-of-goals
 kind: idea-artifact
-status: release-candidate
+status: stable
 produced-by: machine-of-ideas/idea-capture-agent
 interaction-language: Russian
 artifact-language: English
 derived-from:
+  - user-approved stage subdivision during execution on 2026-11-19
   - user request on 2026-05-24
   - user clarification on 2026-10-21
   - user clarification on 2026-10-22
 ---
-
-<a id="machine-of-goals"></a>
 
 # Idea: Machine of Goals
 
@@ -57,6 +56,14 @@ Machine of Goals should become a machine for working with goals. It should help 
 
 A goal in this machine can be understood as a desired verifiable target state that can be achieved through the execution of a plan. Moving through the stages of the plan from the entry point to the exit, the subject achieves the goal or comes closer to it. A goal may be a program, a script, a website; or a social process: obtaining a document, celebrating a birthday, preparing food; or another result, if it can be described as a verifiable state.
 
+### adoption-in-an-existing-project
+
+An existing project can begin using the Machine of Goals on one task its participants already know well. Participants can either walk through a recent case using their own materials or start a new task directly with goal formulation and follow it through planning, execution and validation. What prompted the work, which decisions mattered, and how did they know the result was good enough? Past observations or the circumstances of the new task help describe the initial state, target state and checks in the project's own terms. The team can then try the resulting plan on the next comparable task using its usual tools, roles and records.
+
+When another project tries the plan, each shared step should make clear what its check establishes. The receiving team can choose a check suited to its conditions if it still establishes the expected result. Comparing the two walkthroughs can reveal a missing precondition or a limit on where the plan applies.
+
+A partial result can meet the most important need. Once participants can use that result, the remaining work may be worth much less to them. Preserve what was achieved and what remains, and ask whether the outstanding work still matters. Participants may continue, defer it, or finish with partial achievement.
+
 First, the system helps formulate the goal: what exactly should change, why it is needed, who is the subject of the goal, what result counts as success, what constraints exist, and why the goal matters.
 
 Then the machine searches for paths of realization. One goal may have several strategies: a direct path, a workaround path, a research path, a minimal path, a long-term path, a path through learning, a path through creating a tool, a path through delegation or automation.
@@ -65,11 +72,11 @@ After that, the system helps compose a plan for achieving the goal. The plan sho
 
 The plan is a model for future execution, comparable to an abstract class: it describes the structure of a transition, while a concrete execution supplies the actual conditions, actions, and results. Each stage explains its required input state, intended action, expected output state, and how that output can be checked. Stages have stable anchor IDs such as `S01` and short English names such as `Prepare Documents`, from which readable realization filenames such as `s01-prepare-documents.md` are formed. The model remains visible during execution; execution statuses belong to the realization, not to the model.
 
-The `branch` value identifies an independent line of plan development within a goal. For example, `double` may be the main branch and `lightweight` a parallel branch. A version change within `double` is evolution of that plan; creating `lightweight` establishes a separate plan with its own version history. Several retained major versions within one branch do not by themselves constitute parallel branches. A branch created from another branch may record its source branch and version.
+The `branch` value identifies an independent line of plan development within a goal. For example, `double` may be the main branch and `lightweight` a parallel branch. A version change within `double` is evolution of that plan; creating `lightweight` establishes a separate plan with its own version history. Retained historical revisions within one branch do not by themselves constitute parallel branches. A branch created from another branch may record its source branch and version.
 
-Plan versions use MAJOR.MINOR.PATCH to express the scale and compatibility of model changes. PATCH covers corrections that do not change the model's meaning. MINOR covers compatible additions or refinements, including stages or substages that preserve existing obligations. MAJOR covers changes that make the previous model incompatible with the new way of achieving the goal. Adding a prerequisite may be incompatible even if it is a small textual addition. Changing from manual guidance to a skill or script does not itself change the model version unless the model changes.
+Each model edit increases the branch-local `plan-revision` monotonically. Compatibility is assessed from its impact on stage identities, conditions, dependencies and recorded results, rather than from a semantic version number. Adding a prerequisite may be incompatible even when the textual change is small.
 
-MINOR and PATCH updates stay in the same Markdown model file. A MAJOR change preserves the previous model and creates another file, for example `plan-double-v1.md` at version `1.4.0` and `plan-double-v2.md` at version `2.0.0`. A parallel model may be `plan-lightweight-v1.md` at version `1.0.0`. The current version is selected within a branch, not globally across the goal. Branch and version metadata are stored in Markdown frontmatter; the model does not require separate YAML files or a separate catalog of plan releases. Version metadata alone does not reconstruct the exact earlier text overwritten by a MINOR or PATCH update; retained stage records preserve the actual execution context and checks.
+Compatible updates stay in the same main plan file and realization. For incompatible changes, the person chooses whether to preserve affected realizations with a local copy of their prior plan; deleting them requires separate consent. New realizations link the updated main plan. Branch and revision metadata identify provenance; retained stage records preserve the actual execution context and checks.
 
 A subgoal is a goal used within another goal's plan, not a separate goal type. Any goal may serve as a subgoal, and any subgoal may be pursued as an autonomous goal. The same goal may play both roles at once. These roles are determined by explicit relationships and plan integration boundaries, not by a `goal-scope` field. Workflow depth and plan detail depend on the goal's needs, not on its role.
 
@@ -79,7 +86,9 @@ Once the model is understandable enough to execute, the machine supports an inte
 
 Before algorithm execution, the machine should provide a mechanism for explaining the plan: which steps are performed, why they are performed in exactly this way, which plan parameters are controlled, which checks are mandatory, and where the stop points are located. The plan can be executed fully automatically, partially automatically, or interactively by stages. The user should be able to stop execution, change parameters, review a section of the plan, choose another exit, or return to the expanded form of the plan.
 
-Choosing manual execution moves the machine into an explicit execution state with a built-in flow that guides the person through the plan model. At each stage, the machine explains the input state, proposed action, expected output state, and check; helps carry out the action; records what happened and the supporting evidence; and uses the verified result to choose the next transition. A person can pause the walkthrough, supply evidence, or clarify the plan along the way.
+The owner can [select a style for a plan](../double-styles/double-styles.md#Discovery%20and%20plan%20selection). Whether to retain a walkthrough is a separate choice. Documented manual execution is the default. The owner can explicitly choose to work without a separate realization directory when the required results can be checked directly.
+
+Both routes require review of the current plan, authorization to act and verification of each stage's inputs and outputs. Without a journal, recheck the actual state when resuming. Report missing evidence as unverified. A read-only check changes nothing; restoring an agreed baseline requires permission. If an obligation requires historical evidence, retain it or stop and explain the gap.
 
 This flow applies to computer, social, and mixed environments. A stage may be performed through commands and applications, by visiting an institution, or through another human action. Screenshots, photographs, documents, command output, and observations can provide evidence, with a clear account of what was reported, what was observed, and what was actually checked.
 
@@ -87,7 +96,11 @@ The basic retained unit is one documented walkthrough, or concrete realization, 
 
 Each stage has its own Markdown document with three main parts: actual input state, performed actions, and observed output state. Checks, commands, deviations, decisions, and supporting evidence appear in the corresponding part. The main document opens these stage documents directly; additional indexes and repeated navigation are unnecessary. The walkthrough is both factual evidence of execution and readable documentation of how the result was obtained. Its main document can become an overview page and its stage documents a sequence of documentation pages without first reconstructing the experience from unrelated logs.
 
-The plan describes the transition model, while the walkthrough preserves the facts of a concrete execution. During a realization, the machine monitors whether its model has changed. If the model changes, the current realization ends with that reason recorded and a successor starts against the changed model. This also applies when a compatible model change updates the same file without creating another model file. The relationship between predecessor and successor is recorded in their main documents. The successor carries forward the records and evidence of unchanged stages; completed status is retained where the result remains applicable after checking dependencies and current conditions. A stage with unchanged text may still need rechecking if its inputs have changed. Inherited materials are included in the retained walkthrough so that a reader does not have to follow a chain of previous realizations to understand it.
+The plan describes expected transitions, while the walkthrough preserves facts. Compatible evolution can add stages, substages or transitions while keeping existing stage identities, meanings, applicable conditions and evidence intact. The realization continues against the evolving main plan without a local copy; add newly applicable stages to its map and review the changed plan before further action. Recheck dependencies and success criteria: a prior completion remains a historical fact, not automatic proof that newly added obligations are satisfied. Captured stage conditions and evidence preserve the basis of prior work.
+
+A person may discover during execution that a stage is too large and divide it into substages, using `<parent-stage-id>.1` and `<parent-stage-id>.2` inside the parent stage. This refinement continues the same realization. The parent keeps its identity, purpose and result obligations; substages make the remaining work understandable and verifiable. Their descriptions appear as subsections of the parent, with visually nested, icon-marked entries in the plan overview and realization map. Progress remains in the realization. Earlier work and its evidence remain factual history, and can support a substage only where their applicability is established. Completing the parts does not by itself establish the parent's required result. A change that replaces the parent's meaning or invalidates its execution context is a different kind of change, rather than mere subdivision.
+
+When a change is incompatible with existing records or identities, ask whether to preserve affected realizations. If preservation is chosen, retain the old plan locally and repair references before the change; otherwise offer deletion separately and delete only with explicit consent. Do not erase or reinterpret prior evidence. A successor realization may be used where appropriate, carrying results only after their applicability is checked. A new realization refers to the new main plan.
 
 Execution progress is visible in the realization's stage map, alongside the model, with the current stage, checked results, and remaining path clear. The model itself does not acquire `in progress` or `completed` markers. Documented walkthroughs and their evidence are retained for verification, documentation, and reuse. The main realization document, stage documents, and attachments provide this context without separate registration artifacts or a full plan snapshot for every clarification.
 
@@ -120,6 +133,8 @@ It is quite possible that other methodologies exist or will appear; in that case
 
 A skill provides reusable guidance for an agent; an automated action performs the covered actions in its environment and can produce ordinary logs without narrating every action as a manual walkthrough. Invoking a collapsed skill or automated action creates no Machine of Goals timestamped execution directory, frozen-plan copy, realization document, stage journal or additional index. Its reusable mechanism is the realization; the machine does not impose a second execution-history layer. Checks and user-selected authority remain binding. An automatic realization must validate the initial state, required intermediate results, and final state defined by the plan. **Creating reusable ways to achieve goals and exchanging them with their execution experience within the Double ecosystem is one of the central ideas of Machine of Goals.**
 
+Expected frequency belongs to individual stages, not to the plan as a whole. Some stages are expected to be performed few times, occasionally; others many times, recurrently. These are qualitative expectations without numeric thresholds or a strict single-pass limit. Either kind may be revisited when the plan’s transition conditions and control boundaries allow it. Each passage still requires its applicable input and output checks.
+
 Repeatability and automation are separate concerns. A manual walkthrough may serve as a reference for many later executions, while an executable realization may be used only once. Both manual and automatic experience can reveal changes needed in the model or its realizations. Exchange preserves the goal context, plan, relevant realizations, validation criteria, and selected documented walkthroughs with evidence prepared for the intended audience.
 
 A branch is the boundary for selecting a current model and cleaning up obsolete working material. On explicit request, the user can keep a selected current version of that branch, choose the realizations and evidence needed for further work or documentation, include useful inherited material in the retained walkthroughs, and remove earlier versions and their unneeded dependent artifacts. A retained realization of an earlier version remains an example of that version and keeps the model context needed to understand it; it is not relabeled as execution of a newer model. Cleanup leaves a readable, self-contained set and does not affect independent branches. Increasing a version never deletes history automatically. Cleanup is a separate requested operation, for example during preparation for documentation or export.
@@ -140,7 +155,7 @@ The idea of Machine of Goals is part of the Double ecosystem, just like the idea
 - achievement strategy
 - plan
 - independently evolving plan branches
-- branch-local model versions and major-version model files
+- branch-local model revisions and explicit preservation of incompatible prior contexts
 - explicit cleanup of obsolete branch versions and dependent artifacts
 - selectable path and subplan options
 - execution variants
@@ -150,7 +165,7 @@ The idea of Machine of Goals is part of the Double ecosystem, just like the idea
 - stable stage anchors and short English stage names
 - timestamp-named realization directories
 - realization stage map and separate three-part stage documents
-- successor realization and inherited stage results after a model change
+- optional successor realization and applicable inherited results after an execution boundary
 - visible progress of a concrete walkthrough
 - optional collapsing of manually demonstrated execution experience
 - AI-agent skill and automated-action forms
@@ -201,14 +216,14 @@ The idea of Machine of Goals is part of the Double ecosystem, just like the idea
 - One plan may contain several selectable paths or subplans with different costs and efficiencies.
 - Alternative achievement paths may remain options or subplans within a model, while independently maintained plans for the same goal have different `branch` values.
 - A version change within a branch is evolution; a new branch is a parallel plan with an independent version history.
-- MINOR and PATCH updates keep the model file; MAJOR changes preserve the previous model and create another branch-named model file.
-- The current version is chosen within a branch; earlier major versions in that branch do not by themselves represent parallel plans.
+- Compatible updates keep the main model file; incompatible changes require a preservation decision for affected realizations.
+- The current revision belongs to a branch; prior revisions do not by themselves represent parallel plans.
 - The plan is a model for execution; each stage connects an input state, action, expected output state, and check.
 - Stage anchor IDs remain stable and short English names produce readable stage filenames.
 - A documented walkthrough records concrete execution and simultaneously serves as evidence and readable documentation.
 - The machine includes an interactive manual execution flow for computer, social, and mixed environments.
 - Walkthrough evidence remains connected to the stages and results it substantiates.
-- A realization records its model file, branch, and starting version; a model change ends it and starts a linked successor while preserving the facts already recorded.
+- A realization records its model file, branch, and starting revision; compatible evolution can continue in the same realization while preserving recorded facts.
 - The successor inherits unchanged stage records and evidence, and retains completed status where inputs, dependencies, and results remain applicable.
 - Progress statuses belong to the realization's map, not to the plan model.
 - A realization uses a timestamp-named directory, a main Markdown document, separate stage documents with input state, actions, and output state, and supporting attachments.
@@ -239,7 +254,7 @@ The idea of Machine of Goals is part of the Double ecosystem, just like the idea
 - Machine of Ideas artifacts can be used as material for Machine of Goals; this is desirable, but not mandatory.
 - Constraints, resources, dependencies, risks, stage costs, and so on will need to be modeled and stored in Markdown artifact files produced by the machine of goals.
 - Goals are stored in the `double/goals` catalog.
-- Each goal is represented by a separate catalog and follows the universal naming principle [`Double layout naming convention`](../../Double.md#double-layout-naming-convention): the catalog name is written in `kebab-case`, and a Markdown file with the same name is created inside the catalog.
+- Each goal is represented by a separate catalog and follows the universal naming principle [`Double layout naming convention`](../../Double.md#Double%20layout%20naming%20convention): the catalog name is written in `kebab-case`, and a Markdown file with the same name is created inside the catalog.
 - Subgoals can be created as nested catalogs inside the goal catalog and use the same naming principle.
 - Machine of Goals artifacts are stored in the main catalog of the corresponding goal, so that the goal, its plans, explanations, parameters, checks, and executable algorithms remain in one working context.
 - Plans may be imported into another project with their goal context, relevant realizations, checks, and selected documented walkthroughs.
@@ -287,9 +302,9 @@ Export and reuse variants:
 
 A branch evolution and cleanup example:
 
-- The goal has a `double` branch with model `plan-double-v1.md` at version `1.4.0`; a major redesign creates `plan-double-v2.md` at version `2.0.0` within the same branch.
-- A separately maintained alternative has branch `lightweight`, model `plan-lightweight-v1.md`, and its own version history.
-- A realization records the selected branch, model file, and version. If its model changes, a successor realization carries forward applicable stage results and records the remaining work against the changed model.
+- The goal has a main `double` plan; compatible additions update that same plan and retain the ongoing realization.
+- A separately maintained alternative has branch `lightweight` and its own revision history.
+- A realization records the selected branch, model file, and version. Compatible evolution continues the realization with applicable results preserved; incompatible changes require an explicit preservation decision.
 - For export, the user requests keeping the current `double` model and selected walkthroughs, including useful inherited evidence. Earlier models and dependent materials that are no longer needed are removed; a retained historical example keeps its required model context. The `lightweight` branch remains independent.
 
 ## 8. Signals of Value
@@ -301,7 +316,7 @@ A branch evolution and cleanup example:
 - Machine of Goals is a foundation for agent-assisted planning inside the Double ecosystem.
 - Plan explanation, controlled parameters, stop points, and interactive execution make work with goals manageable rather than blindly automatic.
 - The exchange of collapsed plans creates practical value: successful ways of achieving goals can be reused, adapted, and improved.
-- Manual execution produces evidence and documentation together, preserving experience that another person can follow.
+- Documented manual execution preserves evidence and instructions another person can follow.
 - Sharing goals, plans, and reference walkthroughs supports practical knowledge within a small group.
 - Personal-data cleanup makes publication and exchange part of a considered sharing process.
 - Comparing later walkthroughs with reference examples reveals concrete differences that can improve the shared model.
@@ -351,10 +366,9 @@ double/
     my-first-goal/
       my-first-goal.md
       path-options.md
-      plan-double-v1.md
-      plan-double-v2.md
-      plan-lightweight-v1.md
-      realizations/
+      plan.md
+      plan-lightweight.md
+      _realizations/
         2026-10-21T14-30-25/
           realization.md
           s01-prepare-documents.md
@@ -362,10 +376,10 @@ double/
           attachments/
       my-first-subgoal/
         my-first-subgoal.md
-        plan-double-v1.md
+        plan.md
 ```
 
-The `double/goals` catalog is the root catalog of goals, and the `double/goals/goals.md` file describes this catalog. The `my-first-goal` catalog represents a separate goal, and its main artifact is `my-first-goal.md`. The nested `my-first-subgoal` catalog represents a subgoal, and its main artifact is `my-first-subgoal.md`. Separate Markdown model files distinguish branches and retained major versions; a subgoal can have its own models in its catalog. The example includes historical and parallel models to show the distinction, not to require several models for every goal. Files of Machine of Goals artifacts remain in the working context of the corresponding goal or subgoal.
+The `double/goals` catalog is the root catalog of goals, and the `double/goals/goals.md` file describes this catalog. The `my-first-goal` catalog represents a separate goal, and its main artifact is `my-first-goal.md`. The nested `my-first-subgoal` catalog represents a subgoal, and its main artifact is `my-first-subgoal.md`. Separate Markdown model files distinguish parallel plans; a subgoal can have its own models in its catalog. A realization normally links its main plan; a local historical copy is retained only when an incompatible change calls for preservation. Files of Machine of Goals artifacts remain in the working context of the corresponding goal or subgoal.
 
 `path-options.md` begins as the project artifact for discovering and comparing achievement paths, then remains their living catalog. The plan context identifies available execution variants and links the walkthroughs and supporting materials where they are relevant.
 
@@ -383,28 +397,29 @@ Concept artifact: [Machine of Goals Concepts](./machine-of-goals-concepts.md)
 
 | Concept | Summary |
 | --- | --- |
-| [Goal as Verifiable Target State](./machine-of-goals-concepts.md#concept-goal-as-verifiable-target-state) | A desired state whose achievement can be verified. |
-| [Initial State and Target State](./machine-of-goals-concepts.md#concept-initial-state-and-target-state) | The state pair that frames the transition toward a goal. |
-| [Success Criteria](./machine-of-goals-concepts.md#concept-success-criteria) | Criteria for achievement, partial achievement, failure, or review. |
-| [Realization Path](./machine-of-goals-concepts.md#concept-realization-path) | A possible achievement strategy that may become a route within a model or a separate plan branch. |
-| [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model) | A graph of expected states, actions, and checks, separate from concrete execution progress. |
-| [Plan Branch](./machine-of-goals-concepts.md#concept-plan-branch) | An independent plan lineage that distinguishes parallel alternatives from version evolution. |
-| [Plan Model Version](./machine-of-goals-concepts.md#concept-plan-model-version) | A compatibility-based model identity within a branch, with separate files for major changes. |
-| [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization) | One timestamped execution context with a stage map, model identity, and retained evidence. |
-| [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record) | A three-part input, actions, and output document with stage-linked checks and evidence. |
-| [Realization Succession and Inheritance](./machine-of-goals-concepts.md#concept-realization-succession-and-inheritance) | A linked successor preserves applicable results when a model change ends the current realization. |
-| [Contextual Artifact Navigation](./machine-of-goals-concepts.md#concept-contextual-artifact-navigation) | Meaningful local links and a direct stage map, with provenance in Markdown frontmatter. |
-| [Subgoal and Partial Achievement](./machine-of-goals-concepts.md#concept-subgoal-and-partial-achievement) | A goal used within another goal, with its own verifiable context. |
-| [Plan Cost and Efficiency](./machine-of-goals-concepts.md#concept-plan-cost-and-efficiency) | Execution-based and domain-specific measures of cost and result. |
-| [Plan Algorithmization](./machine-of-goals-concepts.md#concept-plan-algorithmization) | Making a model actionable through transitions, checks, parameters, and control boundaries. |
-| [Plan Explanation and Control](./machine-of-goals-concepts.md#concept-plan-explanation-and-control) | Explanation of states, actions, checks, and next transitions under user control. |
-| [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution) | Manual, mixed, and automatic forms, independent of repeatability and chosen by the user. |
-| [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization) | An optional reusable AI-agent skill, executable module, or combination linked to the source model. |
-| [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange) | Sharing a goal, selected plan branches, and usable execution examples with their context. |
-| [Branch Cleanup](./machine-of-goals-concepts.md#concept-branch-cleanup) | Explicit reduction of one branch to a self-contained useful model and execution context. |
-| [Publication Preparation](./machine-of-goals-concepts.md#concept-publication-preparation) | Selection, personal-data cleanup of copies, and review before publication or exchange. |
-| [Shared Execution Experience](./machine-of-goals-concepts.md#concept-shared-execution-experience) | Group learning from evidence-based comparison of reference and later walkthroughs. |
-| [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context) | The Markdown-based home of a goal, branch models, walkthroughs, and supporting materials. |
+| [Goal as Verifiable Target State](./machine-of-goals-concepts.md#Goal%20as%20Verifiable%20Target%20State) | A desired state whose achievement can be verified. |
+| [Initial State and Target State](./machine-of-goals-concepts.md#Initial%20State%20and%20Target%20State) | The state pair that frames the transition toward a goal. |
+| [Success Criteria](./machine-of-goals-concepts.md#Success%20Criteria) | Criteria for achievement, partial achievement, failure, or review. |
+| [Realization Path](./machine-of-goals-concepts.md#Realization%20Path) | A possible achievement strategy that may become a route within a model or a separate plan branch. |
+| [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model) | A graph of expected states, actions, and checks, separate from concrete execution progress. |
+| [Plan Branch](./machine-of-goals-concepts.md#Plan%20Branch) | An independent plan lineage that distinguishes parallel alternatives from version evolution. |
+| [Plan Model Version](./machine-of-goals-concepts.md#Plan%20Model%20Version) | A monotonically increasing revision within a branch; compatibility is evaluated separately. |
+| [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization) | One timestamped execution context with a stage map, model identity, and retained evidence. |
+| [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record) | A three-part input, actions, and output document with stage-linked checks and evidence. |
+| [Realization Succession and Inheritance](./machine-of-goals-concepts.md#Realization%20Succession%20and%20Inheritance) | An optional linked successor preserves applicable results when an execution boundary is needed. |
+| [Contextual Artifact Navigation](./machine-of-goals-concepts.md#Contextual%20Artifact%20Navigation) | Meaningful local links and a direct stage map, with provenance in Markdown frontmatter. |
+| [Subgoal and Partial Achievement](./machine-of-goals-concepts.md#Subgoal%20and%20Partial%20Achievement) | A goal used within another goal, with its own verifiable context. |
+| [Plan Cost and Efficiency](./machine-of-goals-concepts.md#Plan%20Cost%20and%20Efficiency) | Execution-based and domain-specific measures of cost and result. |
+| [Plan Algorithmization](./machine-of-goals-concepts.md#Plan%20Algorithmization) | Making a model actionable through transitions, checks, parameters, and control boundaries. |
+| [Plan Explanation and Control](./machine-of-goals-concepts.md#Plan%20Explanation%20and%20Control) | Explanation of states, actions, checks, and next transitions under user control. |
+| [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution) | Manual, mixed, and automatic forms, independent of repeatability and chosen by the user. |
+| [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization) | An optional reusable AI-agent skill, executable module, or combination linked to the source model. |
+| [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange) | Sharing a goal, selected plan branches, and usable execution examples with their context. |
+| [Branch Cleanup](./machine-of-goals-concepts.md#Branch%20Cleanup) | Explicit reduction of one branch to a self-contained useful model and execution context. |
+| [Publication Preparation](./machine-of-goals-concepts.md#Publication%20Preparation) | Selection, personal-data cleanup of copies, and review before publication or exchange. |
+| [Shared Execution Experience](./machine-of-goals-concepts.md#Shared%20Execution%20Experience) | Group learning from evidence-based comparison of reference and later walkthroughs. |
+| [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context) | The Markdown-based home of a goal, branch models, walkthroughs, and supporting materials. |
+| [Compatible Plan Evolution](./machine-of-goals-concepts.md#Compatible%20Plan%20Evolution) | Refine stages into visible substages within the same realization, preserving identities, obligations and applicable evidence. |
 
 ### 13.2 Principles
 
@@ -412,21 +427,21 @@ Principle artifact: [Machine of Goals Principles](./machine-of-goals-principles.
 
 | Principle | Statement | Related Concepts |
 | --- | --- | --- |
-| [Goal Verifiability Before Planning](./machine-of-goals-principles.md#principle-goal-verifiability-before-planning) | Begin with a verifiable target state before choosing tasks. | [Goal as Verifiable Target State](./machine-of-goals-concepts.md#concept-goal-as-verifiable-target-state), [Success Criteria](./machine-of-goals-concepts.md#concept-success-criteria), [Initial State and Target State](./machine-of-goals-concepts.md#concept-initial-state-and-target-state) |
-| [Plan as an Understandable Transition Graph](./machine-of-goals-principles.md#principle-plan-as-an-understandable-transition-graph) | Keep an understandable transition model separate from concrete execution progress. | [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Initial State and Target State](./machine-of-goals-concepts.md#concept-initial-state-and-target-state), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization) |
-| [Distinguish Branches from Versions](./machine-of-goals-principles.md#principle-distinguish-branches-from-versions) | Distinguish parallel branch identity from compatibility-based evolution within a branch. | [Plan Branch](./machine-of-goals-concepts.md#concept-plan-branch), [Plan Model Version](./machine-of-goals-concepts.md#concept-plan-model-version), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model) |
-| [Plan Is Project, Algorithm Is Realization](./machine-of-goals-principles.md#principle-plan-is-project-algorithm-is-realization) | Keep intended achievement distinct from its guided or executable embodiment. | [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Plan Algorithmization](./machine-of-goals-concepts.md#concept-plan-algorithmization), [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization) |
-| [Record a Realization at Its Start](./machine-of-goals-principles.md#principle-record-realization-at-start) | Create a timestamped, model-bound realization context when execution begins. | [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Contextual Artifact Navigation](./machine-of-goals-concepts.md#concept-contextual-artifact-navigation) |
-| [Preserve Execution as Evidence and Documentation](./machine-of-goals-principles.md#principle-preserve-documented-execution) | Preserve actual input, actions, output, and evidence as reusable documentation. | [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization), [Success Criteria](./machine-of-goals-concepts.md#concept-success-criteria) |
-| [Model Changes Start Successor Realizations](./machine-of-goals-principles.md#principle-model-changes-start-successor-realizations) | Make model changes explicit execution boundaries and inherit results by applicability. | [Realization Succession and Inheritance](./machine-of-goals-concepts.md#concept-realization-succession-and-inheritance), [Plan Model Version](./machine-of-goals-concepts.md#concept-plan-model-version), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record) |
-| [Repeatability Is Independent of Automation](./machine-of-goals-principles.md#principle-repeatability-independent-of-automation) | Allow repeated manual use without deriving lifecycle from automation registration. | [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange) |
-| [Automation Under User Control](./machine-of-goals-principles.md#principle-automation-under-user-control) | Choose execution and optional collapsing under user-selected control boundaries. | [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization), [Plan Explanation and Control](./machine-of-goals-concepts.md#concept-plan-explanation-and-control) |
-| [Explanation Before Execution](./machine-of-goals-principles.md#principle-explanation-before-execution) | Explain stage inputs, actions, expected outputs, and checks before acting. | [Plan Explanation and Control](./machine-of-goals-concepts.md#concept-plan-explanation-and-control), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record) |
-| [Collapsing Format Should Follow Goal Type](./machine-of-goals-principles.md#principle-collapsing-format-should-follow-goal-type) | Choose skills, executable modules, or mixtures to fit the goal and its environment. | [Collapsed Plan Realization](./machine-of-goals-concepts.md#concept-collapsed-plan-realization), [Interactive and Automatic Execution](./machine-of-goals-concepts.md#concept-interactive-and-automatic-execution), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context) |
-| [Goal and Plan Must Not Be Separated](./machine-of-goals-principles.md#principle-goal-and-plan-must-not-be-separated) | Preserve goal, conditions, checks, and example context when reusing a plan. | [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context), [Shared Execution Experience](./machine-of-goals-concepts.md#concept-shared-execution-experience) |
-| [Prepare Sharing Copies Before Publication](./machine-of-goals-principles.md#principle-prepare-sharing-copies-before-publication) | Select, clean, and review sharing copies while preserving private factual originals. | [Publication Preparation](./machine-of-goals-concepts.md#concept-publication-preparation), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange) |
-| [Use Divergence to Refine Shared Models](./machine-of-goals-principles.md#principle-use-divergence-to-refine-shared-models) | Use stage-specific differences and evidence to improve shared understanding and models. | [Shared Execution Experience](./machine-of-goals-concepts.md#concept-shared-execution-experience), [Stage Execution Record](./machine-of-goals-concepts.md#concept-stage-execution-record), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model) |
-| [Clean Branches on Request](./machine-of-goals-principles.md#principle-clean-branches-on-request) | Remove obsolete branch history explicitly while keeping retained evidence self-contained. | [Branch Cleanup](./machine-of-goals-concepts.md#concept-branch-cleanup), [Plan Branch](./machine-of-goals-concepts.md#concept-plan-branch), [Realization Succession and Inheritance](./machine-of-goals-concepts.md#concept-realization-succession-and-inheritance) |
-| [Navigation Follows Context](./machine-of-goals-principles.md#principle-navigation-follows-context) | Use direct stage navigation and meaningful local links with provenance in frontmatter. | [Contextual Artifact Navigation](./machine-of-goals-concepts.md#concept-contextual-artifact-navigation), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context), [Documented Plan Realization](./machine-of-goals-concepts.md#concept-documented-plan-realization) |
-| [Subgoal as Its Own Context](./machine-of-goals-principles.md#principle-subgoal-as-its-own-context) | Give a stable subgoal its own verifiable context and subplan. | [Subgoal and Partial Achievement](./machine-of-goals-concepts.md#concept-subgoal-and-partial-achievement), [Goal Artifact Context](./machine-of-goals-concepts.md#concept-goal-artifact-context), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange) |
-| [Cost Should Accumulate From Execution](./machine-of-goals-principles.md#principle-cost-should-accumulate-from-execution) | Evaluate cost through execution experience and domain-specific criteria. | [Plan Cost and Efficiency](./machine-of-goals-concepts.md#concept-plan-cost-and-efficiency), [Plan as Transition Model](./machine-of-goals-concepts.md#concept-plan-as-transition-model), [Plan Exchange](./machine-of-goals-concepts.md#concept-plan-exchange) |
+| [Goal Verifiability Before Planning](./machine-of-goals-principles.md#Goal%20Verifiability%20Before%20Planning) | Begin with a verifiable target state before choosing tasks. | [Goal as Verifiable Target State](./machine-of-goals-concepts.md#Goal%20as%20Verifiable%20Target%20State), [Success Criteria](./machine-of-goals-concepts.md#Success%20Criteria), [Initial State and Target State](./machine-of-goals-concepts.md#Initial%20State%20and%20Target%20State) |
+| [Plan as an Understandable Transition Graph](./machine-of-goals-principles.md#Plan%20as%20an%20Understandable%20Transition%20Graph) | Keep an understandable transition model separate from concrete execution progress. | [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Initial State and Target State](./machine-of-goals-concepts.md#Initial%20State%20and%20Target%20State), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization) |
+| [Distinguish Branches from Versions](./machine-of-goals-principles.md#Distinguish%20Branches%20from%20Versions) | Distinguish parallel branch identity from compatibility-based evolution within a branch. | [Plan Branch](./machine-of-goals-concepts.md#Plan%20Branch), [Plan Model Version](./machine-of-goals-concepts.md#Plan%20Model%20Version), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model) |
+| [Plan Is Project, Algorithm Is Realization](./machine-of-goals-principles.md#Plan%20Is%20Project,%20Algorithm%20Is%20Realization) | Keep intended achievement distinct from its guided or executable embodiment. | [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Plan Algorithmization](./machine-of-goals-concepts.md#Plan%20Algorithmization), [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization) |
+| [Record a Realization at Its Start](./machine-of-goals-principles.md#Record%20a%20Realization%20at%20Its%20Start) | Create a timestamped, model-bound realization context when a documented run begins. | [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Contextual Artifact Navigation](./machine-of-goals-concepts.md#Contextual%20Artifact%20Navigation) |
+| [Preserve Execution as Evidence and Documentation](./machine-of-goals-principles.md#Preserve%20Execution%20as%20Evidence%20and%20Documentation) | Preserve actual input, actions, output, and evidence as reusable documentation. | [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Success Criteria](./machine-of-goals-concepts.md#Success%20Criteria) |
+| [Preserve Continuity Through Plan Evolution](./machine-of-goals-principles.md#Preserve%20Continuity%20Through%20Plan%20Evolution) | Continue compatible evolution and stage subdivision in the same realization while preserving facts and parent obligations; handle incompatible change explicitly. | [Realization Succession and Inheritance](./machine-of-goals-concepts.md#Realization%20Succession%20and%20Inheritance), [Plan Model Version](./machine-of-goals-concepts.md#Plan%20Model%20Version), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record) |
+| [Repeatability Is Independent of Automation](./machine-of-goals-principles.md#Repeatability%20Is%20Independent%20of%20Automation) | Allow repeated manual use without deriving lifecycle from automation registration. | [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange) |
+| [Automation Under User Control](./machine-of-goals-principles.md#Automation%20Under%20User%20Control) | Choose execution and optional collapsing under user-selected control boundaries. | [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization), [Plan Explanation and Control](./machine-of-goals-concepts.md#Plan%20Explanation%20and%20Control) |
+| [Explanation Before Execution](./machine-of-goals-principles.md#Explanation%20Before%20Execution) | Explain stage inputs, actions, expected outputs, and checks before acting. | [Plan Explanation and Control](./machine-of-goals-concepts.md#Plan%20Explanation%20and%20Control), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record) |
+| [Collapsing Format Should Follow Goal Type](./machine-of-goals-principles.md#Collapsing%20Format%20Should%20Follow%20Goal%20Type) | Choose skills, executable modules, or mixtures to fit the goal and its environment. | [Collapsed Plan Realization](./machine-of-goals-concepts.md#Collapsed%20Plan%20Realization), [Interactive and Automatic Execution](./machine-of-goals-concepts.md#Interactive%20and%20Automatic%20Execution), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context) |
+| [Goal and Plan Must Not Be Separated](./machine-of-goals-principles.md#Goal%20and%20Plan%20Must%20Not%20Be%20Separated) | Preserve goal, conditions, checks, and example context when reusing a plan. | [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context), [Shared Execution Experience](./machine-of-goals-concepts.md#Shared%20Execution%20Experience) |
+| [Prepare Sharing Copies Before Publication](./machine-of-goals-principles.md#Prepare%20Sharing%20Copies%20Before%20Publication) | Select, clean, and review sharing copies while preserving private factual originals. | [Publication Preparation](./machine-of-goals-concepts.md#Publication%20Preparation), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange) |
+| [Use Divergence to Refine Shared Models](./machine-of-goals-principles.md#Use%20Divergence%20to%20Refine%20Shared%20Models) | Use stage-specific differences and evidence to improve shared understanding and models. | [Shared Execution Experience](./machine-of-goals-concepts.md#Shared%20Execution%20Experience), [Stage Execution Record](./machine-of-goals-concepts.md#Stage%20Execution%20Record), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model) |
+| [Clean Branches on Request](./machine-of-goals-principles.md#Clean%20Branches%20on%20Request) | Remove obsolete branch history explicitly while keeping retained evidence self-contained. | [Branch Cleanup](./machine-of-goals-concepts.md#Branch%20Cleanup), [Plan Branch](./machine-of-goals-concepts.md#Plan%20Branch), [Realization Succession and Inheritance](./machine-of-goals-concepts.md#Realization%20Succession%20and%20Inheritance) |
+| [Navigation Follows Context](./machine-of-goals-principles.md#Navigation%20Follows%20Context) | Use direct stage navigation and meaningful local links with provenance in frontmatter. | [Contextual Artifact Navigation](./machine-of-goals-concepts.md#Contextual%20Artifact%20Navigation), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context), [Documented Plan Realization](./machine-of-goals-concepts.md#Documented%20Plan%20Realization) |
+| [Subgoal as Its Own Context](./machine-of-goals-principles.md#Subgoal%20as%20Its%20Own%20Context) | Give a stable subgoal its own verifiable context and subplan. | [Subgoal and Partial Achievement](./machine-of-goals-concepts.md#Subgoal%20and%20Partial%20Achievement), [Goal Artifact Context](./machine-of-goals-concepts.md#Goal%20Artifact%20Context), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange) |
+| [Cost Should Accumulate From Execution](./machine-of-goals-principles.md#Cost%20Should%20Accumulate%20From%20Execution) | Evaluate cost through execution experience and domain-specific criteria. | [Plan Cost and Efficiency](./machine-of-goals-concepts.md#Plan%20Cost%20and%20Efficiency), [Plan as Transition Model](./machine-of-goals-concepts.md#Plan%20as%20Transition%20Model), [Plan Exchange](./machine-of-goals-concepts.md#Plan%20Exchange) |

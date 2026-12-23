@@ -3,6 +3,9 @@
 # Goal (archived): https://github.com/densclub-rs/double/blob/double-installer-0.1.5-rc/goals/double-installer/double-installer.md
 set -euo pipefail
 
+# Release packaging verifies this value against the immutable release tag.
+installer_version='0.1.19'
+
 # Git Bash needs LF jq output, literal JSON string values and explicit native
 # input filenames: MSYS conversion is unreliable for paths containing quotes.
 case "${OSTYPE:-}" in
@@ -56,6 +59,7 @@ usage() {
   cat <<'EOF'
 Double Installer
 
+  double-installer.sh --version
   double-installer.sh help
   double-installer.sh explain
   double-installer.sh doctor
@@ -63,30 +67,37 @@ Double Installer
   double-installer.sh download --machine ID [--version VERSION] [--channel CHANNEL]
   double-installer.sh download [--all]   (all machines: stable -> rc)
   double-installer.sh install ...   (alias of download)
-  double-installer.sh add --project DIR --machine ID [--agent codex|claude] [--version VERSION] [--channel CHANNEL] [--yes]
-  double-installer.sh dev --source DOUBLE_DIR --project DIR --machine ID [--agent codex|claude] [--yes]
-  double-installer.sh remove --project DIR --machine ID [--yes]
-  double-installer.sh status [--json]
-  double-installer.sh update --project DIR --machine ID [--channel CHANNEL] [--non-interactive]
-  double-installer.sh add --global [--agent codex|claude] [--machine ID] [--channel CHANNEL] [--yes]
-  double-installer.sh update --global [--agent codex|claude] [--machine ID] [--channel CHANNEL]
-  double-installer.sh remove --global --machine ID [--agent codex|claude] [--yes]
-  double-installer.sh update-all [--channel CHANNEL] [--non-interactive]
-  double-installer.sh backups-clean [--project DIR] [--machine ID] [--yes]
+  double-installer.sh add --project [DIR] --machine ID [--agent codex|claude] [--version VERSION] [--channel CHANNEL] [--yes]
+  double-installer.sh add --project [DIR] [--all] [--agent codex|claude] [--channel CHANNEL] [--yes]
+  double-installer.sh dev --source DOUBLE_DIR --project [DIR] --machine ID [--agent codex|claude] [--yes]
+  double-installer.sh dev --self [--yes]
+  double-installer.sh remove --project [DIR] --machine ID [--yes]
+  double-installer.sh status [--project [DIR]] [--json]
+  double-installer.sh update --project [DIR] --machine ID [--channel CHANNEL] [--non-interactive]
+  double-installer.sh update --project [DIR] [--all] [--channel CHANNEL] [--non-interactive]
+  double-installer.sh update [--all] [--channel CHANNEL] [--non-interactive]
+  double-installer.sh add --global [--agent codex|claude|antigravity] [--machine ID] [--channel CHANNEL] [--yes]
+  double-installer.sh update --global [--agent codex|claude|antigravity] [--machine ID] [--channel CHANNEL]
+  double-installer.sh remove --global --machine ID [--agent codex|claude|antigravity] [--yes]
+  double-installer.sh update-all [--channel CHANNEL] [--non-interactive] [--backup-policy keep|delete|ask]
+  double-installer.sh clean all|backups|cache [--machine ID] [--keep-latest] [--yes]
+  double-installer.sh clean backups [--project [DIR]] [--machine ID] [--keep-latest] [--yes]
   double-installer.sh cron-add --schedule 'CRON EXPRESSION'
   double-installer.sh cron-remove
   double-installer.sh uninstall-all [--yes]
 
 Use COMMAND --help or COMMAND --explain for detailed command guidance.
 Bulk selection: one latest version per machine, stable then rc.
-add lists detected agents and asks to integrate all; decline keeps shared skills only.
+add lists detected agents and offers applicable dedicated integrations; decline keeps shared skills only.
 Non-terminal input defaults to shared skills; --agent selects an explicit adapter.
 add --global installs globally; update --global updates registered machines.
 Download/install only cache packages; add integrates projects or global agents.
 add automatically downloads missing releases; a separate download is optional.
 Minimal flow: [doctor] -> releases -> add.
-Local development: dev copies working machine directories without GitHub access.
-Agent skills: ~/.agents/skills (Codex), ~/.claude/skills (Claude Code).
+Local development: dev copies working machine directories and source styles without GitHub access.
+add/update also synchronize the latest stable styles-* library release; custom/ is preserved.
+Agent skills: ~/.agents/skills (shared), ~/.claude/skills (Claude Code),
+~/.gemini/config/skills (global Antigravity).
 CLAUDE_CONFIG_DIR overrides the Claude directory; foreign skills are preserved.
 
 Default state root: ~/.local/state/double
@@ -94,6 +105,17 @@ DOUBLE_STATE_DIR overrides the state root for isolated tests.
 Implemented: all listed commands.
 Installation and usage instructions:
 https://github.com/densclub-rs/double/blob/066bd419c649ca0fa20bc77d11fb21a54f35af97/knowledge/double-installer/double-installer.md
+Project selection:
+  --project [DIR]          Omit DIR to use the current directory.
+
+Common automation options:
+  --non-interactive         Never prompt; required consent needs --yes.
+  --yes                    Approve consent for add/dev/remove/clean/uninstall-all.
+  --backup-policy POLICY   add/dev/update/update-all: keep, delete, or ask (default).
+                           Non-interactive defaults to keep; ask is incompatible.
+                           --yes suppresses optional prompts and retains backups
+                           unless --backup-policy delete is specified.
+
 EOF
   machine_aliases
 }
@@ -250,8 +272,9 @@ EOF
       cat <<'EOF'
 add
   Install machine files and register skills with selected AI agents.
-  Usage: double-installer.sh add --project DIR --machine ID [--agent codex|claude] [--version VERSION] [--channel stable|rc] [--yes]
-         double-installer.sh add --global [--agent codex|claude] [--machine ID] [--channel stable|rc] [--yes]
+  Usage: double-installer.sh add --project [DIR] --machine ID [--agent codex|claude] [--version VERSION] [--channel stable|rc] [--yes]
+         double-installer.sh add --project [DIR] [--all] [--agent codex|claude] [--channel stable|rc] [--yes]
+         double-installer.sh add --global [--agent codex|claude|antigravity] [--machine ID] [--channel stable|rc] [--yes]
   Prefer stable, then rc; newest numeric version within that channel.
   --channel restricts selection; --version accepts an exact numeric version.
   Prerelease installation requires confirmation, even with explicit --channel.
@@ -264,18 +287,19 @@ add
   verified mechanism as download, or reuses and revalidates a cached archive.
   Minimal flow: [doctor] -> releases -> add. releases helps choose the machine;
   add refreshes release selection itself and checks dependencies automatically.
-  Without --agent, list detected agents and ask whether to integrate all of them.
+  Without --agent, list detected agents and show the shared integration path.
+  When dedicated integrations are available, ask whether to add the listed paths.
   No (the default) writes only DIR/.agents/skills or ~/.agents/skills globally.
-  Yes reuses that shared skill for compatible agents and adds dedicated roots
-  where required (currently Claude Code's .claude/skills). Each operation is
+  Yes also adds detected Claude Code and global Antigravity dedicated roots. Each operation is
   independent. No agents or non-terminal input selects shared skills only;
   --agent selects an explicit adapter without this list or prompt.
   --agent codex uses the same standard shared root; --agent claude explicitly
   creates DIR/.claude/skills or the global Claude skills root. Claude Code is not
-  assumed to discover the shared root automatically. Omitted global --machine
-  selects all machines, preferring stable, then rc. Global skills live
-  in ~/.agents/skills and ~/.claude/skills (CLAUDE_CONFIG_DIR overrides Claude).
-  Repeating global add may attach/repair skills; existing payloads are not upgraded.
+  assumed to discover the shared root automatically. Omitted --machine (or
+  --all) selects all available machines, preferring stable, then rc. Global skills live
+  in ~/.agents/skills, ~/.claude/skills (CLAUDE_CONFIG_DIR overrides Claude),
+  and ~/.gemini/config/skills for Antigravity. --agent antigravity is global only.
+  Repeating add may attach/repair skills; existing payloads are not upgraded.
   Use update for upgrades. Download and verify packages; track payload and skills
   in the registry. Refuse foreign skill collisions. Agent operations are independent:
   failures roll back only that agent; retain payload and successful registrations,
@@ -287,7 +311,14 @@ EOF
       cat <<'EOF'
 dev
   Copy a machine from a local Double working directory into a test project.
-  Usage: double-installer.sh dev --source DOUBLE_DIR --project DIR --machine ID [--agent codex|claude] [--yes]
+  Usage: double-installer.sh dev --source DOUBLE_DIR --project [DIR] --machine ID [--agent codex|claude] [--yes]
+  Usage: double-installer.sh dev --self [--yes]
+  Run --self from the Double checkout root to copy Double skills into
+  .agents/skills and sync the local versioned styles/ library globally.
+  Existing skill hardlinks become independent copies. Rerun to refresh.
+  Use --yes to replace differing copies without a prompt. Keep custom/
+  styles and unrelated skills. No network or machine installation is needed.
+  The separate project requirement below applies only to --source.
   Copy all regular files under .double/<category>/<machine>/, including skills
   and support files, regardless of status or Git tracking. Other machines and
   user ideas/goals/knowledge are excluded. Source and project must be separate,
@@ -298,6 +329,7 @@ dev
   Back up an existing payload before replacement; unregistered directories
   require adoption confirmation (or --yes). Preserve foreign skill directories.
   Agent selection and independent skill registration follow add semantics.
+  Project installations maintain a guarded AGENTS.md section and a CLAUDE.md import.
   update/update-all replace local development with a published stable or RC,
   preferring stable, regardless of its numeric version. With no eligible release
   keep the development copy. Published GitHub dev packages are ignored.
@@ -308,23 +340,29 @@ EOF
       cat <<'EOF'
 remove
   Remove registered machine files and update the registry, preserving unrelated files.
-  Usage: double-installer.sh remove --project DIR --machine ID [--yes]
-         double-installer.sh remove --global --machine ID [--agent codex|claude] [--yes]
+  Project instruction sections are updated; user instructions and imports are preserved.
+  Usage: double-installer.sh remove --project [DIR] --machine ID [--yes]
+         double-installer.sh remove --global --machine ID [--agent codex|claude|antigravity] [--yes]
   Global removal with --agent detaches that agent; other connections retain the
   shared payload. Removing all connections also removes the global payload.
   Destructive removal requires confirmation or --yes. Cache and existing backups
-  are separate; use backups-clean or uninstall-all when appropriate.
+  are separate; use clean backups or uninstall-all when appropriate.
 EOF
       ;;
     status)
       cat <<'EOF'
 status
   Show downloaded machine archives and all registered local/global installations.
-  Usage: double-installer.sh status [--json]
+  Usage: double-installer.sh status [--project [DIR]] [--json]
   Default output includes an archive table followed by projects with nested
   machine/version/channel lists, colored in terminals. NO_COLOR or TERM=dumb disables colors; redirected output is plain.
   --json emits one object: archives and installations arrays, with no headings
   or ANSI colors. Archive records contain machine, version, channel and archive.
+  --project [DIR] shows only that project's registered installations, omitting
+  the shared archive catalog. Omit DIR to use the current directory. In JSON
+  project mode, archives is empty and installations is filtered to the project.
+  Shows skill files hardlinked to .double/skills in the selected or current
+  project. JSON includes a hardlinked_skills array when matches are found.
   Reads local state only; it neither queries GitHub nor rechecks archive hashes.
 EOF
       ;;
@@ -332,20 +370,28 @@ EOF
       cat <<'EOF'
 update
   Update registered project or global machines; use add for initial installation.
-  Usage: double-installer.sh update --project DIR --machine ID [--channel stable|rc] [--non-interactive]
-         double-installer.sh update --global [--agent codex|claude] [--machine ID] [--channel stable|rc] [--non-interactive]
+  Usage: double-installer.sh update --project [DIR] --machine ID [--channel stable|rc] [--non-interactive]
+         double-installer.sh update --project [DIR] [--all] [--channel stable|rc] [--non-interactive]
+         double-installer.sh update [--all] [--channel stable|rc] [--non-interactive]
+         double-installer.sh update --global [--agent codex|claude|antigravity] [--machine ID] [--channel stable|rc] [--non-interactive]
   Project updates retain the recorded channel unless explicitly overridden.
+  RC installations automatically promote to stable at the same or a newer version.
+  Without --machine, or with --all, update every registered machine in the
+  project and list available machines that can be added separately.
+  Without --project or --global, update all registered project and global installations.
   Global selection defaults to stable, then rc. Only registered global
   machines are updated; --agent filters by an existing agent connection. It never
   discovers or registers new agents. Use add --global for new connections.
   Global payload lives in installer state; tracked skill entry points connect
-  ~/.agents/skills (Codex) and ~/.claude/skills (Claude Code). CLAUDE_CONFIG_DIR
+  ~/.agents/skills (shared), ~/.claude/skills (Claude Code), and
+  ~/.gemini/config/skills (Antigravity). CLAUDE_CONFIG_DIR
   overrides the Claude root. Foreign skills are preserved; collisions are refused.
   Download/verify newer packages, back up replaced files, then update the registry.
   Local development installations instead select stable, then RC by default,
   regardless of numeric version; no eligible release leaves the local copy intact.
   Published installations do not downgrade versions. Interactive updates offer backup cleanup;
-  --non-interactive retains backups. Does not upgrade this installer script.
+  --non-interactive retains backups by default. --backup-policy delete removes
+  newly created backups without prompting; keep retains them. Does not upgrade this installer script.
 EOF
       ;;
     update-all)
@@ -355,21 +401,37 @@ update-all
   Group machines alphabetically, then visit their projects in path order.
   Show indented results per installation and a final success/failure summary.
   Usage: double-installer.sh update-all [--channel stable|rc] [--non-interactive]
-  Project entries retain their channel; global entries use stable -> rc
+  RC entries promote to stable at the same or a newer version. Other project
+  entries retain their channel; global entries use stable -> rc
   unless --channel overrides it. Download verified updates, back up replacements
   and update registry records. Release installations never downgrade versions.
   Local development copies select stable, then RC, regardless of version.
   Continue across entries;
   any failed update causes a nonzero final exit.
   Does not update cache-only machines, add new machines/agents or upgrade the
-  installer itself. --non-interactive keeps backups and suppresses cleanup prompts.
+  installer itself. --non-interactive keeps backups by default and never prompts.
+  Use --backup-policy delete to delete newly created backups automatically,
+  or --backup-policy keep to retain them. ask is interactive only.
+EOF
+      ;;
+    clean)
+      cat <<'EOF'
+clean
+  Remove installer backups, downloaded archives or both after one confirmation.
+  Usage: double-installer.sh clean all|backups|cache [--machine ID] [--keep-latest] [--yes]
+  Only clean backups accepts --project [DIR] (current directory if omitted).
+  Cache is shared across projects. all selects both backups and cache.
+  --keep-latest retains the newest backup per project and machine by metadata
+  modification time, and the highest numeric version per machine and channel.
+  Review paths and estimated disk usage before deletion. Use --yes to approve
+  without a prompt. Installed machines, styles and cron jobs are unaffected.
 EOF
       ;;
     backups-clean)
       cat <<'EOF'
 backups-clean
-  Delete saved installer backups, optionally limited to one project or machine.
-  Usage: double-installer.sh backups-clean [--project DIR] [--machine ID] [--yes]
+  Compatibility alias for clean backups.
+  Usage: double-installer.sh backups-clean [--project [DIR]] [--machine ID] [--yes]
   With no filters, select all owned backups. Show selected backups and require
   confirmation or --yes. Does not uninstall machines or clear downloaded archives.
 EOF
@@ -408,7 +470,7 @@ EOF
     *) usage_error "Unknown command: $1" ;;
   esac
   case "$1" in
-    releases|download|install|add|dev|remove|update|backups-clean) machine_aliases ;;
+    releases|download|install|add|dev|remove|update|clean|backups-clean) machine_aliases ;;
   esac
 }
 
@@ -430,7 +492,7 @@ JSON processing requires jq, and packages use tar and a SHA-256 utility.
 Command explanations:
 EOF
   local name
-  for name in help explain doctor releases download install add dev remove status update update-all backups-clean cron-add cron-remove uninstall-all; do
+  for name in help explain doctor releases download install add dev remove status update update-all clean backups-clean cron-add cron-remove uninstall-all; do
     printf '\n';explain_command "$name"
   done
 }
@@ -491,6 +553,9 @@ doctor_agents() {
   done
   doctor_agent copilot 'GitHub Copilot' 'copilot' "${COPILOT_HOME:-$HOME/.copilot}" "${copilot_extensions[@]}"
   doctor_agent gemini 'Gemini CLI' 'gemini' "$HOME/.gemini"
+  doctor_agent antigravity 'Google Antigravity' 'agy antigravity' "$HOME/.gemini/antigravity" \
+    "${app_root:+$app_root/Antigravity.app}" "${user_apps:+$user_apps/Antigravity.app}" \
+    "${win_apps:+$win_apps/Antigravity/Antigravity.exe}" "config:$HOME/.gemini/antigravity-cli"
   doctor_agent opencode 'OpenCode' 'opencode' "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
   doctor_agent cascade 'Cascade / Windsurf' 'windsurf devin' "$HOME/.codeium/windsurf" \
     "${app_root:+$app_root/Windsurf.app}" "${user_apps:+$user_apps/Windsurf.app}" \
@@ -501,7 +566,7 @@ doctor_agents() {
   printf 'Detection uses executable paths and existing directories/files; agents are never launched.\n'
   printf 'Config alone may be stale; NOT FOUND means no known local evidence, not confirmed absence.\n'
   printf 'Detection does not verify login, versions, skill support or skill loading.\n'
-  printf 'Agent detection is independent of add adapters (currently codex/claude; shared by default).\n'
+  printf 'Agent detection is independent of explicit adapters; shared integration is selected by default.\n'
   fi
 }
 
@@ -570,6 +635,7 @@ update_all() {
   local group row machine_name project_path scope bold='' project_color='' reset=''
   local machines=0 checked=0 succeeded=0 failed=0 count
   local -a args
+  export DOUBLE_INSTALLER_RELEASE_CATALOG="$work_dir/shared-releases.json"
   jq -c '.installations | group_by(.machine)[] | sort_by(.project)' "$registry" > "$work_dir/machine-groups" || fail 'Cannot group registered installations.'
   if [ ! -s "$work_dir/machine-groups" ];then
     action_printf warning 'No registered installations.\n';return 0
@@ -593,6 +659,7 @@ update_all() {
       args=(update --project "$project_path" --machine "$machine_name")
       [ -z "$channel" ] || args+=(--channel "$channel")
       [ "$non_interactive" = false ] || args+=(--non-interactive)
+      [ "${backup_policy:-ask}" = ask ] || args+=(--backup-policy "$backup_policy")
       checked=$((checked + 1))
       if DOUBLE_INSTALLER_NESTED_UPDATE=1 bash "$script_path" "${args[@]}";then
         succeeded=$((succeeded + 1))
@@ -652,18 +719,25 @@ restore_directories() {
 }
 
 installation_consent() {
-  local answer
+  local default_answer="${2:-N}" answer
   action_printf warning '%s\n' "$1"
   [ "${yes:-false}" = true ] && return 0
+  [ "${non_interactive:-false}" = false ] || fail "Confirmation required; use --yes."
   [ -t 0 ] || fail "Installation requires confirmation; rerun interactively or use $command_name --yes."
-  action_printf warning 'Continue? [y/N] '
-  read -r answer || answer=''
+  if [ "$default_answer" = Y ];then
+    action_printf warning 'Continue? [Y/n] '
+  else
+    action_printf warning 'Continue? [y/N] '
+  fi
+  read -r answer || fail 'Installation cancelled.'
+  answer="${answer:-$default_answer}"
   case "$answer" in y|Y|yes) ;; *) fail 'Installation cancelled.' ;; esac
 }
 
 cleanup() {
   local item rollback_failed=0
   if [ -n "$transaction" ]; then
+    styles_restore || rollback_failed=1
     if [ -f "$transaction/snapshot-complete" ];then
       restore_directories "$transaction_project" "$transaction" || rollback_failed=1
       if [ -f "$transaction/directories" ];then
@@ -682,6 +756,12 @@ cleanup() {
         fi
         n=$((n+1))
       done < "$transaction/external-paths"
+    fi
+    if [ -f "$transaction/instructions-ready" ];then
+      for item in AGENTS CLAUDE;do
+        if [ -f "$transaction/instructions/$item.md" ];then cp -p "$transaction/instructions/$item.md" "$transaction_project/$item.md" || rollback_failed=1
+        else rm -f "$transaction_project/$item.md" || rollback_failed=1;fi
+      done
     fi
     if [ -f "$transaction/registry-before.json" ];then
       cp -p "$transaction/registry-before.json" "$registry" || rollback_failed=1
@@ -712,25 +792,53 @@ http_get() {
     --retry 2 --output "$2" "$1" || fail 'GitHub request failed (network, HTTP error, or rate limit); retry later.'
 }
 
+# Cache only a complete, validated catalog for this invocation. Nested updates
+# share their parent's temporary file; no persistent or stale fallback is used.
+fetch_release_catalog() {
+  local destination="$1" page=1 count
+  local shared="${DOUBLE_INSTALLER_RELEASE_CATALOG:-}"
+  if [ -f "$work_dir/all.json" ];then
+    [ "$destination" = "$work_dir/all.json" ] || cp "$work_dir/all.json" "$destination" || return 1
+    return 0
+  fi
+  if [ -n "$shared" ] && [ -f "$shared" ];then
+    jq -e 'type == "array" and all(.[]; (.tag_name|type)=="string" and (.assets|type)=="array")' "$shared" >/dev/null || fail 'Invalid GitHub release response.'
+    cp "$shared" "$work_dir/all.json" || return 1
+  else
+    printf '[]\n' > "$work_dir/catalog-pending.json"
+    while :;do
+      if ! curl --fail --silent --show-error --location --proto '=https' \
+        --proto-redir '=https' --connect-timeout 15 --max-time 120 \
+        --retry 2 --output "$work_dir/page.json" \
+        "https://api.github.com/repos/densclub-rs/double/releases?per_page=100&page=$page";then
+        return 1
+      fi
+      jq -e 'type == "array" and all(.[]; (.tag_name|type)=="string" and (.assets|type)=="array")' \
+        "$work_dir/page.json" >/dev/null || fail 'Invalid GitHub release response.'
+      count=$(jq 'length' "$work_dir/page.json")
+      jq -s '.[0] + .[1]' "$work_dir/catalog-pending.json" "$work_dir/page.json" > "$work_dir/next.json" || return 1
+      mv "$work_dir/next.json" "$work_dir/catalog-pending.json" || return 1
+      [ "$count" -eq 100 ] || break
+      page=$((page + 1))
+    done
+    mv "$work_dir/catalog-pending.json" "$work_dir/all.json" || return 1
+    if [ -n "$shared" ];then
+      cp "$work_dir/all.json" "$shared.pending" && mv "$shared.pending" "$shared" || return 1
+    fi
+  fi
+  [ "$destination" = "$work_dir/all.json" ] || cp "$work_dir/all.json" "$destination" || return 1
+  return 0
+}
+
 release_catalog() {
-  local page=1 count
-  printf '[]\n' > "$work_dir/all.json"
-  while :; do
-    http_get "https://api.github.com/repos/densclub-rs/double/releases?per_page=100&page=$page" "$work_dir/page.json"
-    jq -e 'type == "array" and all(.[]; (.tag_name|type)=="string" and (.assets|type)=="array")' \
-      "$work_dir/page.json" >/dev/null || fail 'Invalid GitHub release response.'
-    count=$(jq 'length' "$work_dir/page.json")
-    jq -s '.[0] + .[1]' "$work_dir/all.json" "$work_dir/page.json" > "$work_dir/next.json"
-    mv "$work_dir/next.json" "$work_dir/all.json"
-    [ "$count" -eq 100 ] || break
-    page=$((page + 1))
-  done
+  fetch_release_catalog "$work_dir/all.json" || fail 'GitHub request failed (network, HTTP error, or rate limit); retry later.'
   jq --arg machine "$machine" --arg channel "$channel" '
     [ .[] | select(.draft == false)
       | . as $release
       | try (.tag_name | capture("^(?<machine>[a-z0-9][a-z0-9-]*)-(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)(?:-(?<channel>rc))?$")) catch empty
       | .channel = (.channel // "stable")
       | select($channel == "all" or .channel == $channel)
+      | select(.machine != "styles")
       | select($machine == "" or .machine == $machine)
       | select((.channel != "stable") or ($release.prerelease == false))
       | .tag = $release.tag_name | .assets = $release.assets
@@ -832,6 +940,198 @@ state_init() {
   registry="$state/registry.json"
 }
 
+# The official library is shared state, independently versioned from machines.
+styles_manifest_check() {
+  local dir="$1" file digest actual allow_missing="${2:-false}"
+  local format identity ids=' ' incomplete=false
+  no_symlinks "$dir/manifest.json"
+  [ -f "$dir/manifest.json" ] || fail 'Style manifest is missing.'
+  jq -e '
+    type=="object" and (.version|type)=="string" and
+    (.version|test("^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$")) and
+    (.files|type)=="object" and
+    (.["style-format"]==2 or
+      (((has("style-format")|not) or .["style-format"]==1) and (.files|has("double.md")))) and
+    all(.files|to_entries[];
+      (.key|test("^[a-z0-9][a-z0-9-]*\\.md$")) and
+      (.value|type)=="string" and (.value|test("^[a-f0-9]{64}$")))
+  ' "$dir/manifest.json" >/dev/null || fail 'Invalid style manifest or non-stable version.'
+  format=$(jq -r '.["style-format"] // 1' "$dir/manifest.json")
+  while IFS= read -r file;do
+    no_symlinks "$dir/$file"
+    if [ ! -e "$dir/$file" ] && [ "$allow_missing" = true ];then incomplete=true;continue;fi
+    [ -f "$dir/$file" ] && [ -s "$dir/$file" ] || fail "Style file missing or empty: $file"
+    LC_ALL=C grep -q '[^[:space:]]' "$dir/$file" || fail "Style file is whitespace-only: $file"
+    digest=$(jq -r --arg f "$file" '.files[$f]' "$dir/manifest.json")
+    if command -v sha256sum >/dev/null 2>&1;then actual=$(sha256sum "$dir/$file" | awk '{print $1}')
+    else actual=$(shasum -a 256 "$dir/$file" | awk '{print $1}');fi
+    [ "$digest" = "$actual" ] || fail "Style checksum mismatch: $file"
+    if [ "$format" = 2 ];then
+      identity=$(LC_ALL=C awk '
+        { sub(/\r$/, "") }
+        NR==1 { if ($0=="---") header=1; next }
+        /^---$/ { closed=1; exit }
+        /^id:/ { n++; sub(/^id:[ \t]*/, ""); sub(/[ \t]+$/, ""); id=$0; next }
+        /^kind:/ { k++; if ($0 ~ /^kind:[ \t]*style[ \t]*$/) valid=1 }
+        END { if (!header || !closed || n!=1 || k!=1 || !valid || id !~ /^[a-z][a-z0-9-]*$/) exit 1; print id }
+      ' "$dir/$file") || fail "Invalid style identity: $file"
+      case "$ids" in *" $identity "*) fail "Duplicate style ID: $identity" ;; esac
+      ids="$ids$identity "
+    fi
+  done < <(jq -r '.files|keys[]' "$dir/manifest.json")
+  if [ "$format" = 2 ] && [ "$incomplete" = false ];then
+    case "$ids" in *' double '*) ;; *) fail 'Missing default style ID double.' ;; esac
+  fi
+}
+
+styles_archive_check() {
+  local archive="$1" member clean
+  tar -tzf "$archive" > "$work_dir/style-members" || fail 'Invalid style archive.'
+  tar -tvzf "$archive" > "$work_dir/style-types" || fail 'Cannot inspect style archive.'
+  LC_ALL=C awk 'substr($0,1,1)!="-" && substr($0,1,1)!="d" {bad=1} END {exit bad}' \
+    "$work_dir/style-types" || fail 'Style archive contains links or special files.'
+  : > "$work_dir/style-files"
+  while IFS= read -r member;do
+    clean="${member#./}"
+    case "$clean" in styles|styles/) continue ;; esac
+    [[ "$clean" =~ ^styles/(manifest\.json|[a-z0-9][a-z0-9-]*\.md)$ ]] || fail 'Unsafe or foreign style archive path.'
+    printf '%s\n' "$clean" >> "$work_dir/style-files"
+  done < "$work_dir/style-members"
+  [ -s "$work_dir/style-files" ] || fail 'Empty style archive.'
+  [ "$(LC_ALL=C sort "$work_dir/style-files" | uniq -d | wc -l | tr -d ' ')" = 0 ] || fail 'Duplicate style archive paths.'
+  grep -qx 'styles/manifest.json' "$work_dir/style-files" || fail 'Style archive lacks manifest.'
+  [ ! -d "$work_dir/style-extracted" ] || rm -rf -- "$work_dir/style-extracted"
+  mkdir "$work_dir/style-extracted"
+  tar -xzf "$archive" -C "$work_dir/style-extracted" || fail 'Cannot extract styles.'
+  styles_manifest_check "$work_dir/style-extracted/styles"
+  { printf 'styles/manifest.json\n'; jq -r '.files|keys[]|"styles/"+.' "$work_dir/style-extracted/styles/manifest.json"; } | LC_ALL=C sort > "$work_dir/style-expected"
+  LC_ALL=C sort "$work_dir/style-files" > "$work_dir/style-actual"
+  cmp -s "$work_dir/style-expected" "$work_dir/style-actual" || fail 'Style archive inventory differs from manifest.'
+}
+
+styles_restore() {
+  local file result=0
+  [ -f "$transaction/styles/ready" ] || return 0
+  while IFS= read -r file;do
+    if [ -f "$transaction/styles/old/$file" ];then
+      cp -p -- "$transaction/styles/old/$file" "$state_root/styles/$file" || result=1
+    else
+      rm -f -- "$state_root/styles/$file" || result=1
+    fi
+  done < "$transaction/styles/files"
+  [ -f "$transaction/styles/root-existed" ] || rmdir "$state_root/styles" 2>/dev/null || true
+  return "$result"
+}
+
+styles_apply() {
+  local incoming="$1" target="$state_root/styles" old='' new comparison file missing=false
+  styles_manifest_check "$incoming"
+  new=$(jq -r .version "$incoming/manifest.json")
+  no_symlinks "$target"
+  if [ -e "$target/manifest.json" ] || [ -L "$target/manifest.json" ];then
+    styles_manifest_check "$target" true
+    old=$(jq -r .version "$target/manifest.json")
+    comparison=$(jq -nr --arg a "$new" --arg b "$old" '
+      ($a|split(".")|map(tonumber)) as $a | ($b|split(".")|map(tonumber)) as $b |
+      if $a>$b then "newer" elif $a<$b then "older" else "equal" end')
+    if [ "$comparison" = older ];then
+      styles_manifest_check "$target"
+      action_printf info 'Styles %s retained; incoming %s is older.\n' "$old" "$new"
+      return 0
+    fi
+    if [ "$comparison" = equal ];then
+      jq -S .files "$incoming/manifest.json" > "$work_dir/style-new-map"
+      jq -S .files "$target/manifest.json" > "$work_dir/style-old-map"
+      cmp -s "$work_dir/style-new-map" "$work_dir/style-old-map" || fail 'Same style version has different content; increment the library version.'
+      while IFS= read -r file;do [ -f "$target/$file" ] || missing=true;done < <(jq -r '.files|keys[]' "$target/manifest.json")
+      if [ "$missing" = false ];then action_printf info 'Styles %s already current.\n' "$old";return 0;fi
+    fi
+  fi
+  # A newly managed filename must not overwrite an unregistered local file.
+  while IFS= read -r file;do
+    no_symlinks "$target/$file"
+    if [ -e "$target/$file" ];then
+      [ -n "$old" ] && jq -e --arg f "$file" '.files|has($f)' "$target/manifest.json" >/dev/null || fail "Unmanaged style destination exists: $file"
+    fi
+  done < <(jq -r '.files|keys[]' "$incoming/manifest.json")
+  if [ -z "$transaction" ];then
+    transaction=$(mktemp -d "$state/transactions/styles.XXXXXX");transaction_kind=styles;transaction_project="$project"
+  fi
+  mkdir -p "$transaction/styles/old"
+  [ ! -d "$target" ] || : > "$transaction/styles/root-existed"
+  { printf 'manifest.json\n';jq -r '.files|keys[]' "$incoming/manifest.json";[ -z "$old" ] || jq -r '.files|keys[]' "$target/manifest.json"; } | LC_ALL=C sort -u > "$transaction/styles/files"
+  while IFS= read -r file;do
+    no_symlinks "$target/$file"
+    [ ! -e "$target/$file" ] || cp -p -- "$target/$file" "$transaction/styles/old/$file" || fail 'Cannot snapshot style library.'
+  done < "$transaction/styles/files"
+  mkdir -p "$target"
+  : > "$transaction/styles/ready"
+  while IFS= read -r file;do
+    if [ "$file" = manifest.json ] || jq -e --arg f "$file" '.files|has($f)' "$incoming/manifest.json" >/dev/null;then
+      cp -p -- "$incoming/$file" "$target/$file" || fail 'Cannot write style library; rolling back.'
+    else
+      rm -f -- "$target/$file" || fail 'Cannot remove obsolete official style; rolling back.'
+    fi
+  done < "$transaction/styles/files"
+  styles_manifest_check "$target"
+  action_printf success 'Styles %s installed globally; custom styles preserved.\n' "$new"
+}
+
+styles_transport_failure() {
+  # Continue only with a verified existing library, or a historical machine
+  # whose contracts predate styles. Modern first installs require the default.
+  if [ -f "$state_root/styles/manifest.json" ];then
+    styles_manifest_check "$state_root/styles"
+    action_printf warning 'Style release unavailable; retaining verified installed styles.\n'
+    return 0
+  fi
+  local contract="$project/.double/workflows/$machine/$machine-workflow.md"
+  if [ -f "$contract" ] && grep -q '^## Style Application Protocol' "$contract";then
+    fail 'Cannot obtain style release; the default style is required for this installation.'
+  fi
+  action_printf warning 'No style release available for this legacy installation.\n'
+}
+
+styles_sync() {
+  work_dir=$(cd "$work_dir" && pwd -P)
+  local tag ver url sum_url archive expected actual row
+  if [ "$command_name" = dev ];then
+    if [ -f "$source/styles/manifest.json" ];then styles_apply "$source/styles";else styles_transport_failure;fi
+    return 0
+  fi
+  if ! fetch_release_catalog "$work_dir/styles-catalog";then
+    styles_transport_failure;return 0
+  fi
+  row=$(jq -c '[.[]|select(.draft==false and .prerelease==false)|select(.tag_name|test("^styles-(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"))]|
+    sort_by(.tag_name|ltrimstr("styles-")|split(".")|map(tonumber))|last // empty' "$work_dir/styles-catalog")
+  [ -n "$row" ] || { styles_transport_failure;return 0; }
+  tag=$(printf '%s' "$row"|jq -r .tag_name);ver="${tag#styles-}"
+  archive="double-styles-$ver.tar.gz"
+  url=$(printf '%s' "$row"|jq -r --arg n "$archive" '[.assets[]|select(.name==$n)|.browser_download_url]|if length==1 then .[0] else empty end')
+  sum_url=$(printf '%s' "$row"|jq -r '[.assets[]|select(.name=="SHA256SUMS.txt")|.browser_download_url]|if length==1 then .[0] else empty end')
+  [ "$url" = "https://github.com/densclub-rs/double/releases/download/$tag/$archive" ] &&
+    [ "$sum_url" = "https://github.com/densclub-rs/double/releases/download/$tag/SHA256SUMS.txt" ] || fail 'Invalid style release assets or URLs.'
+  for url in "$url" "$sum_url";do
+    if ! curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+      --connect-timeout 15 --max-time 120 --retry 2 --output "$work_dir/${url##*/}" "$url";then
+      styles_transport_failure;return 0
+    fi
+  done
+  expected=$(awk -v n="$archive" '$2==n || $2=="*"n {print $1}' "$work_dir/SHA256SUMS.txt")
+  [[ "$expected" =~ ^[a-fA-F0-9]{64}$ ]] || fail 'Invalid style archive checksum entry.'
+  if command -v sha256sum >/dev/null 2>&1;then actual=$(sha256sum "$work_dir/$archive"|awk '{print $1}');else actual=$(shasum -a 256 "$work_dir/$archive"|awk '{print $1}');fi
+  [ "$(printf '%s' "$expected"|tr A-F a-f)" = "$actual" ] || fail 'Style archive checksum mismatch.'
+  styles_archive_check "$work_dir/$archive"
+  [ "$(jq -r .version "$work_dir/style-extracted/styles/manifest.json")" = "$ver" ] || fail 'Style release tag and manifest version differ.'
+  styles_apply "$work_dir/style-extracted/styles"
+}
+
+styles_finish_standalone() {
+  if [ "$transaction_kind" = styles ] && [ -n "$transaction" ];then
+    local done_styles="$transaction";transaction='';rm -rf -- "$done_styles"
+  fi
+}
+
 registry_check() {
   [ -e "$registry" ] || return 0
   no_symlinks "$registry"
@@ -850,11 +1150,13 @@ registry_check() {
        .version=="development" and .tag=="local-development" and .channel=="dev")) and
     all(.installations[]; . as $r | (.integrations // []) as $i |
       ($i|type)=="array" and all($i[];
-        (.agent=="shared" or .agent=="codex" or .agent=="claude") and
+        (.agent=="shared" or .agent=="codex" or .agent=="claude" or .agent=="antigravity") and
         (.root|type)=="string" and (.root|startswith("/")) and .root!="/" and
+        (if .agent=="antigravity" then ($r.scope=="global" and (.root|endswith("/config"))) else true end) and
         (.root|explode|all(.>=32)) and .file==("skills/"+$r.machine+"/SKILL.md") and
         (.directories|type)=="array" and (. as $a | all(.directories[];
-          .==$a.root or .==($a.root+"/skills") or .==($a.root+"/skills/"+$r.machine)))) and
+          .==$a.root or .==($a.root+"/skills") or .==($a.root+"/skills/"+$r.machine) or
+          ($a.agent=="antigravity" and ($a.root|endswith("/config")) and .==($a.root|rtrimstr("/config")))))) and
       ([$i[].agent]|length)==([$i[].agent]|unique|length)) and
     ([.installations[]|[.project,.machine]]|length) ==
     ([.installations[]|[.project,.machine]]|unique|length)
@@ -884,6 +1186,109 @@ project_init() {
   no_symlinks "$project/.double"
 }
 
+project_hardlinked_skills() {
+  local base="$1" source relative agent target
+  [ -d "$base/.double/skills" ] || return 0
+  (no_symlinks "$base/.double/skills") 2>/dev/null || return 0
+  while IFS= read -r -d '' source; do
+    relative=${source#"$base/.double/skills/"}
+    for agent in .agents .claude; do
+      target="$base/$agent/skills/$relative"
+      [ -f "$target" ] && [ "$source" -ef "$target" ] || continue
+      (no_symlinks "$target") 2>/dev/null || continue
+      jq -cn --arg project "$base" --arg source ".double/skills/$relative" \
+        --arg path "$agent/skills/$relative" '{project:$project,source:$source,path:$path}' || return
+    done
+  done < <(find "$base/.double/skills" -type f -links +1 -print0)
+}
+
+# Project instructions are a separately owned, checksummed section. Refuse
+# edited or malformed sections rather than guessing which user text to replace.
+instruction_checksum() {
+  if command -v sha256sum >/dev/null 2>&1;then sha256sum "$1" | awk '{print $1}'
+  else shasum -a 256 "$1" | awk '{print $1}';fi
+}
+
+project_instructions_prepare() {
+  local file name line terminated inside count checksum expected mode
+  for name in AGENTS CLAUDE;do
+    file="$project/$name.md";no_symlinks "$file"
+    [ ! -e "$file" ] || [ -f "$file" ] || fail "$file is not a regular file."
+    : > "$work_dir/$name.out"; : > "$work_dir/$name.body"
+    inside=false;count=0;checksum=''
+    if [ -f "$file" ];then
+      while :;do
+        line=''; if IFS= read -r line;then terminated=true;else terminated=false;[ -n "$line" ] || break;fi
+        case "$line" in
+          '<!-- Double project integration: begin -->')
+            [ "$inside" = false ] && [ "$count" -eq 0 ] || fail "Ambiguous Double section in $file; no instructions changed."
+            inside=true;count=1 ;;
+          '<!-- Double project integration: end '*' -->')
+            [ "$inside" = true ] || fail "Unexpected Double section end in $file."
+            checksum=${line#'<!-- Double project integration: end '};checksum=${checksum%' -->'}
+            [[ "$checksum" =~ ^[a-fA-F0-9]{64}$ ]] || fail "Invalid Double section checksum in $file."
+            expected=$(instruction_checksum "$work_dir/$name.body")
+            [ "$checksum" = "$expected" ] || fail "Modified Double section in $file; preserve and repair it manually."
+            inside=false ;;
+          *'<!-- Double project integration:'*) fail "Malformed Double section in $file; no instructions changed." ;;
+          *) if [ "$inside" = true ];then printf '%s\n' "$line" >> "$work_dir/$name.body";else printf '%s' "$line" >> "$work_dir/$name.out"; [ "$terminated" = false ] || printf '\n' >> "$work_dir/$name.out";fi ;;
+        esac
+      done < "$file"
+    fi
+    [ "$inside" = false ] || fail "Unclosed Double section in $file; no instructions changed."
+  done
+}
+
+project_instructions_sync() {
+  local name list checksum item
+  if jq -e --arg p "$project" --arg m "$machine" '.installations[] | select(.project==$p and .machine==$m and .scope=="global")' "$registry" >/dev/null;then return 0;fi
+  project_instructions_prepare
+  jq -r --arg p "$project" '.installations[] | select(.project==$p and (.scope // "project")=="project") | .machine' "$registry" | LC_ALL=C sort -u > "$work_dir/instruction-machines"
+  if [ -s "$work_dir/instruction-machines" ];then
+    cat > "$work_dir/AGENTS.body" <<'BODY'
+## Double workflows
+
+When working with an existing Double artifact, determine its provenance and state, load the corresponding installed skill below, and follow its workflow even if the user did not name the machine. If provenance becomes clear after choosing an approach, reconsider that choice before proposing next steps or changing the artifact.
+
+If a machine, skill, or module needed for the requested work is missing, consult the Double repository identified by `double-repository` in the artifact's frontmatter. Use its documentation and the artifact's provenance to identify the component and its installation instructions. You may offer to install it and explain which part of the requested work it enables. Wait for the user's agreement before installing it.
+
+For new material, use the user's intent and project rules; an isolated word alone does not activate a machine. An explicit user request to work outside a workflow takes priority. Reading an artifact or answering a factual question about it does not itself advance the machine to another stage.
+
+Installed machines:
+BODY
+    while IFS= read -r item;do
+      [ -f "$project/.double/skills/$item/SKILL.md" ] || fail "Installed skill missing: $project/.double/skills/$item/SKILL.md"
+      printf -- '- %s: `.double/skills/%s/SKILL.md`\n' "$item" "$item" >> "$work_dir/AGENTS.body"
+    done < "$work_dir/instruction-machines"
+    # An existing user import belongs to the user and is never removed.
+    if [ -f "$project/CLAUDE.md" ] && awk '/^[[:space:]]*@(\.\/)?AGENTS\.md[[:space:]]*$/ {found=1} END {exit !found}' "$work_dir/CLAUDE.out";then
+      : > "$work_dir/CLAUDE.body"
+    else
+      printf '@AGENTS.md\n' > "$work_dir/CLAUDE.body"
+    fi
+    for name in AGENTS CLAUDE;do
+      [ -s "$work_dir/$name.body" ] || continue
+      if [ -s "$work_dir/$name.out" ] && [ "$(tail -c 1 "$work_dir/$name.out" | wc -l | tr -d ' ')" = 0 ];then printf '\n' >> "$work_dir/$name.out";fi
+      checksum=$(instruction_checksum "$work_dir/$name.body")
+      printf '<!-- Double project integration: begin -->\n' >> "$work_dir/$name.out"
+      cat "$work_dir/$name.body" >> "$work_dir/$name.out"
+      printf '<!-- Double project integration: end %s -->\n' "$checksum" >> "$work_dir/$name.out"
+    done
+  fi
+  if [ -n "$transaction" ];then
+    mkdir -p "$transaction/instructions"
+    for name in AGENTS CLAUDE;do
+      if [ -f "$project/$name.md" ];then cp -p "$project/$name.md" "$transaction/instructions/$name.md" || fail "Cannot snapshot $name.md.";fi
+    done
+    : > "$transaction/instructions-ready"
+  fi
+  for name in AGENTS CLAUDE;do
+    if [ -e "$project/$name.md" ] || [ -s "$work_dir/$name.out" ];then
+      cp "$work_dir/$name.out" "$project/$name.md" || fail "Cannot update $project/$name.md."
+    fi
+  done
+}
+
 inventory_check() {
   local file scope category owner rest
   while IFS= read -r file; do
@@ -900,8 +1305,25 @@ add_machine() {
   project_init
   state_init
   mutation_begin
+  [ "${integration_scope:-project}" = global ] || project_instructions_prepare
   row=$(jq --arg p "$project" --arg m "$machine" '.installations[]|select(.project==$p and .machine==$m)' "$registry")
   if [ -n "$row" ];then
+    printf '%s' "$row" | jq -r '.files[]' > "$work_dir/files"
+    inventory_check
+    while IFS= read -r file;do
+      if [ ! -f "$project/$file" ];then
+        if printf '%s' "$row" | jq -e '.source.type=="development"' >/dev/null;then
+          fail 'Registered development machine is incomplete; run dev again with its source to restore it.'
+        fi
+        action_printf warning 'Registered machine is incomplete; restoring its published files: %s in %s\n' "$machine" "$project"
+        repair_missing=true update_machine
+        integrate_selected_agents
+        return $?
+      fi
+    done < "$work_dir/files"
+    styles_sync
+  project_instructions_sync
+  styles_finish_standalone
     action_printf info 'Machine already installed: %s in %s; integrating selected agents only.\n' "$machine" "$project"
     integrate_selected_agents
     return $?
@@ -953,7 +1375,7 @@ add_machine() {
   LC_ALL=C sort -u "$work_dir/roots" > "$work_dir/roots.sorted"
   mv "$work_dir/roots.sorted" "$work_dir/roots"
   if [ "$manual" = true ];then
-    installation_consent "Unregistered machine found: $machine in $project. Back up and replace its directories?"
+    installation_consent "Unregistered machine found: $machine in $project. Back up and replace its directories?" Y
     no_symlinks "$state/backups";mkdir -p "$state/backups"
     backup=$(mktemp -d "$state/backups/backup.XXXXXX")
     jq -n --arg p "$project" --arg m "$machine" '{project:$p,machine:$m,source:"manual"}' > "$backup/installation.json"
@@ -1000,6 +1422,9 @@ add_machine() {
     jq --arg p "$project" --arg m "$machine" '(.installations[]|select(.project==$p and .machine==$m)).scope="global"' "$registry" > "$state/registry.new" || fail 'Cannot stage registry update.'
     mv "$state/registry.new" "$registry" || fail 'Cannot commit registry update.'
   fi
+  styles_sync
+  project_instructions_sync
+  styles_finish_standalone
   local done_transaction="$transaction";transaction=''
   rm -rf -- "$done_transaction"
   action_printf success 'Installed %s in %s (%s)\n' "$machine" "$project" "$tag"
@@ -1009,6 +1434,58 @@ add_machine() {
 
 # Local development uses the same bounded ownership, snapshots and independent
 # agent transactions as release installation, without inventing a release cache.
+dev_self() {
+  local project="$PWD" source root file relative target tmp machine
+  project_init
+  source="$project"
+  root="$source/.double/skills"
+  no_symlinks "$root"
+  [ -d "$root" ] && [ -f "$source/styles/manifest.json" ] ||
+    usage_error 'Run dev --self from the Double checkout root.'
+  state_init
+  [ "$state_root" != "$source" ] || fail 'Global state must be separate from the checkout root.'
+  mutation_begin
+  styles_manifest_check "$source/styles"
+  : > "$work_dir/skills"
+  for machine in double-agent machine-of-ideas machine-of-goals machine-of-knowledge;do
+    no_symlinks "$root/$machine"
+    [ -f "$root/$machine/SKILL.md" ] || fail "Missing skill: $machine"
+    find "$root/$machine" ! -type d -print0 >> "$work_dir/skills"
+  done
+  for file in "$root/skills.md" "$root/machine-of-goals.md";do
+    if [ -e "$file" ] || [ -L "$file" ];then printf '%s\0' "$file" >> "$work_dir/skills";fi
+  done
+  : > "$work_dir/refresh"
+  while IFS= read -r -d '' file;do
+    [ -f "$file" ] && [ ! -L "$file" ] || fail "Expected regular skill file: $file"
+    relative=${file#"$root/"}
+    target="$project/.agents/skills/$relative"
+    no_symlinks "$target"
+    if [ -e "$target" ];then
+      [ -f "$target" ] || fail "Expected regular destination: $target"
+      if cmp -s "$file" "$target";then
+        [ "$file" -ef "$target" ] || continue
+      else
+        installation_consent "Replace local skill copy: $relative?"
+      fi
+    fi
+    printf '%s\0' "$relative" >> "$work_dir/refresh"
+  done < "$work_dir/skills"
+  styles_sync
+  while IFS= read -r -d '' relative;do
+    target="$project/.agents/skills/$relative"
+    mkdir -p "$(dirname "$target")"
+    # Replace the directory entry, never write through a previous hardlink.
+    tmp=$(mktemp "$target.XXXXXX")
+    if ! cp -p "$root/$relative" "$tmp" || ! mv -f "$tmp" "$target";then
+      rm -f "$tmp"
+      fail "Cannot refresh $relative; rerun dev --self after correcting the error."
+    fi
+  done < "$work_dir/refresh"
+  styles_finish_standalone
+  action_printf success 'Double skill copies refreshed in %s/.agents/skills.\n' "$project"
+}
+
 dev_machine() {
   local dir file root installed backup='' manual=false created transaction_done result=0
   project_init
@@ -1068,7 +1545,7 @@ dev_machine() {
       manual=true
     done
     if [ "$manual" = true ];then
-      installation_consent "Unregistered machine found: $machine in $project. Back up and replace its directories?"
+      installation_consent "Unregistered machine found: $machine in $project. Back up and replace its directories?" Y
     fi
   fi
   LC_ALL=C sort -u "$work_dir/roots" > "$work_dir/roots.sorted"
@@ -1082,6 +1559,7 @@ dev_machine() {
     printf 'complete\n' > "$backup/complete"
     action_printf info 'Machine directory backup: %s\n' "$backup"
   fi
+  project_instructions_prepare
   transaction=$(mktemp -d "$state/transactions/dev.XXXXXX")
   transaction_project="$project";transaction_kind=dev
   snapshot_directories "$project" "$work_dir/roots" "$transaction"
@@ -1113,6 +1591,9 @@ dev_machine() {
         source:{type:"development",path:$source},files:$f[0],directories:$d[0]}])
   ' "$registry" > "$state/registry.new" || fail 'Cannot stage development registration.'
   mv "$state/registry.new" "$registry" || fail 'Cannot commit development registration.'
+  styles_sync
+  project_instructions_sync
+  styles_finish_standalone
   transaction_done="$transaction";transaction='';rm -rf -- "$transaction_done"
   action_printf success 'Installed %s in %s (development from %s)\n' "$machine" "$project" "$source"
   offer_backup_cleanup "$backup"
@@ -1132,10 +1613,12 @@ remove_machine() {
   printf 'Remove %s from %s\n' "$machine" "$project"
   if [ "$yes" != true ]; then
     local answer
+    [ "${non_interactive:-false}" = false ] || fail 'Removal requires confirmation; use --yes.'
     [ -t 0 ] || fail 'Removal requires confirmation; use --yes.'
     printf 'Continue? [y/N] '; read -r answer
     case "$answer" in y|Y|yes) ;; *) fail 'Removal cancelled.' ;; esac
   fi
+  [ "$(printf '%s' "$row" | jq -r '.scope // "project"')" = global ] || project_instructions_prepare
   # Detach each agent independently; keep payload if any detach needs a retry.
   if ! detach_registered_agents "$row";then return 1;fi
   mutation_begin
@@ -1148,10 +1631,12 @@ remove_machine() {
   machine_roots "$work_dir/files" > "$work_dir/roots"
   snapshot_directories "$project" "$work_dir/roots" "$backup"
   transaction="$backup";transaction_project="$project";transaction_kind=remove
+  cp -p "$registry" "$transaction/registry-before.json" || fail 'Cannot preserve installation registry.'
   remove_integrations "$row"
   while IFS= read -r file; do rm -f -- "$project/$file" || fail 'Removal failed.'; done < "$work_dir/files"
   jq --arg p "$project" --arg m "$machine" '.installations |= map(select(.project!=$p or .machine!=$m))' "$registry" > "$state/registry.new" || fail 'Cannot stage registry update.'
   mv "$state/registry.new" "$registry" || fail 'Cannot commit registry update.'
+  if [ "$(printf '%s' "$row" | jq -r '.scope // "project"')" != global ];then project_instructions_sync;fi
   local done_transaction="$transaction";transaction=''
   rm -rf -- "$done_transaction"
   printf '%s' "$row" | jq -r '.directories[]' | LC_ALL=C sort -r > "$work_dir/dirs"
@@ -1169,10 +1654,15 @@ remove_machine() {
 offer_backup_cleanup() {
   local backup="$1" answer
   [ -n "$backup" ] || return 0
-  if [ "${non_interactive:-false}" = false ] && [ -t 0 ];then
-    action_printf warning 'Delete this backup? [y/N] '
-    read -r answer || answer=''
-    case "$answer" in y|Y|yes) rm -rf -- "$backup" ;; esac
+  case "${backup_policy:-ask}" in
+    delete) rm -rf -- "$backup" || fail 'Backup cleanup failed.';return 0 ;;
+    keep) return 0 ;;
+  esac
+  if [ "${non_interactive:-false}" = false ] && [ "${yes:-false}" = false ] && [ -t 0 ];then
+    action_printf warning 'Delete this backup? [Y/n] '
+    if read -r answer;then
+      case "$answer" in ''|y|Y|yes) rm -rf -- "$backup" ;; esac
+    fi
   fi
   return 0
 }
@@ -1180,6 +1670,7 @@ offer_backup_cleanup() {
 confirm_action() {
   local answer
   [ "$yes" = true ] && return 0
+  [ "${non_interactive:-false}" = false ] || fail "Confirmation required; use --yes."
   [ -t 0 ] || fail 'Confirmation required; use --yes.'
   printf 'Continue? [y/N] '; read -r answer
   case "$answer" in y|Y|yes) ;; *) fail 'Cancelled.' ;; esac
@@ -1190,6 +1681,7 @@ update_machine() {
   project_init;state_init;mutation_begin
   installed=$(jq --arg p "$project" --arg m "$machine" '.installations[]|select(.project==$p and .machine==$m)' "$registry")
   [ -n "$installed" ] || fail 'Machine is not registered in this project.'
+  [ "$(printf '%s' "$installed" | jq -r '.scope // "project"')" = global ] || project_instructions_prepare
   integration_check "$installed"
   if printf '%s' "$installed" | jq -e '.source.type=="development"' >/dev/null;then development=true;fi
   if [ -z "$channel" ] && { [ "$development" = true ] || [ "$(printf '%s' "$installed" | jq -r .channel)" = dev ]; };then
@@ -1198,6 +1690,17 @@ update_machine() {
     # version is lower than the source checkout's future machine version.
     row=$(jq '.[0] // empty' "$work_dir/latest.json")
     [ -z "$row" ] || channel=$(printf '%s' "$row"|jq -r .channel)
+  elif [ -z "$channel" ] && [ "$(printf '%s' "$installed" | jq -r .channel)" = rc ];then
+    channel=all;release_catalog
+    # Prefer a stable successor, but keep following RC when stable would downgrade.
+    row=$(jq --arg installed "$(printf '%s' "$installed" | jq -r .version)" '
+      ($installed | split(".") | map(tonumber)) as $current |
+      [.[] | select(.channel == "rc" or
+        (.channel == "stable" and (.version | split(".") | map(tonumber)) >= $current))] |
+      max_by([{stable:2,rc:1}[.channel], (.version | split(".") | map(tonumber))]) // empty
+    ' "$work_dir/catalog.json")
+    printf '%s' "$row" | jq -s '.' > "$work_dir/catalog.json" || fail 'Cannot stage selected RC successor.'
+    [ -z "$row" ] || channel=$(printf '%s' "$row" | jq -r .channel)
   elif [ -z "$channel" ] && [ "$(printf '%s' "$installed"|jq -r '.scope // "project"')" = global ];then
     channel=all;latest_machines
     row=$(jq '.[0] // empty' "$work_dir/latest.json")
@@ -1207,16 +1710,25 @@ update_machine() {
     release_catalog
     row=$(jq '.[0] // empty' "$work_dir/catalog.json")
   fi
-  [ -n "$row" ] || { action_printf warning 'No applicable release: %s (%s) in %s\n' "$machine" "$channel" "$project"; return 0; }
+  [ -n "$row" ] || { [ "${repair_missing:-false}" != true ] || fail 'Cannot restore incomplete machine: no applicable published release.'; styles_sync
+    project_instructions_sync
+    styles_finish_standalone; action_printf warning 'No applicable release: %s (%s) in %s\n' "$machine" "$channel" "$project"; return 0; }
   if [ "$development" = false ] && ! jq -ne --arg a "$(printf '%s' "$row"|jq -r .version)" --arg b "$(printf '%s' "$installed"|jq -r .version)" \
     --arg old "$(printf '%s' "$installed"|jq -r '.tag|if endswith("-dev") then "dev" elif endswith("-rc") then "rc" else "stable" end')" --arg new "$channel" \
     '($a|split(".")|map(tonumber)) as $av | ($b|split(".")|map(tonumber)) as $bv |
       {dev:0,rc:1,stable:2} as $rank | ($av > $bv) or ($av == $bv and $rank[$new] > $rank[$old])' >/dev/null; then
+    if [ "${repair_missing:-false}" = true ];then
+      [ "$(printf '%s' "$row" | jq -r .tag)" = "$(printf '%s' "$installed" | jq -r .tag)" ] || fail 'Cannot restore incomplete machine without downgrading its registered release.'
+    else
     jq --arg p "$project" --arg m "$machine" --arg c "$channel" \
       '(.installations[]|select(.project==$p and .machine==$m)).channel=$c' "$registry" > "$state/registry.new" || fail 'Cannot stage registry update.'
     mv "$state/registry.new" "$registry" || fail 'Cannot commit registry update.'
+    styles_sync
+  project_instructions_sync
+  styles_finish_standalone
     refresh_integrations
     action_printf success 'Already current: %s in %s\n' "$machine" "$project"; return 0
+    fi
   fi
   version=$(printf '%s' "$row"|jq -r .version)
   tag=$(printf '%s' "$row" | jq -r '.tag')
@@ -1280,18 +1792,19 @@ update_machine() {
     '(.installations[]|select(.project==$p and .machine==$m)) |= (del(.source)|.version=$v|.tag=$t|.channel=$c|.files=$f[0]|.directories=((.directories+$d[0])|unique))' \
     "$registry" > "$state/registry.new" || fail 'Cannot stage registry update.'
   mv "$state/registry.new" "$registry" || fail 'Cannot commit registry update.'
+  styles_sync
+  project_instructions_sync
+  styles_finish_standalone
   transaction_done="$transaction";transaction='';rm -rf -- "$transaction_done"
   refresh_integrations
   action_printf success 'Updated %s in %s to %s; backup: %s\n' "$machine" "$project" "$version" "$backup"
   offer_backup_cleanup "$backup"
 }
 
-clean_backups() {
-  local entry selected=0 p m
-  state_init;mutation_begin
+select_backups() {
+  local entry p m key i count=0
+  local -a keys newest
   no_symlinks "$state/backups"
-  [ -d "$state/backups" ] || { printf 'No backups.\n';return 0; }
-  : > "$work_dir/selected-backups"
   for entry in "$state"/backups/backup.*; do
     [ -e "$entry" ] || continue
     no_symlinks "$entry";no_symlinks "$entry/installation.json"
@@ -1299,12 +1812,81 @@ clean_backups() {
     m=$(jq -er '.machine|select(type=="string")' "$entry/installation.json") || fail 'Invalid backup metadata.'
     [ -z "$project" ] || [ "$p" = "$project" ] || continue
     [ -z "$machine" ] || [ "$m" = "$machine" ] || continue
+    if [ "$keep_latest" = true ];then
+      key="$m:$p"
+      for ((i=0;i<count;i++));do
+        if [ "${keys[i]}" = "$key" ];then break;fi
+      done
+      if [ "$i" -eq "$count" ];then
+        keys[i]="$key";newest[i]="$entry";count=$((count+1));continue
+      fi
+      if [[ "$entry/installation.json" -nt "${newest[i]}/installation.json" ]];then
+        local previous="${newest[i]}"
+        newest[i]="$entry";entry="$previous"
+      fi
+    fi
     printf 'Delete backup: %s (%s / %s)\n' "$entry" "$p" "$m"
-    printf '%s\n' "$entry" >> "$work_dir/selected-backups";selected=$((selected+1))
+    printf '%s\0' "$entry" >> "$work_dir/selected"
   done
-  [ "$selected" -gt 0 ] || { printf 'No matching backups.\n';return 0; }
+}
+
+select_cache() {
+  local entry tag m version channel file
+  no_symlinks "$state/releases"
+  : > "$work_dir/cache.jsonl"
+  for entry in "$state/releases/"*;do
+    [ -d "$entry" ] || continue
+    tag=${entry##*/}
+    [[ "$tag" =~ ^(machine-[a-z0-9-]+|double-agent)-([0-9]+\.[0-9]+\.[0-9]+)(-(rc|dev))?$ ]] || continue
+    m=${BASH_REMATCH[1]};version=${BASH_REMATCH[2]};channel=${BASH_REMATCH[4]:-stable}
+    [ -z "$machine" ] || [ "$m" = "$machine" ] || continue
+    no_symlinks "$entry"
+    if [ ! -e "$entry/release.json" ] && [ ! -L "$entry/release.json" ];then continue;fi
+    for file in release.json SHA256SUMS.txt "double-$tag.tar.gz";do
+      [ -f "$entry/$file" ] && [ ! -L "$entry/$file" ] || fail "Incomplete or unsafe cache: $entry"
+    done
+    jq -e --arg tag "$tag" '.tag==$tag' "$entry/release.json" >/dev/null || fail "Invalid cache metadata: $entry"
+    jq -cn --arg tag "$tag" --arg m "$m" --arg v "$version" --arg c "$channel" \
+      '[$m,$c,($v|split(".")|map(tonumber)),$tag]' >> "$work_dir/cache.jsonl"
+  done
+  jq -sr --argjson keep "$keep_latest" '
+    group_by(.[0:2])[] | sort_by(.[2]) | if $keep then .[:-1] else . end | .[][3]
+  ' "$work_dir/cache.jsonl" > "$work_dir/tags"
+  while IFS= read -r tag;do
+    entry="$state/releases/$tag"
+    printf 'Delete cache: %s\n' "$entry"
+    printf '%s\0' "$entry" >> "$work_dir/selected"
+  done < "$work_dir/tags"
+}
+
+clean_selected() {
+  local entry tag size total=0
+  state_init;mutation_begin
+  : > "$work_dir/selected"
+  [ "$scope" = cache ] || select_backups
+  [ "$scope" = backups ] || select_cache
+  [ -s "$work_dir/selected" ] || { printf 'No matching entries.\n';return 0; }
+  while IFS= read -r -d '' entry;do
+    if [ "${entry%/*}" = "$state/releases" ];then
+      tag=${entry##*/}
+      size=$(du -k "$entry/release.json" "$entry/SHA256SUMS.txt" "$entry/double-$tag.tar.gz" | awk '{s+=$1} END {print s}')
+    else
+      size=$(du -sk "$entry" | awk 'NR==1 {print $1}')
+    fi
+    total=$((total+size))
+  done < "$work_dir/selected"
+  printf 'Estimated disk usage: %s KiB\n' "$total"
   confirm_action
-  while IFS= read -r entry; do rm -rf -- "$entry" || fail 'Backup cleanup failed.';done < "$work_dir/selected-backups"
+  while IFS= read -r -d '' entry;do
+    no_symlinks "$entry"
+    if [ "${entry%/*}" = "$state/releases" ];then
+      tag=${entry##*/}
+      rm -f -- "$entry/release.json" "$entry/SHA256SUMS.txt" "$entry/double-$tag.tar.gz"
+      rmdir "$entry" 2>/dev/null || printf 'Retained directory with other files: %s\n' "$entry"
+    else
+      rm -rf -- "$entry" || fail 'Backup cleanup failed.'
+    fi
+  done < "$work_dir/selected"
 }
 
 
@@ -1460,11 +2042,23 @@ download_all() {
 }
 
 select_agents() {
-  local agent_scan_mode=found detected_agents=('') detected answer=''
+  local agent_scan_mode=found detected_agents=('') detected answer='' claude_detected=false antigravity_detected=false shared_path claude_path antigravity_path scope_label
   local doctor_heading='' doctor_ok='' doctor_warning='' doctor_reset=''
   selected_agents=()
-  if [ -n "$agent" ];then selected_agents+=("$agent");return;fi
+  if [ "${integration_scope:-project}" = global ];then
+    scope_label='Global';shared_path="$HOME/.agents/skills";claude_path="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills";antigravity_path="$HOME/.gemini/config/skills"
+  else
+    scope_label="Project ($project)";shared_path="$project/.agents/skills";claude_path="$project/.claude/skills"
+  fi
+  action_printf info 'Integration scope: %s\n' "$scope_label"
+  if [ -n "$agent" ];then
+    selected_agents+=("$agent")
+    case "$agent" in claude) detected="$claude_path" ;; antigravity) detected="$antigravity_path" ;; *) detected="$shared_path" ;; esac
+    action_printf info 'Selected %s integration: %s\n' "$agent" "$detected"
+    return
+  fi
   selected_agents+=(shared)
+  action_printf info 'Shared integration will be installed at: %s\n' "$shared_path"
   if [ -t 1 ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR+x}" ];then
     doctor_heading=$'\033[1;36m';doctor_ok=$'\033[32m';doctor_warning=$'\033[33m';doctor_reset=$'\033[0m'
   fi
@@ -1473,23 +2067,33 @@ select_agents() {
     action_printf warning 'No agents detected; installing shared .agents/skills only.\n';return
   fi
   action_printf warning 'Detection is based on local evidence; it does not verify agent login or skill loading.\n'
-  if [ ! -t 0 ];then
-    action_printf warning 'Non-interactive input; installing shared .agents/skills only. Use --agent for an explicit integration.\n';return
+  for detected in "${detected_agents[@]}";do
+    [ "$detected" != claude ] || claude_detected=true
+    if [ "$detected" = antigravity ] && [ "${integration_scope:-project}" = global ];then antigravity_detected=true;fi
+  done
+  if [ "$claude_detected" = false ] && [ "$antigravity_detected" = false ];then
+    action_printf info 'No detected agent requires an additional dedicated integration.\n';return
   fi
-  action_printf info 'Add integrations for all detected agents? [y/N] '
+  if [ "${non_interactive:-false}" = true ] || [ "${yes:-false}" = true ] || [ ! -t 0 ];then
+    action_printf warning 'Non-interactive input; dedicated integrations will not be added. Use --agent to select one explicitly.\n';return
+  fi
+  if [ "$claude_detected" = true ];then action_printf info 'Additional Claude Code integration: %s\n' "$claude_path";fi
+  if [ "$antigravity_detected" = true ];then action_printf info 'Additional Antigravity integration: %s\n' "$antigravity_path";fi
+  action_printf info 'Add the additional integrations listed above? [y/N] '
   if ! IFS= read -r answer;then answer='';fi
   case "$answer" in
     y|Y|yes|YES)
       for detected in "${detected_agents[@]}";do
         case "$detected" in
           claude) selected_agents+=(claude) ;;
+          antigravity) if [ "$antigravity_detected" = true ];then selected_agents+=(antigravity);fi ;;
           # These agents discover the common Agent Skills root; one copy is enough.
           ''|codex|cursor|copilot|gemini|opencode|cascade|pi) ;;
         esac
       done
-      action_printf info 'Selected: shared .agents/skills for compatible agents; dedicated roots where required.\n'
+      action_printf info 'Selected: shared and listed additional integrations.\n'
       ;;
-    *) action_printf info 'Selected: shared .agents/skills only.\n' ;;
+    *) action_printf info 'Selected: shared integration only.\n' ;;
   esac
 }
 
@@ -1528,13 +2132,14 @@ agent_root() {
   case "$1" in
     shared|codex) if [ "${integration_scope:-global}" = project ];then agent_dir="$project/.agents";else agent_dir="$HOME/.agents";fi ;;
     claude) if [ "${integration_scope:-global}" = project ];then agent_dir="$project/.claude";else agent_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}";fi ;;
+    antigravity) [ "${integration_scope:-global}" = global ] || usage_error 'Antigravity has a dedicated integration only for global scope.';agent_dir="$HOME/.gemini/config" ;;
     *) usage_error 'Supported agents: codex, claude.' ;;
   esac
   agent_dir="${agent_dir%/}"
   case "$agent_dir" in /*) ;; *) usage_error 'Agent directory must be absolute (use a Git Bash path on Windows).' ;; esac
   case "$agent_dir" in *$'\n'*|*$'\r'*|*$'\t'*|*'<'*|*'>'*) usage_error 'Unsupported agent path characters.' ;; esac
   [ "$agent_dir" != / ] || usage_error 'Agent directory cannot be filesystem root.'
-  [ -d "$(dirname "$agent_dir")" ] || usage_error 'Agent directory parent must already exist.'
+  [ "$1" = antigravity ] || [ -d "$(dirname "$agent_dir")" ] || usage_error 'Agent directory parent must already exist.'
   no_symlinks "$agent_dir/skills/$machine/SKILL.md"
 }
 
@@ -1542,8 +2147,9 @@ integration_check() {
   # Existing external inventory has strict generated names and directory scopes.
   printf '%s' "$1" | jq -e '
     . as $r | (.integrations // []) as $i | ($i|type)=="array" and
-    all($i[]; (.agent=="shared" or .agent=="codex" or .agent=="claude") and
+    all($i[]; (.agent=="shared" or .agent=="codex" or .agent=="claude" or .agent=="antigravity") and
       (.root|type)=="string" and (.root|startswith("/")) and .root!="/" and
+      (if .agent=="antigravity" then ($r.scope=="global" and (.root|endswith("/config"))) else true end) and
       (.root|explode|all(.>=32)) and .file==("skills/"+$r.machine+"/SKILL.md") and
       (.directories|type)=="array" and all(.directories[]; type=="string")) and
     ([$i[].agent]|length)==([$i[].agent]|unique|length)
@@ -1552,7 +2158,7 @@ integration_check() {
   printf '%s' "$1"|jq -c '.integrations[]?' > "$work_dir/check-integrations"
   while IFS= read -r line; do
     target=$(printf '%s' "$line"|jq -r '.root+"/"+.file');no_symlinks "$target"
-    printf '%s' "$line" | jq -e '. as $i | all(.directories[]; .==$i.root or .==($i.root+"/skills") or .==($i.root+"/skills/"+($i.file|split("/")[1])))' >/dev/null || fail 'Invalid agent directory inventory.'
+    printf '%s' "$line" | jq -e '. as $i | all(.directories[]; .==$i.root or .==($i.root+"/skills") or .==($i.root+"/skills/"+($i.file|split("/")[1])) or ($i.agent=="antigravity" and ($i.root|endswith("/config")) and .==($i.root|rtrimstr("/config"))))' >/dev/null || fail 'Invalid agent directory inventory.'
   done < "$work_dir/check-integrations"
 }
 
@@ -1683,7 +2289,7 @@ EOF
   # Carry ownership of shared created directories to the last remaining skill.
   jq -Rn '[inputs]' < "$transaction/directories" > "$work_dir/agent-dirs.json"
   jq --arg p "$project" --arg m "$machine" --arg a "$agent" --arg root "$agent_dir" --arg file "skills/$machine/SKILL.md" --arg scope "$integration_scope" --slurpfile d "$work_dir/agent-dirs.json" '
-    . as $reg | ([$d[0][]] + [.installations[].integrations[]? | select(.root==$root) | .directories[] | select(.==$root or .==($root+"/skills") or .==($root+"/skills/"+$m))])|unique as $dirs |
+    . as $reg | ([$d[0][]] + [.installations[].integrations[]? | select(.root==$root) | .directories[] | select(.==$root or .==($root+"/skills") or .==($root+"/skills/"+$m) or ($a=="antigravity" and .==($root|rtrimstr("/config"))))])|unique as $dirs |
     $reg | (.installations[]|select(.project==$p and .machine==$m)) |=
       (.scope=$scope | .integrations=((.integrations // [] | map(select(.agent!=$a))) + [{agent:$a,root:$root,file:$file,directories:$dirs}]))
   ' "$registry" > "$state/registry.new" || fail 'Cannot stage registry update.'
@@ -1719,6 +2325,65 @@ global_add() {
   return "$result"
 }
 
+project_add_all() {
+  local policy="$channel" row result=0 count=0
+  channel="${policy:-all}";machine='';latest_machines
+  [ "$(jq 'length' "$work_dir/latest.json")" -gt 0 ] || fail 'No published machine packages available.'
+  jq -c '.[]' "$work_dir/latest.json" > "$work_dir/project-machines"
+  while IFS= read -r row <&3;do
+    count=$((count+1))
+    if ! (
+      work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
+      mutation_lock='';transaction='';trap cleanup EXIT
+      machine=$(printf '%s' "$row"|jq -r .machine)
+      channel=$(printf '%s' "$row"|jq -r .channel);version=$(printf '%s' "$row"|jq -r .version)
+      add_machine
+    );then result=1;action_printf error 'Machine installation failed; continuing with the remaining machines.\n' >&2;fi
+  done 3< "$work_dir/project-machines"
+  action_printf info 'Processed %s available machines in %s.\n' "$count" "$project"
+  return "$result"
+}
+
+project_update_all() {
+  local row machine_name result=0 count=0 script_path
+  project_init;state_init;registry_check
+  export DOUBLE_INSTALLER_RELEASE_CATALOG="$work_dir/shared-releases.json"
+  if [ -f "$registry" ];then
+    jq -c --arg p "$project" '.installations[]|select(.project==$p and (.scope // "project")=="project")' "$registry" > "$work_dir/project-updates"
+  else : > "$work_dir/project-updates";fi
+  script_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
+  while IFS= read -r row <&3;do
+    local args=(update --project "$project" --machine "$(printf '%s' "$row"|jq -r .machine)")
+    [ -z "$channel" ] || args+=(--channel "$channel")
+    [ "$non_interactive" = false ] || args+=(--non-interactive)
+    [ "${backup_policy:-ask}" = ask ] || args+=(--backup-policy "$backup_policy")
+    count=$((count+1))
+    if ! DOUBLE_INSTALLER_NESTED_UPDATE=1 bash "$script_path" "${args[@]}";then
+      result=1;action_printf error 'Update failed; continuing with other project machines.\n' >&2
+    fi
+  done 3< "$work_dir/project-updates"
+  action_printf info 'Checked %s registered machines in %s.\n' "$count" "$project"
+  if ! (channel=all;machine='';version='';latest_machines);then
+    action_printf warning 'Could not discover additional available machines.\n' >&2
+    return 1
+  fi
+  if [ -f "$registry" ];then
+    jq -r --arg p "$project" --slurpfile registry "$registry" '
+      .[] | . as $available | select(any($registry[0].installations[]; .project==$p and .machine==$available.machine) | not)
+      | "  - " + .machine + " " + .version + " (" + .channel + ")"' "$work_dir/latest.json" > "$work_dir/project-available"
+  else
+    jq -r '.[] | "  - " + .machine + " " + .version + " (" + .channel + ")"' "$work_dir/latest.json" > "$work_dir/project-available"
+  fi
+  if [ -s "$work_dir/project-available" ];then
+    action_printf info 'Additional machines available to add:\n'
+    cat "$work_dir/project-available"
+    action_printf info 'Run add --project [DIR] --machine ID, or add --project [DIR] --all.\n'
+  else
+    action_printf info 'No additional published machines available to add.\n'
+  fi
+  return "$result"
+}
+
 global_update() {
   local row result=0 script_path
   state_init;registry_check
@@ -1730,6 +2395,7 @@ global_update() {
     local args=(update --project "$(printf '%s' "$row"|jq -r .project)" --machine "$(printf '%s' "$row"|jq -r .machine)")
     [ -z "$channel" ] || args+=(--channel "$channel")
     [ "$non_interactive" = false ] || args+=(--non-interactive)
+    [ "${backup_policy:-ask}" = ask ] || args+=(--backup-policy "$backup_policy")
     if ! bash "$script_path" "${args[@]}";then result=1;fi
   done < "$work_dir/global-updates"
   return "$result"
@@ -1759,7 +2425,35 @@ global_remove() {
   remove_machine
 }
 
+# Common automation options are accepted by every command, including read-only
+# commands. Keep explicit consent separate from the promise never to read stdin.
+non_interactive=false
+backup_policy=ask
+backup_policy_explicit=false
+filtered_args=()
+while [ "$#" -gt 0 ];do
+  case "$1" in
+    --non-interactive) non_interactive=true;shift ;;
+    --backup-policy)
+      [ "$#" -ge 2 ] || usage_error 'Missing value for --backup-policy'
+      case "$2" in keep|delete|ask) ;; *) usage_error 'Backup policy must be keep, delete or ask.' ;; esac
+      backup_policy="$2";backup_policy_explicit=true;shift 2 ;;
+    *) filtered_args+=("$1");shift ;;
+  esac
+done
+set -- ${filtered_args[@]+"${filtered_args[@]}"}
+if [ "$backup_policy_explicit" = true ];then
+  case "${1:-help}" in add|dev|update|update-all) ;;
+    *) usage_error '--backup-policy requires add, dev, update or update-all.' ;;
+  esac
+  [ "$non_interactive" = false ] || [ "$backup_policy" != ask ] || usage_error '--backup-policy ask conflicts with --non-interactive.'
+fi
 command_name="${1:-help}"
+if [ "$command_name" = --version ];then
+  [ "$#" -eq 1 ] || { printf 'Error: --version accepts no arguments.\n' >&2;exit 2; }
+  printf 'double-installer %s\n' "$installer_version"
+  exit 0
+fi
 # Help is dispatched before dependencies, network access or state mutation.
 for argument in "${@:2}"; do
   case "$argument" in --help|--explain|-h) explain_command "$command_name" | format_explanation true; exit 0 ;; esac
@@ -1821,10 +2515,24 @@ case "$command_name" in
     ;;
   dev)
     shift
-    project='' machine='' source='' agent='' yes=false non_interactive=false
+    project='' machine='' source='' agent='' yes=false
     integration_scope=project;add_agents=();selected_agents=()
+    if [ "${1:-}" = --self ];then
+      shift
+      if [ "${1:-}" = --yes ];then yes=true;shift;fi
+      [ "$#" -eq 0 ] || usage_error 'Usage: dev --self [--yes]'
+      doctor >/dev/null || fail 'Missing dependencies.'
+      work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
+      dev_self
+      exit 0
+    fi
     while [ "$#" -gt 0 ];do
       if [ "$1" = --yes ];then yes=true;shift;continue;fi
+      # A bare --project selects the current directory; do not consume the
+      # following option as a directory name.
+      if [ "$1" = --project ] && { [ "$#" -eq 1 ] || [[ "$2" == -* ]]; };then
+        project="$PWD";shift;continue
+      fi
       [ "$#" -ge 2 ] || usage_error "Missing value for $1"
       case "$1" in
         --source) source="$2" ;; --project) project="$2" ;;
@@ -1844,12 +2552,18 @@ case "$command_name" in
     ;;
   add|remove)
     shift
-    project='' machine='' version='' channel='' yes=false global=false agent='' non_interactive=false
+    project='' machine='' version='' channel='' yes=false global=false agent='' all=false
     integration_scope=project;add_agents=();selected_agents=()
     while [ "$#" -gt 0 ]; do
       if [ "$1" = --global ];then global=true;shift;continue;fi
+      if [ "$1" = --all ];then [ "$command_name" = add ] || usage_error '--all is only for add';all=true;shift;continue;fi
       if [ "$1" = --yes ]; then
         yes=true;shift;continue
+      fi
+      # A bare --project selects the current directory; do not consume the
+      # following option as a directory name.
+      if [ "$1" = --project ] && { [ "$#" -eq 1 ] || [[ "$2" == -* ]]; };then
+        project="$PWD";shift;continue
       fi
       [ "$#" -ge 2 ] || usage_error "Missing value for $1"
       case "$1" in
@@ -1862,13 +2576,15 @@ case "$command_name" in
       shift 2
     done
     [ "$global" = true ] || [ -n "$project" ] || usage_error "Provide --project or --global."
-    if [ "$global" != true ] || [ "$command_name" = remove ];then [ -n "$machine" ] || usage_error 'Provide --machine.';fi
+    if [ "$command_name" = remove ];then [ -n "$machine" ] || usage_error 'Provide --machine.';fi
+    [ "$all" = false ] || [ -z "$machine" ] || usage_error '--all conflicts with --machine.'
+    if [ "$command_name" = add ] && [ -z "$machine" ];then [ -z "$version" ] || usage_error '--version requires --machine.';fi
     [ -z "$machine" ] || [[ "$machine" =~ ^[a-z0-9][a-z0-9-]*$ ]] || usage_error 'Invalid machine.'
     case "$channel" in ''|stable|rc) ;; *) usage_error 'Published channel must be stable or rc; use dev --source DIR for local development.' ;; esac
     [ -z "$version" ] || [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || usage_error 'Invalid version.'
     doctor >/dev/null || fail 'Missing dependencies.'
     work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
-    [ -z "$agent" ] || [ "$agent" = codex ] || [ "$agent" = claude ] || usage_error 'Supported agents: codex, claude.'
+    case "$agent" in ''|codex|claude) ;; antigravity) [ "$global" = true ] || usage_error '--agent antigravity requires --global; project skills use the shared root.' ;; *) usage_error 'Supported agents: codex, claude, antigravity.' ;; esac
     if [ "$global" = true ];then
       [ -z "$project" ] || usage_error '--global conflicts with --project'
       [ -z "$version" ] || usage_error '--version is currently supported only for project add.'
@@ -1876,30 +2592,41 @@ case "$command_name" in
     elif [ "$command_name" = add ];then
       project_init
       select_agents;add_agents=("${selected_agents[@]}")
-      add_machine
+      if [ -n "$machine" ];then add_machine;else project_add_all;fi
     else
       [ -z "$agent" ] || usage_error '--agent on remove requires --global; project remove detaches all registered agents.'
       remove_machine
     fi
     ;;
   status)
-    status_json=false
-    if [ "$#" -eq 2 ] && [ "$2" = --json ]; then status_json=true
-    elif [ "$#" -ne 1 ]; then usage_error 'Usage: status [--json]'; fi
+    shift;status_json=false;project=''
+    while [ "$#" -gt 0 ];do
+      case "$1" in
+        --json) [ "$status_json" = false ] || usage_error 'Duplicate --json';status_json=true;shift ;;
+        --project)
+          if [ "$#" -eq 1 ] || [[ "$2" == -* ]];then project="$PWD";shift
+          else project="$2";[ -n "$project" ] || usage_error 'Project must be an existing directory.';shift 2;fi ;;
+        *) usage_error 'Usage: status [--project [DIR]] [--json]' ;;
+      esac
+    done
+    [ -z "$project" ] || project_init
     type -P jq >/dev/null 2>&1 || fail 'Install jq to read local status.'
     state_init;registry_check
     no_symlinks "$state/releases"
+    status_project=${project:-$(pwd -P)}
+    hardlinked_skills=$(project_hardlinked_skills "$status_project" | jq -cs 'sort_by(.path)')
     color_reset='' color_heading='' color_stable='' color_rc='' color_dev='' color_muted=''
     if [ "$status_json" = false ] && [ -t 1 ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR+x}" ]; then
       color_reset=$'\033[0m';color_heading=$'\033[1;36m'
       color_stable=$'\033[32m';color_rc=$'\033[33m';color_dev=$'\033[35m';color_muted=$'\033[2m'
     fi
-    if [ "$status_json" = false ]; then printf '%sDownloaded machine archives:%s\n' "$color_heading" "$color_reset"; fi
+    if [ "$status_json" = false ] && [ -z "$project" ]; then printf '%sDownloaded machine archives:%s\n' "$color_heading" "$color_reset"; fi
     archive_count=0;archive_json='';archive_separator=''
     for cached in "$state/releases/"*; do
+      [ -z "$project" ] || break
       [ -d "$cached" ] && [ ! -L "$cached" ] || continue
       tag=${cached##*/}
-      [[ "$tag" =~ ^(machine-[a-z0-9-]+)-([0-9]+\.[0-9]+\.[0-9]+)(-(rc|dev))?$ ]] || continue
+      [[ "$tag" =~ ^(machine-[a-z0-9-]+|double-agent)-([0-9]+\.[0-9]+\.[0-9]+)(-(rc|dev))?$ ]] || continue
       machine=${BASH_REMATCH[1]};version=${BASH_REMATCH[2]};channel=${BASH_REMATCH[4]:-stable}
       archive="$cached/double-$tag.tar.gz"
       [ -f "$archive" ] && [ ! -L "$archive" ] || continue
@@ -1920,46 +2647,86 @@ case "$command_name" in
     if [ "$status_json" = true ]; then
       if [ -f "$registry" ]; then
         # Bash opens Unicode paths; native Windows jq --slurpfile does not.
-        jq -M --argjson archives "[$archive_json]" \
-          '{archives:$archives,installations:.installations}' < "$registry"
+        jq -M --arg project "$project" --argjson archives "[$archive_json]" --argjson links "$hardlinked_skills" \
+          '{archives:$archives,installations:[.installations[] | select($project=="" or ((.scope // "project")=="project" and .project==$project))]}
+           + (if $links == [] then {} else {hardlinked_skills:$links} end)' < "$registry"
       else
-        jq -Mn --argjson archives "[$archive_json]" '{archives:$archives,installations:[]}'
+        jq -Mn --argjson archives "[$archive_json]" --argjson links "$hardlinked_skills" \
+          '{archives:$archives,installations:[]} + (if $links == [] then {} else {hardlinked_skills:$links} end)'
       fi
     else
-      [ "$archive_count" -gt 0 ] || printf '%sNo downloaded machine archives.%s\n' "$color_muted" "$color_reset"
+      [ -n "$project" ] || [ "$archive_count" -gt 0 ] || printf '%sNo downloaded machine archives.%s\n' "$color_muted" "$color_reset"
+      if [ -n "$project" ];then printf '%sProject: %s%s\n' "$color_heading" "$project" "$color_reset";fi
       printf '\n%sRegistered installations:%s\n' "$color_heading" "$color_reset"
-      if [ ! -f "$registry" ] || [ "$(jq '.installations | length' "$registry")" -eq 0 ];then
+      if [ ! -f "$registry" ] || [ "$(jq --arg project "$project" '[.installations[] | select($project=="" or ((.scope // "project")=="project" and .project==$project))] | length' "$registry")" -eq 0 ];then
         printf '%sNo registered installations.%s\n' "$color_muted" "$color_reset"
       else
-        jq -r --arg heading "$color_heading" --arg reset "$color_reset" \
+        jq -r --arg project "$project" --arg heading "$color_heading" --arg reset "$color_reset" \
           --arg stable "$color_stable" --arg rc "$color_rc" --arg dev "$color_dev" '
-          .installations | group_by(.project) | .[] |
+          [.installations[] | select($project=="" or ((.scope // "project")=="project" and .project==$project))] | group_by(.project) | .[] |
           ("  " + $heading + .[0].project + $reset),
           (sort_by(.machine)[] | "    - " + .machine + "  " + .version + "  (" +
             ({stable:$stable,rc:$rc,dev:$dev}[.channel]) + .channel + $reset + ")" +
             (if .source.type=="development" then "  source: " + .source.path else "" end))
         ' "$registry"
       fi
+      if [ "$hardlinked_skills" != '[]' ];then
+        printf '\n%sHardlinked project skills:%s\n' "$color_heading" "$color_reset"
+        printf '  %s\n' "$status_project"
+        printf '%s\n' "$hardlinked_skills" | jq -r '.[] | "    - " + .path + " -> " + .source'
+      fi
     fi
     ;;
-  update|update-all|backups-clean)
-    shift;project='' machine='' channel='' version='' yes=false non_interactive=false global=false agent=''
+  clean|backups-clean)
+    shift;scope=backups;project='';machine='';keep_latest=false;yes=false
+    if [ "$command_name" = clean ];then
+      case "${1:-}" in all|backups|cache) scope=$1;shift ;; *) usage_error 'Expected clean all, backups or cache.' ;; esac
+    fi
+    while [ "$#" -gt 0 ];do
+      case "$1" in
+        --yes) yes=true ;;
+        --keep-latest) keep_latest=true ;;
+        --machine)
+          [ -n "${2:-}" ] || usage_error 'Missing machine ID.'
+          machine=$(resolve_machine "$2");shift ;;
+        --project)
+          [ "$scope" = backups ] || usage_error 'Only clean backups supports --project; cache is shared.'
+          project="$PWD"
+          if [ "$#" -gt 1 ] && [[ "$2" != -* ]];then project="$2";shift;fi
+          [ -n "$project" ] || usage_error 'Empty project path.' ;;
+        *) usage_error "Unknown cleanup option: $1" ;;
+      esac
+      shift
+    done
+    doctor >/dev/null || fail 'Missing dependencies.'
+    work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
+    [ -z "$project" ] || project_init
+    clean_selected
+    ;;
+  update|update-all)
+    shift;project='' machine='' channel='' version='' yes=false global=false agent='' all=false
     while [ "$#" -gt 0 ]; do
       case "$1" in
         --global) [ "$command_name" = update ] || usage_error '--global is for update';global=true;shift;continue ;;
-        --yes) [ "$command_name" = backups-clean ] || usage_error '--yes is for backup cleanup';yes=true;shift;continue ;;
-        --non-interactive) [ "$command_name" != backups-clean ] || usage_error 'Use --yes for cleanup';non_interactive=true;shift;continue ;;
+        --all) [ "$command_name" = update ] || usage_error '--all is for update';all=true;shift;continue ;;
       esac
+      # A bare --project selects the current directory; do not consume the
+      # following option as a directory name.
+      if [ "$1" = --project ] && { [ "$#" -eq 1 ] || [[ "$2" == -* ]]; };then
+        [ "$command_name" != update-all ] || usage_error 'update-all does not accept --project'
+        project="$PWD";shift;continue
+      fi
       [ "$#" -ge 2 ] || usage_error "Missing value for $1"
       case "$1" in
         --agent) agent="$2" ;;
         --project) [ "$command_name" != update-all ] || usage_error 'update-all does not accept --project';project="$2" ;;
         --machine) [ "$command_name" != update-all ] || usage_error 'update-all does not accept --machine';machine=$(resolve_machine "$2") ;;
-        --channel) [ "$command_name" != backups-clean ] || usage_error 'Cleanup has no channel';channel="$2" ;;
+        --channel) channel="$2" ;;
         *) usage_error "Unknown option: $1" ;;
       esac;shift 2
     done
     [ -z "$machine" ] || [[ "$machine" =~ ^[a-z0-9][a-z0-9-]*$ ]] || usage_error 'Invalid machine identifier.'
+    [ "$all" = false ] || [ -z "$machine" ] || usage_error '--all conflicts with --machine.'
     case "$channel" in ''|stable|rc) ;; *) usage_error 'Published channel must be stable or rc; use dev --source DIR for local development.' ;; esac
     doctor >/dev/null || fail 'Missing dependencies.'
     work_dir=$(mktemp -d "${TMPDIR:-/tmp}/double-installer.XXXXXX")
@@ -1967,13 +2734,10 @@ case "$command_name" in
     if [ "$global" = true ];then
       [ -z "$project" ] || usage_error '--global conflicts with --project'
       global_update
-    elif [ "$command_name" = update ]; then
-      [ -n "$project" ] && [ -n "$machine" ] || usage_error 'update requires --project and --machine.'
-      update_machine
-    elif [ "$command_name" = backups-clean ]; then
-      [ -z "$project" ] || project_init
-      clean_backups
+    elif [ "$command_name" = update ] && [ -n "$project" ]; then
+      if [ -n "$machine" ];then update_machine;else project_update_all;fi
     else
+      [ -z "$machine" ] || usage_error '--machine requires --project or --global.'
       state_init;registry_check
       [ -f "$registry" ] || { action_printf warning 'No registered installations.\n';exit 0; }
       script_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"

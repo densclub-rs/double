@@ -17,57 +17,162 @@ derived-from:
 
 # Workflow: Machine of Ideas
 
+## Markdown source navigation
+
+Give each section one readable heading; never add a separate slug heading or repeat its title in bold. Link whole artifacts by relative filename without a fragment. Use the readable section title as the heading and link to its text, encoding spaces as `%20`. Validate incoming links after a rename. Stable metadata IDs do not require HTML in the source; site publication owns HTML anchors and legacy URL aliases. Preserve historical approval evidence.
+
 ## Project Rules Loading Protocol
 
-Here, project rules means project knowledge broadly: facts, settings,
-conventions, constraints, version knowledge and change history. A request about
-something at project level normally belongs in `.double-rules/`; it need not
-use the word "rule" or prescribe behavior. Preserve the directory and existing
-index headings as the discovery interface.
+Project and group rules are ordinary project knowledge, including facts,
+settings, conventions, constraints, versions, and change history. Before
+selecting a catalog, planning, or writing, resolve the applicable knowledge
+for the active user project. This protocol is packaged with each machine.
 
-Before selecting a catalog, planning, or writing, load the current project's
-rules. This protocol belongs to this machine and is included in its package.
+1. Establish the active project root from the request and context, not the
+   installation directory. If it is ambiguous, clarify it before writing.
+2. Examine at most three distinct directories: the project root, its immediate
+   parent, and that parent's parent. These represent project, nearest group,
+   and outer group. Each level is optional; stop at the filesystem root without
+   inspecting a directory twice. In each directory use `.double-rules/` and
+   its Markdown index `.double-rules/double-rules.md` if usable.
+3. For this machine select links under `Common Rules` and its machine-id
+   heading at each usable index. Resolve links relative to the index, artifact
+   links relative to their containing documents, and catalog settings relative
+   to the active project root unless explicitly absolute. Repeated links to
+   the same resolved artifact at one level are read once. Missing headings
+   contribute no rules. Use existing Machine of Knowledge artifacts and their
+   metadata; do not introduce a separate rule template or configuration.
+4. Silently skip absent, inaccessible, malformed, broken, draft, expired, or
+   otherwise unusable indexes, links, and artifacts. An unusable entry never
+   blocks ordinary work or renews a knowledge validity period. At one level,
+   if distinct usable artifacts have the same `id`, silently exclude all of
+   those conflicting artifacts for that id at that level. A broken entry does
+   not invalidate other usable links in an otherwise usable index.
+5. For each id select the nearest usable, non-conflicting whole knowledge
+   artifact: project, immediate parent, then second parent. Do not merge fields
+   or values. If a closer candidate is unusable or conflicting, try the next
+   level. Distinct ids remain distinct knowledge. If no usable rule applies,
+   use the machine defaults. Semantic overlap of distinct ids is handled by
+   Machine of Knowledge, not silently assumed during rule loading.
+6. Rules cannot bypass higher-priority instructions, required approvals, or
+   validation. Common and machine-specific headings have no inherent priority
+   within a level. Release preparation separately performs strict reproducible
+   version-source checks on the candidate tree; silent ordinary loading does
+   not authorize an ambiguous or external release version source.
+7. Rules are user-owned knowledge outside installer-managed `.double/`; preserve
+   each level during installation, updates, and removal. Package each machine's
+   loading protocol, never a publishing project's or group's actual rules.
+   Changes to this protocol require affected machine version updates; editing
+   knowledge alone does not require machine releases.
 
-1. Establish the active user project root from the request and available project
-   context. Do not substitute the installation directory of a globally installed
-   machine. If the root is ambiguous, clarify it before writing.
-2. Look for `.double-rules/` at that root. Its absence is normal: use this
-   workflow's defaults without creating a rules directory or asking the user
-   to configure one.
-3. When present, read `.double-rules/double-rules.md`. It is a Markdown index
-   with `Common Rules` and machine-id headings. Common rules apply to every
-   machine, including Double Agent, on every invocation regardless of task.
-   Read every linked common rule, then every rule under this machine's heading
-   (`machine-of-ideas`). A rule may be linked under several machine headings; read it once.
-4. The links identify ordinary Machine of Knowledge artifacts, not a separate
-   rule template. Resolve index links relative to the index and artifact links
-   relative to their documents. Catalog settings in rule values are relative
-   to the active project root unless explicitly absolute. Use the existing
-   knowledge template and metadata; introduce no YAML configuration, additional
-   rule metadata, or mandatory rule-specific artifact sections.
-5. Missing machine headings mean no additional machine rules. An existing
-   directory with a missing index, a broken required link, an expired or draft
-   rule, or conflicting rules must be reported and resolved before dependent
-   work. Never silently ignore a rule or fall back past an unresolved conflict.
-   A rule's presence does not renew its knowledge validity period.
-6. Rules configure documented project settings and add project constraints;
-   they cannot bypass required approvals, validation, or higher-priority
-   instructions. Do not infer that machine-specific rules override common rules.
-   State material conflicts and ask for resolution before dependent actions.
-7. Keep `.double-rules/` in the project's version control. It is project-owned
-   knowledge, outside the installer-managed `.double/` tree. Package the loading
-   protocol with each machine, never the publishing project's actual rules.
-   Installation, update, and removal must preserve the user's rules. A repository
-   release tag records its project's rules in Git without shipping them to other
-   projects in a machine archive. Changes to this protocol require affected
-   machine version updates; project-rule edits alone do not require machine releases.
+At each level the index is navigation, not a copy of knowledge values. Machine
+of Knowledge creates it when the first rule at that level is accepted. It uses
+`Common Rules`, `double-agent`, `machine-of-knowledge`, `machine-of-ideas`,
+and `machine-of-goals` headings with ordinary relative links; other machine-id
+headings may be used and unused headings omitted. No agent-specific entry files
+are required.
 
-The index is navigation, not a second copy of each knowledge value. Machine of
-Knowledge creates it only when the first project rule is accepted. It uses
-Markdown headings `Common Rules`, `double-agent`, `machine-of-knowledge`,
-`machine-of-ideas`, and `machine-of-goals`, with ordinary relative links under
-applicable headings; unused headings may be omitted. No agent-specific entry
-files are required by this protocol.
+## Style Application Protocol
+
+### Responsibility, Mode, and Style
+
+A role defines responsibility for an output, including duties and constraints.
+A mode defines the purpose, permitted actions, and mandatory conditions of the
+current work within that responsibility. A style contains recommendations for
+how the AI agent behaves. Role and mode obligations, workflow transitions,
+approvals, evidence, language choices, and artifact contracts remain binding.
+Behavioral preferences belong in the style, not in role or mode contracts.
+
+The `style: double` frontmatter on operating documents is legacy classification
+metadata, not an active-style selection. Do not use it to override project rules.
+
+### Discover available styles
+
+When offering a choice, inspect the installed official inventory in `styles/manifest.json`
+and personal Markdown files in `styles/custom/` independently. Use the catalog
+root and containment checks below before reading any file. Skip unsafe entries.
+New styles require top-level YAML `kind: style` and a unique `id` matching
+`[a-z][a-z0-9-]*`. Show ID, origin and path. Build one ID index across both
+origins before filtering by machine. Never infer identity from the filename.
+Duplicate IDs are conflicts: report both paths and ask the owner to resolve
+them before using that ID. Never select by directory order or silently rename.
+Discovery does not activate a style or grant permission to change files.
+
+Optional fields include `machines` (a list of machine IDs or
+`all`) and `description` (a short string). Suggest a scoped style only for
+a listed machine or `all`. Use the machine responsible for the task when
+routing. A missing machine list allows any machine. Treat
+malformed metadata as unavailable for automatic suggestions. Never infer
+scope from a filename or from a namesake in the other catalog.
+
+### Selection and Loading
+
+1. Load applicable rules using Project Rules Loading Protocol. Determine the
+   current machine, role, and mode. Rules select a style for all machines,
+   a named machine, or a named role. Styles need no compatibility declarations.
+   For work on a specific `kind: plan-model`, first check its top-level `style`.
+   An explicit plan choice takes precedence over all style rules, including
+   a project role preference. Pass the active plan identity through handoffs;
+   resolve the same plan on direct entry. A linked example or quoted plan
+   is not active. Recompute on plan switch, exit, or role change. Explain
+   the chosen ID, path and source when asked. Never change rules to match a plan.
+2. Without a plan choice, select by scope before specificity: project rules override group/global
+   defaults even when those defaults target a particular role. Within the
+   same scope, role selection overrides machine selection, which overrides an
+   all-machine selection. Resolve conflicting selections at equal precedence
+   with the user rather than mixing styles. Preserve existing explicit choices.
+   The global catalog is storage, not an implicit global activation rule.
+3. Resolve the selected ID by exact match in the installed catalog `styles/`
+   under the absolute `DOUBLE_STATE_DIR`, or `~/.local/state/double` when unset.
+   For example `style: precise-repr-plan` selects the file declaring that ID.
+   Require a unique match applicable to the responsible machine. Missing IDs,
+   invalid metadata and incompatible scopes trigger step 6. Save only IDs in
+   new selections. For legacy `.md` references only, allow the exact relative
+   path, including `custom/`, and plain Markdown without metadata. Apply the
+   same scope and conflict checks when metadata exists. Do not rewrite older
+   selections without approval. Never interpret an unknown ID as a filename.
+   On each load reject absolute paths, `..` components and non-Markdown
+   targets. Resolve the real file and verify it stays inside the real catalog
+   and its selected origin. Treat unsafe or unavailable selections as step 6
+   failures. Never substitute a namesake or overwrite the saved choice.
+4. With no selection, resolve ID `double` (legacy default `styles/double.md`). With an
+   explicit selection, use only that style: it completely replaces every
+   previous style, including `double.md`. Do not load default recommendations
+   to fill omissions. Unaddressed matters follow role and mode obligations,
+   applicable rules, higher-priority instructions, and the current request.
+5. Read the style before acting on every new user task, including a new prompt
+   in an ongoing chat, and re-evaluate selection when the role changes. A mode
+   change preserves the selection but changes its mandatory execution context.
+   During long-running work, recheck the selected file at stage handoffs and
+   before resuming after a pause. If its contents changed, reread before further
+   work. Apply installed updates without a separate switch or approval. This
+   is an instruction to check files, not a claim of a background watcher or an
+   automatic download. Do not pin an earlier version in project rules.
+6. A missing, whitespace-only, or unreadable selected file triggers a warning
+   and automatic use of ID `double`, without approval or a stop solely
+   for that fallback. Do not fall back to a previously selected custom style.
+   For a legacy library without IDs use its official `double.md` as default.
+   If the default is missing or ambiguous, warn that no style could be loaded and
+   continue under mandatory contracts and the user's request; do not claim to
+   have applied default recommendations or loop through fallback indefinitely.
+
+### Ownership and Installation Boundary
+
+Official files live directly in `styles/`; personal styles live in
+`styles/custom/`. Users do not modify official styles. A requested personal
+variation creates a separately named Markdown artifact in `custom/`, then a
+project rule selects it. There are no project-local style files, inherited
+styles, or mandatory contribution steps. Filesystem permissions still apply.
+
+The source library in the Double repository is `styles/`, including the
+default resource `double.md`. Loading uses the global installed catalog, not
+an arbitrary checkout or a machine-local copy. Double Installer add/update
+synchronizes the separate latest stable `styles-X.Y.Z` library release, verified
+by archive and file checksums. Machine archives do not contain style copies.
+The library version and official inventory live in `styles/manifest.json`;
+`custom/` remains user-owned. Local `dev` uses the source library without a
+network request. Report unavailable styles through the fallback rule rather
+than claiming an installation succeeded.
 
 ## Purpose
 
@@ -75,14 +180,85 @@ This workflow defines the prototype of the basic thinking scheme of the idea mac
 
 `Idea Capture -> Concept Extraction -> Principle Synthesis`
 
+## Idea Export
+
+On an explicit request to export an idea, prepare a ZIP exchange package using
+the [Double Agent exchange package workflow](../double-agent/exchange-package-workflow.md)
+and its manifest template. The package contains the selected root idea and its
+existing concept and principle artifacts, preserving their identities, relative
+links and original content in sharing copies. Inspect their links and include
+any required supporting material selected by the user; report unavailable or
+unresolved references rather than inventing files. If concepts or principles
+have not been created, report that fact and proceed only with the user's chosen
+available material; do not invent them or advance idea development as a side
+effect. Check selected text and attachments for personal data before committing
+sharing material; if found, ask the user to remove, retain or mask it and
+preserve the originals. Do not promise complete detection.
+
+Create `manifest.yaml` for type `idea`, list existing concept and principle
+files as related artifacts, and pass the prepared content to Double Agent's ZIP
+packaging and checksum validation. Explain any missing packaging tool or
+dependency instead of claiming success. Export never publishes the package or
+modifies the source idea. The package is a standalone export, not evidence that
+the idea has been implemented.
+
+## Project Repository Metadata
+
+`project-repository` is an optional repository address for the active project
+to which the artifact belongs. It may identify a public or private repository;
+it is independent of the fixed `double-repository` link embedded in templates,
+`produced-by`, `project-id`, and any public artifact page or package URL.
+Use an address confirmed by the user or applicable usable project knowledge,
+preserving HTTPS or SSH form without embedded credentials. A Git remote is
+only a candidate: do not silently select one when project identity or the
+intended remote is uncertain. In the Double project both repository attributes
+may legitimately have the same value. Omit `project-repository` when no address
+is established; never write a placeholder, empty string or `null`, and do not
+substitute `double-repository`.
+
+## Workflow Artifact Maturity
+
+A new root idea starts at `draft`. When concept extraction first writes
+formed concepts to the root idea's concept artifact, advance to
+`release-candidate`. When principle synthesis first writes formed principles
+to its principle artifact, advance to `stable`. Opening the step, discussing
+a proposal or creating an empty file does not establish the milestone.
+
+Apply the reached status in the same workflow operation to the root idea,
+its sub-ideas and mini-ideas, and its concept and principle documents.
+
+Write the reached value in frontmatter `status` (or top-level YAML for a
+YAML artifact). New artifacts inherit it immediately. On continuation or
+retry, use the recorded milestones and existing maturity to bring missing
+or older values up to date before completing the write. Repeating an earlier
+step never lowers maturity. Limit updates to artifacts belonging to this
+workflow instance.
+
+Before advancing to `release-candidate` or `stable`, check whether the
+project repository is established. Reuse an applicable confirmed address;
+otherwise ask whether the project has a repository and which address to record.
+The user may state that no repository exists or decline to record it; then
+omit the optional field and continue the normal status validation. Reuse that
+explicit decision within the same confirmed project context rather than asking
+for each artifact. An unanswered question is not a decision. Keep execution
+progress separate from document maturity. A confirmed address may be recorded
+at any document status.
+
+This check does not authorize publication, network access, visibility changes
+or mass migration. Ordinary reading, validation, import, export and historical
+preservation retain source repository metadata without filling missing fields.
+Supporting binary files and checksum inventories retain their native formats;
+their containing semantic artifact or manifest holds repository metadata.
+
 ## Version Knowledge Rule
 
-The version source is resolved from applicable project knowledge first, using
-the Version Knowledge Resolution protocol in the Double Agent workflow. If no
-project source is established, use
+For ordinary work resolve the version source from usable project and group
+knowledge using the Project Rules Loading Protocol. If no usable source is
+established, use
 `knowledge/machine-of-ideas-version/machine-of-ideas-version.md` as the default.
-An invalid or conflicting project source blocks dependent work; it does not
-authorize fallback to the default. Changes to
+Ordinary work silently skips invalid or conflicting rule sources and uses the
+next usable scope or default. Release preparation uses the strict tagged-tree
+version resolution in the Double Agent workflow. Changes to
 the structure of steps, artifact contracts, agent roles, language protocol, or
 transition conditions require the version knowledge to be updated through the
 Double Agent protocol.
@@ -95,7 +271,7 @@ When the user refers to the "working catalog", "the catalog", "your side", "insi
 
 Changes inside `.double/` are process changes: they modify workflows, agents, roles, modes, prompts, templates, registries, or other machine-of-ideas operating material. Changes outside `.double/`, especially under `ideas/`, are user artifact changes.
 
-If the intended target is ambiguous, the agent should briefly state the assumed target and the reason for it before editing.
+If the intended target is ambiguous, the agent should state the assumed target and the reason for it before editing.
 
 ## Machine Operating Change Routing Rule
 
@@ -114,6 +290,8 @@ Machine of Ideas workflow agent remains responsible for the user artifact
 portion.
 
 ## Entry Protocol
+
+Apply [Style Application Protocol](#Style%20Application%20Protocol) after rule loading and role/mode resolution, before substantive work.
 
 This workflow is the entry point for a universal agent if the user invokes the idea machine without a step already selected.
 
@@ -135,11 +313,9 @@ On startup, the agent should:
 14. Recommend the next useful action:
    - if unresolved open questions exist, suggest answering them before advancing
    - if no unresolved open questions block the current step and the current artifact satisfies the step contract, suggest transition to the next step
-   - if the current step should continue, recommend a suitable mode and briefly explain why
-15. Ask the user to choose a mode or accept the recommended/default mode.
-16. Begin executing the step only after confirming the target idea, current step, interaction language, artifact language, selected output template, and mode.
-
-<a id="structured-user-choice-rule"></a>
+   - if the current step should continue, recommend a suitable mode and explain why
+15. For `01-idea-capture`, use the explicitly selected allowed mode, or start in `brainstorm` when the user has not chosen a mode. In the first Idea Capture reply, name the active mode, offer the other allowed modes as optional switches, and continue with the next relevant question about the idea. For other steps, ask the user to choose a mode or accept the recommended/default mode.
+16. Begin executing the step after confirming the target idea, current step, interaction language, artifact language, and selected output template, and resolving the mode according to item 15. Lightweight clarification may begin while entry details are being resolved.
 
 ## Structured User Choices
 
@@ -214,7 +390,7 @@ If the agent starts from a main idea file, it should inspect the conditional
   likely step is `03-principle-synthesis`
 - both `13.1 Concepts` and `13.2 Principles` exist with their artifact links and
   tables: the first full pass of the machine of ideas is complete
-- the root idea anchor does not match its frontmatter `id`, a derived artifact
+- the backlink targets a different idea file, a derived artifact
   backlink is missing, a linked file or explicit concept or principle anchor is
   missing or duplicated, or a table no longer matches its derived artifact: the
   current state is inconsistent and should be handled in `validation` or
@@ -240,13 +416,13 @@ The agent should confirm the parent idea before capture. If the parent idea can 
 
 A mini-idea is captured as its own artifact, but concept extraction and principle synthesis are routed back into the parent idea's concept and principle artifacts. The main idea does not need special metadata linking it to the mini-idea.
 
+When capturing a confirmed sub-idea, link its artifact by relative Markdown filename in the immediate parent's Related Ideas section, or reuse an existing direct link that identifies the relationship. Check the link from the parent before completing capture. On a move, reparenting, or promotion to an independent idea, update the affected parents so their sub-idea links describe the current relationship. Directory nesting alone does not establish parentage.
+
 If the mini-idea develops significant semantic mismatch with the parent idea, the agent should stop treating it as a mini-idea and ask the user whether to turn the material into a separate independent idea.
 
 ## New Idea Status Rule
 
-Every newly created root idea or sub-idea must start with `status: draft` in
-frontmatter. Later workflow stages may change the status only when the idea has
-matured through explicit work on the artifact. Idea and mini-idea artifacts do
+Root ideas and their descendants follow [Workflow Artifact Maturity](#Workflow%20Artifact%20Maturity). Idea and mini-idea artifacts do
 not use a separate `Maturity Level` checklist; frontmatter `status` is the
 single source of truth for their document state.
 
@@ -263,7 +439,8 @@ To execute a step, the agent should read related artifacts in the following orde
 5. description of the selected mode
 6. system prompt
 7. interaction prompt, if it exists for the current step
-8. template of the output artifact
+8. selected style, resolved through Style Application Protocol
+9. template of the output artifact
 
 This order is needed so that the agent first understands the process, then its function, then the current mode, and only then specific text instructions.
 
@@ -285,14 +462,11 @@ Before starting to execute a step, the agent should inform the user of:
 If the target idea is inferred rather than explicitly stated, the agent should:
 
 - say that it is an assumption
-- briefly name the signals used for that assumption
+- name the signals used for that assumption
 - ask the user to confirm or correct it
 - avoid editing or advancing any artifact until the target is confirmed
 
-If a mode is not explicitly selected, the agent should:
-
-- either invite the user to choose a mode
-- or use the default mode specified for the step
+Resolve the active mode using the Entry Protocol. In Idea Capture, an offer to switch is informational. Continue in the active mode and apply a switch when the user explicitly requests another allowed mode.
 
 If interaction language or artifact language is not explicitly selected, the agent should ask for it before producing any final artifact. The agent may continue lightweight clarification in the user's current language while language choices are being confirmed.
 
@@ -305,13 +479,13 @@ The agent should actively help the user keep the idea-machine flow moving.
 At the end of each meaningful interaction or artifact update, the agent should inspect the active artifact and relevant input artifacts, then recommend one next action:
 
 - if unresolved open questions exist, offer to work through those questions with the user
-- if a question has just been answered, integrate the answer, close the item in its original question section, and then check whether more open questions remain
-- for concept artifacts, treat unanswered items in each concept's `Questions` subsection as the open questions; after integrating an answer, close the item in the corresponding concept's `Questions` subsection
-- for principle artifacts, treat unanswered items in each principle's `Questions` subsection as the open questions; after integrating an answer, close the item in the corresponding principle's `Questions` subsection
+- if a question has just been answered, integrate the answer, remove the item from its original question section, and then check whether more open questions remain
+- for concept artifacts, treat unanswered items in each concept's `Questions` subsection as the open questions; after integrating an answer, remove the item from the corresponding concept's `Questions` subsection
+- for principle artifacts, treat unanswered items in each principle's `Questions` subsection as the open questions; after integrating an answer, remove the item from the corresponding principle's `Questions` subsection
 - if no unresolved open questions remain and the current artifact meets the step contract, suggest moving to the next workflow step
 - if the artifact is incomplete but no direct question is needed, suggest the mode that best fits the next pass, such as `editor` for cleanup, `validation` for checking, `strict-research` for rigorous extraction or synthesis, `brainstorm` for expansion, or `explain` for understanding the process
 
-The recommendation should be concise and practical. The agent should not wait passively for the user to ask what to do next when the workflow state clearly indicates a useful continuation.
+The recommendation must identify an actionable next movement; its length and manner follow the selected style. The agent should not wait passively for the user to ask what to do next when the workflow state clearly indicates a useful continuation.
 
 ## Human Clarification Loop
 
@@ -325,12 +499,12 @@ The loop works as follows:
 4. Ask the user the smallest useful set of questions for the current step.
 5. Treat the user's answers as source material for the active artifact.
 6. Update the active artifact by integrating the answer into the relevant section, not only by appending chat history.
-7. Mark answered questions as done or remove them from the same question section after their resolution is integrated into the artifact.
+7. Remove answered questions from the same question section after their resolution is integrated into the artifact.
 8. Keep unresolved questions visible if they remain meaningful material for later work.
 
-Question sections are status ledgers for questions, not storage places for answers.
+Question sections contain unresolved questions, not answers or resolved questions.
 When a question is answered, the agent must refine the appropriate main sections
-of the active artifact and then mark the question as done or remove it from the question section. The agent must not add
+of the active artifact and then remove the answered question from the question section. The agent must not add
 answers, explanations, consequences, or resolved-question records under the
 question itself. The agent must not create a separate `Resolved Questions`
 section for normal artifact questions.
@@ -399,8 +573,8 @@ The agent can:
   - `.double/templates/machine-of-ideas/mini-idea-template.md` when the user asks for an idea clarification, sub-idea, or mini-idea
 - entry-message-policy:
   - explain current step
-  - show available modes
-  - invite free-form idea input
+  - name the active mode and offer the other allowed modes as optional switches
+  - invite free-form idea input or continue from the input already provided
 - repeat-policy:
   - step may be repeated with another mode before transition
 - transition-condition:
@@ -439,8 +613,8 @@ The agent can:
   - create or update `13. Development Artifacts` in the root idea file
   - create or update `13.1 Concepts` with a link to the concept artifact
   - maintain a complete concept table whose concept names link to their unique
-    explicit anchors in the concept artifact
-  - ensure the concept artifact links back to the explicit root idea anchor
+    visible Markdown headings in the concept artifact
+  - ensure the concept artifact links back to the root idea file without a fragment
   - synchronize the table when concepts are added, removed, renamed, or revised
 - template:
   - `.double/templates/machine-of-ideas/concept-template.md`
@@ -492,10 +666,10 @@ The agent can:
   - preserve and synchronize `13.1 Concepts`
   - create or update `13.2 Principles` with a link to the principle artifact
   - maintain a complete principle table whose principle names link to their
-    unique explicit anchors in the principle artifact
+    unique visible Markdown headings in the principle artifact
   - link every related concept in the principle table to its unique explicit
     anchor in the concept artifact
-  - ensure the principle artifact links back to the explicit root idea anchor
+  - ensure the principle artifact links back to the root idea file without a fragment
   - synchronize the table when principles or their concept relations change
 - template:
   - `.double/templates/machine-of-ideas/principle-template.md`
@@ -524,7 +698,7 @@ The agent can:
   - `status`
   - `interaction-language`
   - `artifact-language`
-- stable-anchor: explicit HTML anchor matching frontmatter `id`
+- document-link: relative filename without a fragment; keep `id` in frontmatter
 - required-for:
   - `02-concept-extraction`
 
@@ -536,7 +710,7 @@ The agent can:
   - `status`
   - `interaction-language`
   - `artifact-language`
-- stable-anchor: explicit HTML anchor matching frontmatter `id`
+- document-link: relative filename without a fragment; keep `id` in frontmatter
 - status-source: frontmatter only; do not create a `Maturity Level` section
 
 ### root-idea-artifact
@@ -547,7 +721,7 @@ The agent can:
   - `status`
   - `interaction-language`
   - `artifact-language`
-- stable-anchor: explicit HTML anchor matching frontmatter `id`
+- document-link: relative filename without a fragment; keep `id` in frontmatter
 - may include:
   - relevant sub-ideas as source material
 - required-for:
@@ -559,6 +733,7 @@ The agent can:
 - kind: `concept-artifact`
 - produced-by: `concept-extraction-agent`
 - required-frontmatter:
+  - `status`
   - `interaction-language`
   - `artifact-language`
 - publication-path: `ideas/<...>/<root-idea-id>/<root-idea-id>-concepts.md`
@@ -566,9 +741,9 @@ The agent can:
 - root-idea-index:
   - concept artifact link
   - complete concept table with links to unique explicit concept anchors
-- backlink: root idea explicit anchor matching the root idea frontmatter `id`
+- backlink: root idea file (without a fragment)
 - stable-units:
-  - every concept id has one matching unique explicit HTML anchor
+  - every concept has a unique readable heading and a separate stable ID
 - source-scope:
   - root idea artifact
   - relevant sub-ideas that belong to the same project
@@ -580,6 +755,7 @@ The agent can:
 - kind: `principle-artifact`
 - produced-by: `principle-synthesis-agent`
 - required-frontmatter:
+  - `status`
   - `interaction-language`
   - `artifact-language`
 - publication-path: `ideas/<...>/<root-idea-id>/<root-idea-id>-principles.md`
@@ -587,10 +763,10 @@ The agent can:
 - root-idea-index:
   - principle artifact link
   - complete principle table with links to unique explicit principle anchors
-  - related concept links targeting unique explicit anchors in the concept artifact
-- backlink: root idea explicit anchor matching the root idea frontmatter `id`
+  - related concept links targeting unique visible Markdown headings in the concept artifact
+- backlink: root idea file (without a fragment)
 - stable-units:
-  - every principle id has one matching unique explicit HTML anchor
+  - every principle has a unique readable heading and a separate stable ID
 - source-scope:
   - root idea artifact
   - concept artifact formed for the root idea

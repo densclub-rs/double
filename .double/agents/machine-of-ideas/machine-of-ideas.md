@@ -3,7 +3,6 @@ style: double
 submodule: machine-of-ideas
 status: stable
 mindmap-plugin: basic
-
 ---
 
 # [Machine of Ideas](../../.double.md)

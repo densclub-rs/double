@@ -15,57 +15,162 @@ derived-from:
 
 # Workflow: Machine of Knowledge
 
+## Markdown source navigation
+
+Give each section one readable heading; never add a separate slug heading or repeat its title in bold. Link whole artifacts by relative filename without a fragment. Use the readable section title as the heading and link to its text, encoding spaces as `%20`. Validate incoming links after a rename. Stable metadata IDs do not require HTML in the source; site publication owns HTML anchors and legacy URL aliases. Preserve historical approval evidence.
+
 ## Project Rules Loading Protocol
 
-Here, project rules means project knowledge broadly: facts, settings,
-conventions, constraints, version knowledge and change history. A request about
-something at project level normally belongs in `.double-rules/`; it need not
-use the word "rule" or prescribe behavior. Preserve the directory and existing
-index headings as the discovery interface.
+Project and group rules are ordinary project knowledge, including facts,
+settings, conventions, constraints, versions, and change history. Before
+selecting a catalog, planning, or writing, resolve the applicable knowledge
+for the active user project. This protocol is packaged with each machine.
 
-Before selecting a catalog, planning, or writing, load the current project's
-rules. This protocol belongs to this machine and is included in its package.
+1. Establish the active project root from the request and context, not the
+   installation directory. If it is ambiguous, clarify it before writing.
+2. Examine at most three distinct directories: the project root, its immediate
+   parent, and that parent's parent. These represent project, nearest group,
+   and outer group. Each level is optional; stop at the filesystem root without
+   inspecting a directory twice. In each directory use `.double-rules/` and
+   its Markdown index `.double-rules/double-rules.md` if usable.
+3. For this machine select links under `Common Rules` and its machine-id
+   heading at each usable index. Resolve links relative to the index, artifact
+   links relative to their containing documents, and catalog settings relative
+   to the active project root unless explicitly absolute. Repeated links to
+   the same resolved artifact at one level are read once. Missing headings
+   contribute no rules. Use existing Machine of Knowledge artifacts and their
+   metadata; do not introduce a separate rule template or configuration.
+4. Silently skip absent, inaccessible, malformed, broken, draft, expired, or
+   otherwise unusable indexes, links, and artifacts. An unusable entry never
+   blocks ordinary work or renews a knowledge validity period. At one level,
+   if distinct usable artifacts have the same `id`, silently exclude all of
+   those conflicting artifacts for that id at that level. A broken entry does
+   not invalidate other usable links in an otherwise usable index.
+5. For each id select the nearest usable, non-conflicting whole knowledge
+   artifact: project, immediate parent, then second parent. Do not merge fields
+   or values. If a closer candidate is unusable or conflicting, try the next
+   level. Distinct ids remain distinct knowledge. If no usable rule applies,
+   use the machine defaults. Semantic overlap of distinct ids is handled by
+   Machine of Knowledge, not silently assumed during rule loading.
+6. Rules cannot bypass higher-priority instructions, required approvals, or
+   validation. Common and machine-specific headings have no inherent priority
+   within a level. Release preparation separately performs strict reproducible
+   version-source checks on the candidate tree; silent ordinary loading does
+   not authorize an ambiguous or external release version source.
+7. Rules are user-owned knowledge outside installer-managed `.double/`; preserve
+   each level during installation, updates, and removal. Package each machine's
+   loading protocol, never a publishing project's or group's actual rules.
+   Changes to this protocol require affected machine version updates; editing
+   knowledge alone does not require machine releases.
 
-1. Establish the active user project root from the request and available project
-   context. Do not substitute the installation directory of a globally installed
-   machine. If the root is ambiguous, clarify it before writing.
-2. Look for `.double-rules/` at that root. Its absence is normal: use this
-   workflow's defaults without creating a rules directory or asking the user
-   to configure one.
-3. When present, read `.double-rules/double-rules.md`. It is a Markdown index
-   with `Common Rules` and machine-id headings. Common rules apply to every
-   machine, including Double Agent, on every invocation regardless of task.
-   Read every linked common rule, then every rule under this machine's heading
-   (`machine-of-knowledge`). A rule may be linked under several machine headings; read it once.
-4. The links identify ordinary Machine of Knowledge artifacts, not a separate
-   rule template. Resolve index links relative to the index and artifact links
-   relative to their documents. Catalog settings in rule values are relative
-   to the active project root unless explicitly absolute. Use the existing
-   knowledge template and metadata; introduce no YAML configuration, additional
-   rule metadata, or mandatory rule-specific artifact sections.
-5. Missing machine headings mean no additional machine rules. An existing
-   directory with a missing index, a broken required link, an expired or draft
-   rule, or conflicting rules must be reported and resolved before dependent
-   work. Never silently ignore a rule or fall back past an unresolved conflict.
-   A rule's presence does not renew its knowledge validity period.
-6. Rules configure documented project settings and add project constraints;
-   they cannot bypass required approvals, validation, or higher-priority
-   instructions. Do not infer that machine-specific rules override common rules.
-   State material conflicts and ask for resolution before dependent actions.
-7. Keep `.double-rules/` in the project's version control. It is project-owned
-   knowledge, outside the installer-managed `.double/` tree. Package the loading
-   protocol with each machine, never the publishing project's actual rules.
-   Installation, update, and removal must preserve the user's rules. A repository
-   release tag records its project's rules in Git without shipping them to other
-   projects in a machine archive. Changes to this protocol require affected
-   machine version updates; project-rule edits alone do not require machine releases.
+At each level the index is navigation, not a copy of knowledge values. Machine
+of Knowledge creates it when the first rule at that level is accepted. It uses
+`Common Rules`, `double-agent`, `machine-of-knowledge`, `machine-of-ideas`,
+and `machine-of-goals` headings with ordinary relative links; other machine-id
+headings may be used and unused headings omitted. No agent-specific entry files
+are required.
 
-The index is navigation, not a second copy of each knowledge value. Machine of
-Knowledge creates it only when the first project rule is accepted. It uses
-Markdown headings `Common Rules`, `double-agent`, `machine-of-knowledge`,
-`machine-of-ideas`, and `machine-of-goals`, with ordinary relative links under
-applicable headings; unused headings may be omitted. No agent-specific entry
-files are required by this protocol.
+## Style Application Protocol
+
+### Responsibility, Mode, and Style
+
+A role defines responsibility for an output, including duties and constraints.
+A mode defines the purpose, permitted actions, and mandatory conditions of the
+current work within that responsibility. A style contains recommendations for
+how the AI agent behaves. Role and mode obligations, workflow transitions,
+approvals, evidence, language choices, and artifact contracts remain binding.
+Behavioral preferences belong in the style, not in role or mode contracts.
+
+The `style: double` frontmatter on operating documents is legacy classification
+metadata, not an active-style selection. Do not use it to override project rules.
+
+### Discover available styles
+
+When offering a choice, inspect the installed official inventory in `styles/manifest.json`
+and personal Markdown files in `styles/custom/` independently. Use the catalog
+root and containment checks below before reading any file. Skip unsafe entries.
+New styles require top-level YAML `kind: style` and a unique `id` matching
+`[a-z][a-z0-9-]*`. Show ID, origin and path. Build one ID index across both
+origins before filtering by machine. Never infer identity from the filename.
+Duplicate IDs are conflicts: report both paths and ask the owner to resolve
+them before using that ID. Never select by directory order or silently rename.
+Discovery does not activate a style or grant permission to change files.
+
+Optional fields include `machines` (a list of machine IDs or
+`all`) and `description` (a short string). Suggest a scoped style only for
+a listed machine or `all`. Use the machine responsible for the task when
+routing. A missing machine list allows any machine. Treat
+malformed metadata as unavailable for automatic suggestions. Never infer
+scope from a filename or from a namesake in the other catalog.
+
+### Selection and Loading
+
+1. Load applicable rules using Project Rules Loading Protocol. Determine the
+   current machine, role, and mode. Rules select a style for all machines,
+   a named machine, or a named role. Styles need no compatibility declarations.
+   For work on a specific `kind: plan-model`, first check its top-level `style`.
+   An explicit plan choice takes precedence over all style rules, including
+   a project role preference. Pass the active plan identity through handoffs;
+   resolve the same plan on direct entry. A linked example or quoted plan
+   is not active. Recompute on plan switch, exit, or role change. Explain
+   the chosen ID, path and source when asked. Never change rules to match a plan.
+2. Without a plan choice, select by scope before specificity: project rules override group/global
+   defaults even when those defaults target a particular role. Within the
+   same scope, role selection overrides machine selection, which overrides an
+   all-machine selection. Resolve conflicting selections at equal precedence
+   with the user rather than mixing styles. Preserve existing explicit choices.
+   The global catalog is storage, not an implicit global activation rule.
+3. Resolve the selected ID by exact match in the installed catalog `styles/`
+   under the absolute `DOUBLE_STATE_DIR`, or `~/.local/state/double` when unset.
+   For example `style: precise-repr-plan` selects the file declaring that ID.
+   Require a unique match applicable to the responsible machine. Missing IDs,
+   invalid metadata and incompatible scopes trigger step 6. Save only IDs in
+   new selections. For legacy `.md` references only, allow the exact relative
+   path, including `custom/`, and plain Markdown without metadata. Apply the
+   same scope and conflict checks when metadata exists. Do not rewrite older
+   selections without approval. Never interpret an unknown ID as a filename.
+   On each load reject absolute paths, `..` components and non-Markdown
+   targets. Resolve the real file and verify it stays inside the real catalog
+   and its selected origin. Treat unsafe or unavailable selections as step 6
+   failures. Never substitute a namesake or overwrite the saved choice.
+4. With no selection, resolve ID `double` (legacy default `styles/double.md`). With an
+   explicit selection, use only that style: it completely replaces every
+   previous style, including `double.md`. Do not load default recommendations
+   to fill omissions. Unaddressed matters follow role and mode obligations,
+   applicable rules, higher-priority instructions, and the current request.
+5. Read the style before acting on every new user task, including a new prompt
+   in an ongoing chat, and re-evaluate selection when the role changes. A mode
+   change preserves the selection but changes its mandatory execution context.
+   During long-running work, recheck the selected file at stage handoffs and
+   before resuming after a pause. If its contents changed, reread before further
+   work. Apply installed updates without a separate switch or approval. This
+   is an instruction to check files, not a claim of a background watcher or an
+   automatic download. Do not pin an earlier version in project rules.
+6. A missing, whitespace-only, or unreadable selected file triggers a warning
+   and automatic use of ID `double`, without approval or a stop solely
+   for that fallback. Do not fall back to a previously selected custom style.
+   For a legacy library without IDs use its official `double.md` as default.
+   If the default is missing or ambiguous, warn that no style could be loaded and
+   continue under mandatory contracts and the user's request; do not claim to
+   have applied default recommendations or loop through fallback indefinitely.
+
+### Ownership and Installation Boundary
+
+Official files live directly in `styles/`; personal styles live in
+`styles/custom/`. Users do not modify official styles. A requested personal
+variation creates a separately named Markdown artifact in `custom/`, then a
+project rule selects it. There are no project-local style files, inherited
+styles, or mandatory contribution steps. Filesystem permissions still apply.
+
+The source library in the Double repository is `styles/`, including the
+default resource `double.md`. Loading uses the global installed catalog, not
+an arbitrary checkout or a machine-local copy. Double Installer add/update
+synchronizes the separate latest stable `styles-X.Y.Z` library release, verified
+by archive and file checksums. Machine archives do not contain style copies.
+The library version and official inventory live in `styles/manifest.json`;
+`custom/` remains user-owned. Local `dev` uses the source library without a
+network request. Report unavailable styles through the fallback rule rather
+than claiming an installation succeeded.
 
 ## Purpose
 
@@ -89,14 +194,50 @@ Machine of Knowledge reuses these common concepts from Machine of Ideas:
 
 This workflow is the canonical source for knowledge-specific behavior.
 
+## Project Repository Metadata
+
+`project-repository` is an optional repository address for the active project
+to which the artifact belongs. It may identify a public or private repository;
+it is independent of the fixed `double-repository` link embedded in templates,
+`produced-by`, `project-id`, and any public artifact page or package URL.
+Use an address confirmed by the user or applicable usable project knowledge,
+preserving HTTPS or SSH form without embedded credentials. A Git remote is
+only a candidate: do not silently select one when project identity or the
+intended remote is uncertain. In the Double project both repository attributes
+may legitimately have the same value. Omit `project-repository` when no address
+is established; never write a placeholder, empty string or `null`, and do not
+substitute `double-repository`.
+
+Create each new artifact with `status: draft` in Markdown frontmatter or
+top-level YAML metadata. Show that literal field inside each new artifact
+template. Advance document maturity one step at a time through
+`draft` → `release-candidate` → `stable` after the applicable review.
+
+Before advancing to `release-candidate` or `stable`, check whether the
+project repository is established. Reuse an applicable confirmed address;
+otherwise ask whether the project has a repository and which address to record.
+The user may state that no repository exists or decline to record it; then
+omit the optional field and continue the normal status validation. Reuse that
+explicit decision within the same confirmed project context rather than asking
+for each artifact. An unanswered question is not a decision. Keep execution
+progress separate from document maturity. A confirmed address may be recorded
+at any document status.
+
+This check does not authorize publication, network access, visibility changes
+or mass migration. Ordinary reading, validation, import, export and historical
+preservation retain source repository metadata without filling missing fields.
+Supporting binary files and checksum inventories retain their native formats;
+their containing semantic artifact or manifest holds repository metadata.
+
 ## Version Knowledge Rule
 
-The version source is resolved from applicable project knowledge first, using
-the Version Knowledge Resolution protocol in the Double Agent workflow. If no
-project source is established, use
+For ordinary work resolve the version source from usable project and group
+knowledge using the Project Rules Loading Protocol. If no usable source is
+established, use
 `knowledge/machine-of-knowledge-version/machine-of-knowledge-version.md` as the default.
-An invalid or conflicting project source blocks dependent work; it does not
-authorize fallback to the default.
+Ordinary work silently skips invalid or conflicting rule sources and uses the
+next usable scope or default. Release preparation uses the strict tagged-tree
+version resolution in the Double Agent workflow.
 Changes to the workflow, artifact contract, agent role, or transition
 conditions require the version knowledge to be updated through the Double Agent
 Skill.
@@ -117,23 +258,128 @@ Machine of Knowledge remains responsible for knowledge artifacts in the selected
 
 - The ordinary knowledge catalog defaults to `./knowledge` in the active user
   project; use the base catalog configured by applicable project rules.
-- The catalog follows the [Double layout naming convention](../../../Double.md#double-layout-naming-convention).
+- The catalog follows the [Double layout naming convention](../../../Double.md#Double%20layout%20naming%20convention).
 - The catalog note is `<knowledge-catalog>/<catalog-name>.md`.
 - Resolve an applicable storage schema before choosing the artifact path.
 - Without a storage schema, ordinary items default to
-  `<knowledge-catalog>/<knowledge-id>/<knowledge-id>.md`, and project items to
-  `.double-rules/<knowledge-id>/<knowledge-id>.md`.
-- Accepted project knowledge is linked from `.double-rules/double-rules.md`
-  regardless of the selected internal layout.
+  `<knowledge-catalog>/<knowledge-id>/<knowledge-id>.md`. Project or group
+  items default to `<selected-level>/.double-rules/<knowledge-id>/<knowledge-id>.md`.
+- Accepted scoped knowledge is linked from the selected level's
+  `.double-rules/double-rules.md` regardless of its selected internal layout.
 - Ids and filenames use `kebab-case`. The default layout uses matching directory
   and filename stems; a storage schema may group distinct artifact files in one
-  subject directory while preserving each artifact's id and root anchor.
+  subject directory while preserving each artifact's id and document identity.
 - Machine operating material remains under `.double/`; it must not be published as knowledge merely because it supports extraction.
 
 If the selected ordinary knowledge catalog does not yet exist, the first knowledge run may create the
 catalog and its `knowledge.md` note before publishing the first item.
 
+## Knowledge Identity and Semantic Overlap
+
+Within knowledge extraction, review, or an authorized refactoring, inspect the
+relevant available knowledge in the affected catalogs and scopes for possible
+overlap before creating or reconciling an item. Compare the subject, scope,
+meaning, and applicable values; do not infer equivalence from similar wording
+alone. A matching `id` is a candidate for the same knowledge, not proof that
+independently created artifacts have the same meaning. Report a same-id
+collision with different meanings and resolve it with the user before dependent
+work; do not silently overwrite or apply precedence to unrelated knowledge.
+
+When different ids may describe the same knowledge, present the evidence and
+differences to the user. Ask whether the meanings and scopes actually overlap;
+do not silently merge them. After confirmation and authorization of the concrete
+refactoring, agree on one canonical knowledge id and reconcile the artifacts.
+Preserve meaning, provenance, and the distinct scope-specific values and their
+temporal metadata. A shared identity across group and project scopes does not
+mean collapsing their values into one artifact. For confirmed equivalent
+project and group rules, the nearest usable scope supplies the whole value in
+that project, as described by the Project Rules Loading Protocol.
+
+Review any value or storage schemas that describe the affected knowledge,
+including schema identifiers, references, descriptors, and dependent paths.
+If schemas differ or the refactoring changes their meaning, show the differences,
+propose a consistent schema, and obtain the user's decision on its meaning.
+After approval, refactor applicable schemas, identifiers, anchors, paths,
+indexes, and incoming and outgoing links as needed. Preserve schema-free
+knowledge when a schema is unnecessary. Validate each defined schema using the
+Knowledge Schema Standard, validate every applicable structured value and
+descriptor, and check actual paths, links, identities, scopes, and preserved
+values. Do not remove an independent scope-specific value as a duplicate.
+Resolve ambiguity, broken dependencies, or an invalid schema before dependent
+changes; do not invent meanings or silently fall back.
+
+This protocol does not authorize rewriting artifacts outside the user's agreed
+scope, change the project rules loading protocol, or introduce new mandatory
+metadata. Use the existing artifact template and route operating-artifact
+changes to Double Agent.
+
 ## Knowledge Schema Standard
+
+For every new or changed knowledge item, assess whether a schema is needed for
+unambiguous interpretation. Prefer a schema for composite values, nested
+sections, lists of properties, or identifiers whose meaning needs explanation.
+Propose and create one when it helps and its meaning is supported by the source.
+Clarify unsupported meanings rather than inventing them. A simple value whose
+meaning is clear from `Description` and the value itself need not have a schema.
+Assessment is required; a `Schema` section is not. Do not migrate existing
+schema-free artifacts solely because this guidance changed.
+
+For newly authored composite knowledge, represent the value under `Values` as
+nested Markdown subsections for groups and independent values. Represent a set
+of properties of one value as a Markdown list of atomic entries, not a section
+per property. Leaves contain atomic string representations, media links, or
+retrieval commands, without commentary. Put supplemental explanations, examples,
+exceptions and uncertainty in `Notes`; preserve conditions essential to applying
+the knowledge in the represented value or its schema. A schema describes both
+the structure and the meaning of its keys and list entries using `description`
+and, where useful, `title`, `const` and `oneOf`. Descriptions are annotations;
+schema validation alone cannot prove their semantic truth.
+
+JSON Schema validates JSON instances, not Markdown itself. Before validation,
+interpret the Markdown structure as the object or array described by the schema;
+check that headings, lists and atomic values map unambiguously to that instance.
+Do not guess conversions or execute a recorded command to validate its syntax or
+schema; resolve ambiguity and obtain authorization for retrieval. Existing
+`Value` artifacts and existing JSON descriptors remain valid without migration.
+
+### Markdown Values Interpretation
+
+For the new `Values` representation use the following deterministic mapping:
+
+- The `## Values` section is a JSON object. Direct `###` headings are its
+  property names; a heading with child headings is an object whose properties
+  are the direct children. Heading text is the exact, case-sensitive key; do
+  not derive keys from Markdown anchors. Increase heading level by one per
+  nesting level, and use each key only once within its parent.
+- A leaf contains exactly one atomic value or one flat Markdown unordered list
+  of atomic values. A list maps to a JSON array in the same order. Do not mix
+  child headings, list entries, and a leaf value within one section, or use
+  nested lists. Empty sections and ambiguous structures require clarification.
+- A plain single-line leaf or list item maps to its text as a JSON string,
+  with surrounding whitespace removed. Preserve its spelling: `true`, `42`
+  and `null` are strings, not inferred Boolean, numeric or null values. Use
+  string constraints in the schema; do not coerce values from their appearance.
+- A Markdown link to media maps to its destination as a JSON string; the link
+  label is presentation only. Resolve relative destinations against the
+  knowledge artifact when checking the target. A media link must be the entire
+  leaf or list item; an ordinary path written as plain text stays plain text.
+- A command value is a fenced code block with a nonempty language identifier,
+  for example `sh`, as the entire leaf. Its JSON value is the exact code text
+  inside the fence, without the fence or its language identifier. Lists contain
+  only single-line atomic values and cannot contain command blocks. The schema
+  description identifies a command and its expected result; the fence identifies
+  the invocation language. Parsing or validating never runs the command.
+- Use schema `description` annotations to identify the semantic role of each
+  property and list item, including media references and commands. `oneOf`
+  with `const` can describe individual list entries. Schema validation checks
+  the mapped strings, arrays and objects; link existence, semantic correctness,
+  command safety and results require separate checks.
+
+An artifact may preserve both a command and a cached result as separate named
+values, without fabricating the result. Keep observation time and validity
+period for the cached value and follow the existing retrieval authorization
+and temporal rules. Existing `Command` sections and retrieval metadata remain
+valid; do not silently replace or execute them during interpretation.
 
 When a knowledge artifact includes `Schema`, use **JSON Schema Draft 2020-12**
 exclusively. `Schema` is optional and may remain undefined, including for
@@ -142,7 +388,7 @@ unstructured knowledge that does not currently need formalization.
 - An absent or undefined schema is a valid state, not an artifact defect. Omit
   the entire `Schema` section when no schema is defined; do not add an empty
   block, `null`, an "undefined" marker or a permissive placeholder schema.
-- Do not invent a schema, request one as a mandatory prerequisite, restructure
+- Do not invent unsupported schema semantics, request a schema as a mandatory prerequisite, restructure
   existing knowledge or mark it draft merely because no schema is defined.
   The artifact may be complete with a free-form textual `Value`.
 - Record a missing schema in `Notes` only when it creates a material limitation
@@ -274,6 +520,14 @@ the current project through Double. Separately infer its scope: common to all
 machines, or one or more named machine ids (including `double-agent`). Project-level knowledge includes facts, versions and change history as well
 as instructions; do not require imperative wording or an explicit "rule" label.
 
+Also identify the requested scope in the directory hierarchy:
+project root, its immediate parent (nearest group), or its second parent (outer
+group). A request for group rules requires the person to identify the intended
+level if context does not already establish it. Reuse an explicit choice; do
+not infer the group level merely from a default. Resolve the selected level's
+`.double-rules/` as the destination root. Working outside the writable project
+requires the applicable filesystem authorization; never bypass it.
+
 - When both project-rule intent and scope can be identified, state the inferred
   classification and scope and ask the user to confirm before publication. Reuse
   explicit confirmation already given; never infer approval from silence.
@@ -282,7 +536,7 @@ as instructions; do not require imperative wording or an explicit "rule" label.
   reuse existing authorization. If project intent is clear but scope is not,
   clarify scope instead of silently publishing in the ordinary catalog. Use
   ordinary knowledge only when project-context intent is absent.
-- When the user explicitly requests a project rule, including conversion of an
+- When the user explicitly requests a project or group rule, including conversion of an
   existing item, scope is required. Ask whether it is common or which machines
   it applies to if that scope has not been supplied or confirmed. Do not silently
   save it as ordinary knowledge or assume every machine is an addressee.
@@ -290,7 +544,7 @@ as instructions; do not require imperative wording or an explicit "rule" label.
   existing grounding, access and temporal requirements. Do not create a new
   rule artifact type, metadata schema, or mandatory content sections. A rule
   awaiting confirmation must not be registered as active.
-- Publish under `.double-rules/` at the path resolved by Storage Schema
+- Publish under the selected level's `.double-rules/` at the path resolved by Storage Schema
   Resolution; the per-artifact directory is the default when no schema applies.
   Create the Markdown index if necessary and add its relative link under
   `Common Rules` or each confirmed machine-id heading. Common rules are loaded
@@ -304,6 +558,8 @@ as instructions; do not require imperative wording or an explicit "rule" label.
 
 ## Entry Protocol
 
+Apply [Style Application Protocol](#Style%20Application%20Protocol) after rule loading and role/mode resolution, before substantive work.
+
 Before extraction, the agent must confirm:
 
 1. the knowledge subject or claim to extract
@@ -313,7 +569,7 @@ Before extraction, the agent must confirm:
 5. whether the knowledge is `static` or `dynamic`
 6. the proposed `<knowledge-id>`, applicable storage schema and resolved publication path
 7. the selected mode
-8. ordinary knowledge or confirmed project rule, with common or named-machine scope
+8. ordinary knowledge or confirmed project/group rule, its selected hierarchy level, and common or named-machine scope
 
 The agent may infer a proposed target, type, or id from explicit context, but
 must state the inference before using it when uncertainty could change the
@@ -328,7 +584,8 @@ artifact.
 5. selected mode definition
 6. `.double/prompts/machine-of-knowledge/system/knowledge-extraction.md`
 7. `.double/prompts/machine-of-knowledge/interaction/knowledge-extraction.md`
-8. `.double/templates/machine-of-knowledge/knowledge-template.md`
+8. selected style, resolved through Style Application Protocol
+9. `.double/templates/machine-of-knowledge/knowledge-template.md`
 
 ## Modes
 
@@ -377,7 +634,8 @@ The step is complete when:
 
 - the artifact follows the knowledge template
 - all frontmatter fields and top-level sections are allowed by the template, required elements are present, and optional elements are justified
-- `Notes`, when needed, describes material gaps or uncertainty; omit it when there are none. Version knowledge contains no embedded changelog
+- `Notes`, when needed, contains supplemental context, examples, exceptions or material uncertainty; omit it when there are no additions. Version knowledge contains no embedded changelog
+- the need for a schema was assessed; a useful, source-grounded schema is provided where appropriate
 - its directory and filename follow the selected storage schema, or default Double naming when no schema applies
 - every included or selected schema declares JSON Schema Draft 2020-12 explicitly, has a knowledge-bound `$id`, and passes meta-schema validation
 - structured values and layout JSON satisfy any defined applicable schemas; schema absence or an undefined schema does not block completion
@@ -401,6 +659,23 @@ item.
 - kind: `knowledge-artifact`
 - produced-by: `knowledge-extraction-agent`
 - required-frontmatter: `id`, `kind`, `status`, `produced-by`, `interaction-language`, `artifact-language`, `type`, `access`, `value-type`, `observed-at`, `ttl`
-- optional-frontmatter: `retrieval-method`, `derived-from`
+- optional-frontmatter: `double-repository` (fixed template value; older artifacts may omit it), `project-repository`, `retrieval-method`, `derived-from`
 - publication-path: resolved by Storage Schema Resolution inside the selected catalog; per-artifact directory layout is the default
 - access-value: `free-of-charge`
+
+## Style Selection as Project Knowledge
+
+These rules cover standing preferences. A choice for a single plan belongs
+to that plan in Machine of Goals. Keep the existing rule intact and resolve
+it again on return to independent knowledge work.
+
+A style selection is an ordinary prescriptive project/group rule. Use the
+existing knowledge template and index, not a new configuration format. State
+its scope (all machines, a named machine, or a named role) and style ID
+such as `precise-repr-plan`. Put all-machine rules under Common
+Rules and named-machine or role rules under the relevant machine heading. Do
+not copy style recommendations into the rule or create a project-local style.
+Before publication, inspect the referenced file and explain unavailable-style
+fallback. Store the selection only within the authorized rule scope. Apply
+Style Application Protocol when consuming the rule, including selection by
+scope before specificity and replacement without inheritance.

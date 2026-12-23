@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: export
 kind: mode
-status: release-candidate
+status: stable
 user-selectable: true
 class: transfer
 default-for:
@@ -18,13 +18,13 @@ derived-from:
 ## Purpose and Scope
 
 Support import/export without replacing goal formulation, planning, realization
-or validation. Keep editable models distinct from historical frozen plans.
+or validation. Use the current main plan and preserve the captured historical conditions.
 Direct reference is sufficient when no copy or adaptation is requested.
 
 ## Inputs and Outputs
 
 Inputs are the goal, editable model, path options, selected documented
-realizations with their frozen plans/stage evidence, optional existing reusable
+realizations with their captured conditions and stage evidence, optional existing reusable
 skills/actions, and the intended target or audience. Outputs are an adapted
 local goal/model or fragment, or an exported package with provenance and
 adaptation notes. Use `exported-plan-package-template` for a requested package.
@@ -37,24 +37,24 @@ adaptation notes. Use `exported-plan-package-template` for a requested package.
   execution, grant replay permission or create a new local realization.
 - Imported editable material uses `plan-model-template`; obtain content review
   and separate start authorization before executing it manually. Only authorized
-  manual start freezes its own local plan and creates a timestamped realization.
+  manual start links the approved main plan and creates a timestamped realization without a local copy.
 - Reject or clarify missing source context or incompatible criteria. Keep an
   authoritative external source as a contextual direct reference when appropriate.
 
 ## Export
 
-- Export the goal and model alone or selected/all documented realizations with
-  their own frozen plans, stage records, attachments and evidence, as requested.
-- Preserve original condition/acceptance context and confirmation basis. Do
-  not substitute a mutable current model for a realization's frozen plan.
-- Include an existing requested skill/action as reusable material when useful;
-  neither packaging nor invocation requires a Machine of Goals execution record.
-- Prepare sharing copies for the intended audience and remove private data
-  from those copies while preserving authorized originals.
-- Check selected files and links, source provenance, adaptation requirements
-  and the evidence supporting every claimed result. Do not claim universality.
-- Export is optional. It creates no execution registry or invocation journal,
-  and never executes a packaged mechanism as a side effect.
+- Present the goal, current selected plan and Sharing Realizations. Let the user
+  select manual or automatic variants, or export without realizations.
+- Prepare copies of the goal, main plan and selected materials, documentation
+  and dependencies. Check package-relative links, captured conditions and
+  applicability; report missing dependencies or incompatible historical context.
+  Do not create per-realization frozen plans or alter private originals.
+- Inspect sharing text and attachments for personal data; if found, ask the user
+  whether to remove, retain or mask it before committing sharing materials.
+- Delegate package format selection, construction and validation to the Double
+  Agent exchange packaging contract. If unavailable, report the blocker; do not
+  claim an arbitrary archive is a Double package.
+- Export never executes a selected mechanism or creates invocation history.
 
 ## Control and Completion
 
@@ -67,3 +67,22 @@ Collapsing a method into a new skill/action requires a separate user request
 and its applicable creation contract; exchange does not invent that procedure.
 
 Canonical workflow: [Machine of Goals](../../../workflows/machine-of-goals/machine-of-goals-workflow.md).
+
+## Existing Mechanism Context
+
+Use Existing Automatic Mechanisms in the canonical workflow. Available Automatic
+Realizations describes existence and mapped coverage, separately from Sharing
+Realizations and invocation history. Transfer only selected existing materials
+with their plan/revision, coverage, manual remainder, usage, inputs/dependencies,
+checks, authority, evidence context and unchecked gaps. Report missing files and
+compatibility limits. Transfer never creates or invokes a mechanism, grants
+execution permission or confirms its operation in the receiving environment.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

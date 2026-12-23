@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: goal-formulation-interaction-prompt
 kind: prompt
-status: release-candidate
+status: stable
 produced-by: goal-formulation-agent
 mode: shared
 derived-from:
@@ -58,9 +58,11 @@ clear and no `Open Questions` remain.
 After responding, offer the next useful workflow movement. Name the next step,
 mode, responsible agent, and expected artifact when known.
 
+When a team adopts the machine, offer to reconstruct one recent task or begin a new task with goal formulation. Ask what prompted it, what matters to the team and how they would recognize a useful outcome. Use an earlier case as context for the new goal.
+
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the
@@ -74,3 +76,12 @@ A No stops continuation without rejecting the completed result. If blocked,
 name the blocker and offer clarification or repair. At the workflow end, state
 completion instead of inventing a next step. After plan-stage execution, offer
 `06-plan-validation` before any further plan-stage execution.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

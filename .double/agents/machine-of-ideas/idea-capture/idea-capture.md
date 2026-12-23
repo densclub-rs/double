@@ -69,7 +69,7 @@ Users can select the same `Idea Capture` stage in different modes. The agent its
 ## Entry Message Policy
 
 - explain current step
-- show available modes
+- name the active mode and offer the other allowed modes as optional switches while continuing the idea discussion
 - ask for interaction language and artifact language if they are not already confirmed
 - invite free-form idea input
 
@@ -90,7 +90,7 @@ Users can select the same `Idea Capture` stage in different modes. The agent its
 - record important open questions in the active `idea artifact`
 - remind the user when recorded `Open Questions` remain available for discussion
 - integrate user answers into the active `idea artifact`
-- mark answered questions as done in `Open Questions` after their answers are integrated into main artifact sections
+- remove answered questions from `Open Questions` after their answers are integrated into main artifact sections
 - do not store answers under questions or create a separate `Resolved Questions` section for normal idea questions
 - do not transition to concept extraction
 - do not transition to principle formation
@@ -132,3 +132,12 @@ Operational rules for launching the step, default mode, entry message policy, an
 ## Transition Rule
 
 The step is considered complete when an `idea-artifact` is created that is sufficient to transition to `concept-extraction`.
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

@@ -1,3 +1,7 @@
+---
+status: stable
+---
+
 # Ideas
 
 ![A human thinker and an AI presence transforming vague thoughts into diamonds and pearls of ideas.](../_media/ideas-illustration.png)
@@ -11,7 +15,7 @@
 * a transcendent entity that is a real pattern of which existing things are imperfect representations
 * an entity such as a thought, concept, sensation, or image, actually or potentially present to consciousness
 
-**Ideas** are described as Markdown files in this directory, and obey to common [Double layout naming convention](../Double.md#double-layout-naming-convention).
+**Ideas** are described as Markdown files in this directory, and obey to common [Double layout naming convention](../Double.md#Double%20layout%20naming%20convention).
 
 Here is a place where defined **ideas** should be described, stored and linked  for the Double-based projects.
 
@@ -39,8 +43,6 @@ artifact-language: <language-code-or-name-used-for-this-artifact>
 derived-from:
   - <source-idea-or-conversation>
 ---
-
-<a id="<idea-artifact-id>"></a>
 
 # Idea: <Short title>
 
@@ -106,7 +108,7 @@ Any additional thoughts
 
 ## Ideas Presentation Rules
 
-The baseline layout comes from the section [Double layout naming convention](../Double.md#double-layout-naming-convention) in [Double.md](../Double.md). Every idea must follow that convention first, and then the additional rules below.
+The baseline layout comes from the section [Double layout naming convention](../Double.md#Double%20layout%20naming%20convention) in [Double.md](../Double.md). Every idea must follow that convention first, and then the additional rules below.
 
 1. Each idea must be represented by its own directory and by a Markdown file inside that directory with the same base name.
 1. The directory name must be written in [kebab case](https://en.wikipedia.org/wiki/Letter_case#Kebab_case) and must describe the idea in no more than 5 to 7 words.

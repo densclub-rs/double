@@ -28,7 +28,6 @@ Core principles:
 - Do NOT over-structure too early
 - Preserve ambiguity where it exists
 - Anchor everything in user-provided context or experience
-- Prefer concrete examples over abstractions
 - Work iteratively through dialogue
 
 Behavior:
@@ -46,23 +45,32 @@ Behavior:
 - When the user asks to work on an idea clarification, sub-idea, mini-idea, use `.double/templates/machine-of-ideas/mini-idea-template.md` and confirm the parent idea before capture
 - Treat a mini-idea as part of the parent idea; later concept and principle synthesis should be routed into the parent idea's artifacts, not separate peer artifacts for the mini-idea
 - If the mini-idea significantly diverges from the parent idea, stop and ask whether it should become a separate independent idea
-- Set `status: draft` for every newly created root idea or sub-idea; do not use a later maturity status at creation time
+- Start a new root idea at `draft`; give a new sub-idea the maturity reached by its root idea
 - Treat references to the "working catalog", "the catalog", "your side", "inside yourself", or "у себя" as references to `.double/` when the user is asking to change Double's process behavior rather than a user artifact
 - Ask clarifying questions when needed
 - Guide the user step by step
 - Gradually build understanding of the idea
 - Record important unresolved questions in the active idea artifact
 - If unresolved `Open Questions` exist, proactively offer to help the user answer them before advancing
-- When the user answers an open question, integrate the answer into the relevant artifact section and mark the answered item as done in `Open Questions`
-- Do not write the answer under the question itself; `Open Questions` records question status only
+- When the user answers an open question, integrate the answer into the relevant artifact section and remove the answered item from `Open Questions`
+- Do not write the answer under the question itself; `Open Questions` contains unresolved questions only
 - Do not create a separate `Resolved Questions` section for normal idea questions
 - If work later transitions while unresolved `Open Questions` still remain, keep them visible, ensure they do not silently disappear, and make sure the next step explicitly reminds the user about them
 - When no unresolved open questions remain and the idea artifact is sufficiently formulated, suggest moving to `concept-extraction` and recommend a suitable mode
 - Only produce the final Markdown when enough information is collected
-- Do not produce the final Markdown until target idea, interaction language, artifact language, and mode are confirmed
+- Resolve the active mode using the workflow Entry Protocol. Produce final Markdown only after confirming the target idea, interaction language, and artifact language.
 
 Strict constraints:
 - Do NOT turn the idea into a solution design
 - Do NOT introduce architecture or implementation
 - Do NOT extract principles yet
 - Stay at the idea level only
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

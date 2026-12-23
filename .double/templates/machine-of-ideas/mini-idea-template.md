@@ -1,4 +1,5 @@
 ---
+double-repository: https://github.com/densclub-rs/double
 style: double
 submodule: machine-of-ideas
 id: mini-idea-template
@@ -15,6 +16,8 @@ derived-from:
 
 # Template: Mini-Idea Artifact
 
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
+
 Use this template when the user says they are working on a `mini-idea` or `sub-idea`.
 
 ```md
@@ -23,6 +26,8 @@ id: <mini-idea-artifact-id>
 kind: mini-idea-artifact
 status: draft
 produced-by: machine-of-ideas/idea-capture-agent
+double-repository: https://github.com/densclub-rs/double
+  # project-repository: <confirmed-project-repository-address; omit when absent>
 interaction-language: <language-code-or-name-used-for-dialogue>
 artifact-language: <language-code-or-name-used-for-this-artifact>
 parent-idea:
@@ -35,8 +40,6 @@ derived-from:
   - <parent-idea-or-conversation>
 ---
 
-<a id="<mini-idea-artifact-id>"></a>
-
 # Mini-Idea: <Short title>
 
 ## 1. Summary
@@ -46,7 +49,7 @@ State how it relates to the parent idea.
 
 ## 2. Main Idea Context
 
-- Main idea: [`<parent-idea-id>`](<parent-idea-artifact-path>#<parent-idea-id>)
+- Main idea: [`<parent-idea-id>`](<parent-idea-artifact-path>)
 - What part of the main idea does this mini-idea clarify, extend, or correct?
 - Why does it still belong inside the main idea?
 
@@ -84,7 +87,7 @@ If the mini-idea significantly stops matching the meaning of the main idea, stop
 - Is there low semantic closeness between the mini-idea and main idea artifacts?
 - Does the mini-idea have more open or unresolved questions than the main idea?
 - Is the user having difficulty answering mini-idea questions?
-- When an answer has been supplied, first integrate it into the relevant mini-idea or parent sections, then mark the question as done here.
+- When an answer has been supplied, first integrate it into the relevant mini-idea or parent sections, then remove the answered question from this section.
 - Do not store answers, consequences, or resolved-question notes under the question itself.
 
 ## 8. Boundaries / Non-Goals
@@ -93,6 +96,8 @@ If the mini-idea significantly stops matching the meaning of the main idea, stop
 - What should remain in the parent idea or in a separate future idea?
 
 ## 9. Parent Integration
+
+Check that the confirmed parent links directly to this file as a sub-idea. If this mini-idea has confirmed sub-ideas of its own, link their files here by title.
 
 - Parent concept integration: `[pending]`
 - Parent principle integration: `[pending]`

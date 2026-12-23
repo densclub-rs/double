@@ -12,6 +12,15 @@ import tarfile
 
 from release_common import MACHINES, STATUSES, owned, parse, version_knowledge_path
 
+EXCHANGE_WORKFLOW = '.double/workflows/double-agent/exchange-package-workflow.md'
+EXCHANGE_ASSETS = {
+    '.double/templates/double-agent/exchange-package-manifest.schema.json': 0o644,
+    '.double/tools/double-agent/exchange/double-exchange': 0o755,
+    '.double/tools/double-agent/exchange/double_exchange.py': 0o644,
+    '.double/tools/double-agent/exchange/goal_registry.py': 0o644,
+    '.double/tools/double-agent/exchange/validate_manifest.py': 0o644,
+}
+
 
 def warning(message):
     print(f'::warning::{message}', file=sys.stderr)
@@ -122,22 +131,28 @@ def package(tag, machine):
         if tag and status != STATUSES[kind]:
             warning(f"Excluded {path}: status '{status or 'missing'}' does not match '{STATUSES[kind]}'.")
             continue
-        selected.append((path, with_export_version(text, version).encode('utf-8')))
+        selected.append((path, with_export_version(text, version).encode('utf-8'), 0o644))
+    if machine == 'double-agent' and any(path == EXCHANGE_WORKFLOW for path, _, _ in selected):
+        for path, mode in EXCHANGE_ASSETS.items():
+            if not exists(path):
+                raise ValueError(f'Exchange workflow requires missing asset: {path}')
+            content = git('show', f'{commit}:{path}') if commit else Path(path).read_bytes()
+            selected.append((path, content, mode))
     if not selected:
         warning(f"No {STATUSES.get(kind, 'local')} files matched machine '{machine}'; no package or GitHub Release was created.")
         return None
-    directory = Path('dist')
+    directory = Path('.dist')
     directory.mkdir(exist_ok=True)
     archive = directory / f'double-{tag or f"{machine}-{version}-local"}.tar.gz'
     with tarfile.open(archive, 'w:gz') as stream:
-        for path, content in selected:
+        for path, content, mode in selected:
             info = tarfile.TarInfo(path)
             info.size = len(content)
-            info.mode = 0o644
+            info.mode = mode
             stream.addfile(info, io.BytesIO(content))
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (directory / 'SHA256SUMS.txt').write_text(f'{digest}  {archive.name}\n', encoding='utf-8')
-    print(f'Created package: {archive}\nCreated checksums: dist/SHA256SUMS.txt')
+    print(f'Created package: {archive}\nCreated checksums: .dist/SHA256SUMS.txt')
     return archive, kind
 
 
@@ -157,7 +172,7 @@ def publish(tag, archive, kind):
         warning('Approved release notes are unavailable; publication stopped.')
         return
     if gh('view', tag).returncode == 0:
-        if gh('upload', tag, archive, 'dist/SHA256SUMS.txt', '--clobber').returncode:
+        if gh('upload', tag, archive, '.dist/SHA256SUMS.txt', '--clobber').returncode:
             warning(f'GitHub Release upload failed for {tag}.')
             return
         if notes and gh('edit', tag, '--notes-file', notes).returncode:
@@ -166,7 +181,7 @@ def publish(tag, archive, kind):
         flags = ['--prerelease'] if kind in ('dev', 'rc') else []
         if notes:
             flags += ['--notes-file', notes]
-        if gh('create', tag, archive, 'dist/SHA256SUMS.txt', '--title', f'double-{tag}', *flags).returncode:
+        if gh('create', tag, archive, '.dist/SHA256SUMS.txt', '--title', f'double-{tag}', *flags).returncode:
             warning(f'GitHub Release creation failed for {tag}.')
             return
     result = gh('view', tag, '--json', 'url,isDraft', '--jq', 'select(.isDraft == false) | .url')

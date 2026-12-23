@@ -1,4 +1,5 @@
 ---
+double-repository: https://github.com/densclub-rs/double
 style: double
 submodule: machine-of-ideas
 id: concept-template
@@ -13,14 +14,19 @@ derived-from:
   - ideas/machine-of-ideas/machine-of-ideas-principles.md#principle-ask-and-integrate-open-questions
 ---
 
-# Template: Concept Artifact
+# Template: Concepts
+
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
 id: <concept-artifact-id>
 kind: concept-artifact
+status: release-candidate
 mindmap-plugin: basic
 produced-by: machine-of-ideas/concept-extraction-agent
+double-repository: https://github.com/densclub-rs/double
+  # project-repository: <confirmed-project-repository-address; omit when absent>
 interaction-language: <language-code-or-name-used-for-dialogue>
 artifact-language: <language-code-or-name-used-for-this-artifact>
 publication-path: <root-idea-directory>/<root-idea-id>-concepts.md
@@ -29,9 +35,9 @@ derived-from:
   - <optional-relevant-sub-idea-artifact-id>
 ---
 
-# Concept Artifact: <Title>
+# <Idea title>: Concepts
 
-Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
+Idea: [<Root Idea Title>](./<root-idea-id>.md)
 
 ## 1. Conceptual Summary
 
@@ -46,13 +52,11 @@ It is not yet a principle, requirement, task, or design decision.
 
 ## 3. Core Concepts
 
-Each core concept must use a unique stable id, a matching explicit HTML anchor,
-and the stable id in its heading. Links must target the explicit anchor so they
-remain valid when the readable heading title changes.
+Give each concept a unique readable heading and record its stable ID separately. Link to the heading text and update incoming links when the title changes.
 
-<a id="<concept-id>"></a>
+### <Concept Name>
 
-### <concept-id>: <Concept Name>
+ID: `<concept-id>`
 
 #### Definition
 
@@ -70,9 +74,9 @@ A concise definition of the concept in this idea.
 
 #### Related Concepts
 
-- Depends on: [`<related-concept-id>`](#<related-concept-id>)
-- Conflicts or tensions: [`<other-concept-id>`](#<other-concept-id>)
-- Other relations: [`<another-concept-id>`](#<another-concept-id>): <short-relationship-note>
+- Depends on: [`<related-concept-id>`](#<related-concept-heading>)
+- Conflicts or tensions: [`<other-concept-id>`](#<other-concept-heading>)
+- Other relations: [`<another-concept-id>`](#<another-concept-heading>): <short-relationship-note>
 
 #### Boundaries
 
@@ -84,7 +88,7 @@ A concise definition of the concept in this idea.
 
 - Unanswered questions that remain unclear about this concept.
 - Each unanswered item in this subsection is an open question for this specific concept.
-- When a question is answered, integrate the answer into this concept's definition, boundaries, relationships, or source grounding, then mark the item as answered or remove it from this subsection.
+- When a question is answered, integrate the answer into this concept's definition, boundaries, relationships, or source grounding, then remove the answered item from this subsection.
 
 ## 4. Terms and Non-Concepts
 

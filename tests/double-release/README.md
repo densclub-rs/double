@@ -19,7 +19,7 @@ unless an existing tag is supplied:
 python3 -m pytest -c tests/double-release/pytest.ini tests/double-release --release-tag <machine-tag>
 ```
 
-That check writes the selected tag's archive and `SHA256SUMS.txt` to `dist/` in
+That check writes the selected tag's archive and `SHA256SUMS.txt` to `.dist/` in
 the caller checkout. Tooling may reside in a separate checkout, as in Actions.
 
 The suite also validates the public storage descriptor against its JSON Schema

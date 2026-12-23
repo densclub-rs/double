@@ -15,7 +15,7 @@ derived-from:
 
 # Principle Artifact: Machine of Ideas
 
-Idea: [Machine of Ideas](./machine-of-ideas.md#machine-of-ideas)
+Idea: [Machine of Ideas](./machine-of-ideas.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -23,7 +23,7 @@ The `Machine of Ideas` is guided by a small set of principles that protect the m
 
 These principles are not requirements, tasks, architecture, or implementation design. Within the machine-of-ideas workflow, formulated principles are the final stage of idea elaboration. They become the basis for forming specifications in other projects that implement SDD methodology, while the integration with those projects can itself be developed through this machine.
 
-Each core principle has a stable explicit id and matching explicit anchor. These ids make principles usable in catalogs and referable from later SDD-oriented specifications, other idea artifacts, and integration work without depending on automatically generated heading anchors.
+Each core principle has a stable explicit id and matching visible Markdown heading. These ids make principles usable in catalogs and referable from later SDD-oriented specifications, other idea artifacts, and integration work without depending on automatically generated heading anchors.
 
 ## 2. Working Definition of Principle
 
@@ -32,9 +32,9 @@ It guides or constrains future decisions, but it is not yet a requirement, task,
 
 ## 3. Core Principles
 
-<a id="principle-preserve-source-context"></a>
-
 ### Principle: Preserve Source Context
+
+ID: `principle-preserve-source-context`
 
 Principle id: `principle-preserve-source-context`
 
@@ -44,7 +44,7 @@ Every later artifact should keep a visible, usable connection to the original id
 
 #### Derived From
 
-- Source concepts: [Idea Artifact](./machine-of-ideas-concepts.md#concept-idea-artifact), [Traceability](./machine-of-ideas-concepts.md#concept-traceability)
+- Source concepts: [Idea Artifact](./machine-of-ideas-concepts.md#Idea%20Artifact), [Traceability](./machine-of-ideas-concepts.md#Traceability)
 - Source relationship, boundary, or tension: raw thought must become structured without losing its living origin
 - Source idea support: the root idea repeatedly emphasizes preservation of original thought, ambiguity, associations, gaps, and unresolved tensions
 - Explicit or inferred: explicit
@@ -77,9 +77,9 @@ The machine exists because raw thoughts can lose their context, prematurely soli
 - How much source context is enough for different artifact types?
 - Which source fragments, beyond concepts and principles, need stable ids?
 
-<a id="principle-transform-gradually"></a>
-
 ### Principle: Transform Gradually
+
+ID: `principle-transform-gradually`
 
 Principle id: `principle-transform-gradually`
 
@@ -89,7 +89,7 @@ The machine should move from raw expression to more formal layers through meanin
 
 #### Derived From
 
-- Source concepts: [Idea Machine](./machine-of-ideas-concepts.md#concept-idea-machine), [Workflow Stage](./machine-of-ideas-concepts.md#concept-workflow-stage), [Transition Condition](./machine-of-ideas-concepts.md#concept-transition-condition)
+- Source concepts: [Idea Machine](./machine-of-ideas-concepts.md#Idea%20of%20Machine), [Workflow Stage](./machine-of-ideas-concepts.md#Workflow%20Stage), [Transition Condition](./machine-of-ideas-concepts.md#Transition%20Condition)
 - Source relationship, boundary, or tension: living thought needs structure, but too much structure too early distorts it
 - Source idea support: the root idea describes movement from raw material to idea artifact, concepts, principles, and later possible designs
 - Explicit or inferred: explicit
@@ -122,9 +122,9 @@ The value of the machine depends on protecting intermediate layers of understand
 - How should the final principle stage hand off to external specification work without becoming a specification itself?
 - How should the machine handle ideas that genuinely need fast movement to action?
 
-<a id="principle-keep-layers-distinct"></a>
-
 ### Principle: Keep Layers Distinct
+
+ID: `principle-keep-layers-distinct`
 
 Principle id: `principle-keep-layers-distinct`
 
@@ -134,7 +134,7 @@ Ideas, concepts, principles, requirements, design decisions, tasks, and implemen
 
 #### Derived From
 
-- Source concepts: [Boundary Discipline](./machine-of-ideas-concepts.md#concept-boundary-discipline), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract), [Project Documentation Layer](./machine-of-ideas-concepts.md#concept-project-documentation-layer)
+- Source concepts: [Boundary Discipline](./machine-of-ideas-concepts.md#Boundary%20Discipline), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract), [Project Documentation Layer](./machine-of-ideas-concepts.md#Project%20Documentation%20Layer)
 - Source relationship, boundary, or tension: the same idea can be described, interpreted, constrained, specified, and implemented, but these are different acts
 - Source idea support: the root idea explicitly separates conceptual description from concrete implementation
 - Explicit or inferred: explicit
@@ -167,9 +167,9 @@ Without layer distinction, the machine collapses into ordinary note-taking or pr
 - Where is the practical boundary between a principle implication and a design decision?
 - What notation should future artifacts use when they intentionally refer across layers?
 
-<a id="principle-make-artifacts-contractual"></a>
-
 ### Principle: Make Artifacts Contractual
+
+ID: `principle-make-artifacts-contractual`
 
 Principle id: `principle-make-artifacts-contractual`
 
@@ -179,7 +179,7 @@ Each produced artifact should have a clear contract: what kind of artifact it is
 
 #### Derived From
 
-- Source concepts: [Idea Artifact](./machine-of-ideas-concepts.md#concept-idea-artifact), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract), [Workflow Stage](./machine-of-ideas-concepts.md#concept-workflow-stage)
+- Source concepts: [Idea Artifact](./machine-of-ideas-concepts.md#Idea%20Artifact), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract), [Workflow Stage](./machine-of-ideas-concepts.md#Workflow%20Stage)
 - Source relationship, boundary, or tension: artifacts must remain readable to humans and usable by agents
 - Source idea support: the root idea describes structured artifacts as stable traces of work that make later development possible
 - Explicit or inferred: inferred from the machine's artifact-centered organization
@@ -213,9 +213,9 @@ The machine depends on artifacts being more than loose notes. A contract gives l
 - Which fields are useful enough for ordinary use and strong enough for validation in a given idea context?
 - Should artifact contracts evolve independently from workflow versions?
 
-<a id="principle-use-stable-addressable-units"></a>
-
 ### Principle: Use Stable Addressable Units
+
+ID: `principle-use-stable-addressable-units`
 
 Principle id: `principle-use-stable-addressable-units`
 
@@ -225,7 +225,7 @@ Core concepts and principles should have stable explicit ids and matching anchor
 
 #### Derived From
 
-- Source concepts: [Traceability](./machine-of-ideas-concepts.md#concept-traceability), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract), [Project Documentation Layer](./machine-of-ideas-concepts.md#concept-project-documentation-layer)
+- Source concepts: [Traceability](./machine-of-ideas-concepts.md#Traceability), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract), [Project Documentation Layer](./machine-of-ideas-concepts.md#Project%20Documentation%20Layer)
 - Source relationship, boundary, or tension: derived artifacts should remain readable as text while also supporting precise navigation between layers
 - Source idea support: the machine treats Markdown artifacts as stable traces of work that should remain usable by humans and AI
 - Explicit or inferred: explicit after refinement of the principle and concept artifact contracts
@@ -261,9 +261,9 @@ Concepts and principles need to survive title edits, catalog extraction, cross-a
 - What id-change policy should apply when a concept or principle is renamed, split, or merged?
 - Should templates require stable id links in `Derived From` sections?
 
-<a id="principle-separate-interaction-and-artifact-language"></a>
-
 ### Principle: Separate Interaction and Artifact Language
+
+ID: `principle-separate-interaction-and-artifact-language`
 
 Principle id: `principle-separate-interaction-and-artifact-language`
 
@@ -273,7 +273,7 @@ Agents should offer the user a choice of language for communication and a separa
 
 #### Derived From
 
-- Source concepts: [Multilingual Artifact Form](./machine-of-ideas-concepts.md#concept-multilingual-artifact-form), [Human Clarification Loop](./machine-of-ideas-concepts.md#concept-human-clarification-loop), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract), [Traceability](./machine-of-ideas-concepts.md#concept-traceability)
+- Source concepts: [Multilingual Artifact Form](./machine-of-ideas-concepts.md#Multilingual%20Artifact%20Form), [Human Clarification Loop](./machine-of-ideas-concepts.md#Human%20Clarification%20Loop), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract), [Traceability](./machine-of-ideas-concepts.md#Traceability)
 - Source relationship, boundary, or tension: thought may be clearest in one language while artifacts may need another language for collaboration, publication, or later technical work
 - Source idea support: the machine prioritizes subjective fit and treats artifacts as reusable traces of work
 - Explicit or inferred: explicit after multilingual workflow refinement
@@ -309,9 +309,9 @@ The machine should not force a person to think in the language of the final arti
 - Should the machine later support per-section artifact languages, or should one artifact have one primary language?
 - How should older artifacts without language metadata be migrated?
 
-<a id="principle-ask-and-integrate-open-questions"></a>
-
 ### Principle: Ask and Integrate Open Questions
+
+ID: `principle-ask-and-integrate-open-questions`
 
 Principle id: `principle-ask-and-integrate-open-questions`
 
@@ -321,7 +321,7 @@ At every workflow stage, the machine may ask open questions to the human when th
 
 #### Derived From
 
-- Source concepts: [Human Clarification Loop](./machine-of-ideas-concepts.md#concept-human-clarification-loop), [Workflow Stage](./machine-of-ideas-concepts.md#concept-workflow-stage), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract), [Traceability](./machine-of-ideas-concepts.md#concept-traceability)
+- Source concepts: [Human Clarification Loop](./machine-of-ideas-concepts.md#Human%20Clarification%20Loop), [Workflow Stage](./machine-of-ideas-concepts.md#Workflow%20Stage), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract), [Traceability](./machine-of-ideas-concepts.md#Traceability)
 - Source relationship, boundary, or tension: agents need human clarification without inventing missing context or jumping to a later layer
 - Source idea support: the machine is developed through iterative human-agent work on artifacts
 - Explicit or inferred: explicit after refinement of the workflow and role contracts
@@ -357,9 +357,9 @@ The machine works with unfinished thought. Some uncertainty should remain open, 
 - How should artifacts distinguish answers integrated into content from answers kept as explicit resolved questions?
 - Which questions are important enough to block transition to the next workflow stage?
 
-<a id="principle-route-mini-ideas-through-parent-artifacts"></a>
-
 ### Principle: Route Mini-Ideas Through Parent Artifacts
+
+ID: `principle-route-mini-ideas-through-parent-artifacts`
 
 Principle id: `principle-route-mini-ideas-through-parent-artifacts`
 
@@ -369,7 +369,7 @@ When the user works on a mini-idea or sub-idea, the machine should use a dedicat
 
 #### Derived From
 
-- Source concepts: [Mini Idea](./machine-of-ideas-concepts.md#concept-mini-idea), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract), [Traceability](./machine-of-ideas-concepts.md#concept-traceability), [Human Clarification Loop](./machine-of-ideas-concepts.md#concept-human-clarification-loop)
+- Source concepts: [Mini Idea](./machine-of-ideas-concepts.md#Mini%20Idea), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract), [Traceability](./machine-of-ideas-concepts.md#Traceability), [Human Clarification Loop](./machine-of-ideas-concepts.md#Human%20Clarification%20Loop)
 - Source relationship, boundary, or tension: small additions need their own source context, but parent ideas need coherent concept and principle surfaces
 - Source idea support: `ideas/machine-of-ideas/mini-idea/mini-idea.md` states that `mini-idea` and `sub-idea` are synonyms, that a dedicated template should be used, and that later synthesis should update parent artifacts
 - Explicit or inferred: explicit after mini-idea refinement
@@ -409,9 +409,9 @@ Mini-ideas are valuable because they let the user develop a focused aspect witho
 
 - How should these semantic mismatch signals be measured or compared in practice without turning them into rigid automatic decisions?
 
-<a id="principle-stabilize-roles-vary-modes"></a>
-
 ### Principle: Stabilize Roles, Vary Modes
+
+ID: `principle-stabilize-roles-vary-modes`
 
 Principle id: `principle-stabilize-roles-vary-modes`
 
@@ -421,7 +421,7 @@ An agent's role should preserve the responsibility and boundary of a stage, whil
 
 #### Derived From
 
-- Source concepts: [Stage Agent](./machine-of-ideas-concepts.md#concept-stage-agent), [Role](./machine-of-ideas-concepts.md#concept-role), [Mode](./machine-of-ideas-concepts.md#concept-mode), [Workflow Stage](./machine-of-ideas-concepts.md#concept-workflow-stage)
+- Source concepts: [Stage Agent](./machine-of-ideas-concepts.md#Stage%20Agent), [Role](./machine-of-ideas-concepts.md#Role), [Mode](./machine-of-ideas-concepts.md#Mode), [Workflow Stage](./machine-of-ideas-concepts.md#Workflow%20Stage)
 - Source relationship, boundary, or tension: different execution lenses are useful, but stage identity must remain stable
 - Source idea support: the machine is conceived as agents, roles, and modes activated at stages of an idea-management flow
 - Explicit or inferred: inferred from the operational concept structure
@@ -453,9 +453,9 @@ The machine needs flexibility without losing orientation. Modes let the same sta
 - When should a repeated behavior become a role, and when is it only a mode?
 - How should mixed user requests be handled when they intentionally cross stages?
 
-<a id="principle-separate-operational-machinery-from-project-understanding"></a>
-
 ### Principle: Separate Operational Machinery From Project Understanding
+
+ID: `principle-separate-operational-machinery-from-project-understanding`
 
 Principle id: `principle-separate-operational-machinery-from-project-understanding`
 
@@ -465,7 +465,7 @@ The machine should distinguish the human-readable project understanding of an id
 
 #### Derived From
 
-- Source concepts: [Operational Workspace](./machine-of-ideas-concepts.md#concept-operational-workspace), [Project Documentation Layer](./machine-of-ideas-concepts.md#concept-project-documentation-layer), [Registry](./machine-of-ideas-concepts.md#concept-registry)
+- Source concepts: [Operational Workspace](./machine-of-ideas-concepts.md#Operational%20Workspace), [Project Documentation Layer](./machine-of-ideas-concepts.md#Project%20Documentation%20Layer), [Registry](./machine-of-ideas-concepts.md#Registry)
 - Source relationship, boundary, or tension: the system needs executable working forms without hiding the reasons and development history of the idea
 - Source idea support: the root idea distinguishes conceptual description from concrete implementation and emphasizes readable Markdown artifacts
 - Explicit or inferred: inferred from the directory-layout and concept artifacts
@@ -498,9 +498,9 @@ The idea needs both a place where meaning is developed and a place where operati
 - Which operational changes should be reflected back into project documentation?
 - How should this separation work if future storage is not file-based?
 
-<a id="principle-preserve-productive-tension"></a>
-
 ### Principle: Preserve Productive Tension
+
+ID: `principle-preserve-productive-tension`
 
 Principle id: `principle-preserve-productive-tension`
 
@@ -510,7 +510,7 @@ Unresolved tensions, ambiguity, and competing interpretations should be preserve
 
 #### Derived From
 
-- Source concepts: [Idea Artifact](./machine-of-ideas-concepts.md#concept-idea-artifact), [Boundary Discipline](./machine-of-ideas-concepts.md#concept-boundary-discipline), [Self-Evolving Working Form](./machine-of-ideas-concepts.md#concept-self-evolving-working-form)
+- Source concepts: [Idea Artifact](./machine-of-ideas-concepts.md#Idea%20Artifact), [Boundary Discipline](./machine-of-ideas-concepts.md#Boundary%20Discipline), [Self-Evolving Working Form](./machine-of-ideas-concepts.md#Self-Evolving%20Working%20Form)
 - Source relationship, boundary, or tension: the machine must structure thought without destroying unfinishedness
 - Source idea support: the root idea emphasizes living thought, ambiguity, gaps, and unresolved tensions
 - Explicit or inferred: explicit
@@ -541,9 +541,9 @@ The machine is meant to work with unfinished cognitive material. Some tensions a
 
 - How should future stages decide which tensions require resolution and which should remain open?
 
-<a id="principle-evolve-traceably"></a>
-
 ### Principle: Evolve Traceably
+
+ID: `principle-evolve-traceably`
 
 Principle id: `principle-evolve-traceably`
 
@@ -553,7 +553,7 @@ The machine may change its own stages, roles, templates, contracts, and organiza
 
 #### Derived From
 
-- Source concepts: [Self-Evolving Working Form](./machine-of-ideas-concepts.md#concept-self-evolving-working-form), [Traceability](./machine-of-ideas-concepts.md#concept-traceability), [Workflow Stage](./machine-of-ideas-concepts.md#concept-workflow-stage), [Artifact Contract](./machine-of-ideas-concepts.md#concept-artifact-contract)
+- Source concepts: [Self-Evolving Working Form](./machine-of-ideas-concepts.md#Self-Evolving%20Working%20Form), [Traceability](./machine-of-ideas-concepts.md#Traceability), [Workflow Stage](./machine-of-ideas-concepts.md#Workflow%20Stage), [Artifact Contract](./machine-of-ideas-concepts.md#Artifact%20Contract)
 - Source relationship, boundary, or tension: adaptability is necessary, but arbitrary mutation would destroy trust in the process
 - Source idea support: the root idea states that the machine should refine its forms while preserving traceability to the original idea
 - Explicit or inferred: explicit
@@ -589,9 +589,9 @@ The machine is not a fixed doctrine. It should adapt to actual work with ideas. 
 - What kinds of changes require a new workflow version?
 - How should compatibility with older artifacts be handled?
 
-<a id="principle-prefer-subjective-fit-over-methodological-purity"></a>
-
 ### Principle: Prefer Subjective Fit Over Methodological Purity
+
+ID: `principle-prefer-subjective-fit-over-methodological-purity`
 
 Principle id: `principle-prefer-subjective-fit-over-methodological-purity`
 
@@ -601,7 +601,7 @@ The machine should adapt established methods and scientific precedents to the su
 
 #### Derived From
 
-- Source concepts: [Idea Machine](./machine-of-ideas-concepts.md#concept-idea-machine), [Self-Evolving Working Form](./machine-of-ideas-concepts.md#concept-self-evolving-working-form), [Project Documentation Layer](./machine-of-ideas-concepts.md#concept-project-documentation-layer)
+- Source concepts: [Idea Machine](./machine-of-ideas-concepts.md#Idea%20of%20Machine), [Self-Evolving Working Form](./machine-of-ideas-concepts.md#Self-Evolving%20Working%20Form), [Project Documentation Layer](./machine-of-ideas-concepts.md#Project%20Documentation%20Layer)
 - Source relationship, boundary, or tension: the machine draws on existing methods but centers subjective knowledge and experience
 - Source idea support: the root idea explicitly prioritizes subjective fit over methodological purity
 - Explicit or inferred: explicit

@@ -1,6 +1,6 @@
 ---
 name: machine-of-goals
-status: release-candidate
+status: stable
 description: >
   Use this skill when the user wants to formulate, clarify, inspect, plan,
   realize, validate, import, export, split, or continue a goal through the
@@ -153,7 +153,7 @@ for every new plan and always write it in frontmatter. The word must be derived
 from the plan's context: jointly express its subject, core meaning and goal in
 a single word, distinguishing it from other variants. Use lowercase English
 letters only; on collision choose another word combining all three concepts.
-The plan has only `id`; its root anchor equals that value. Revisions and frozen
+The plan has only `id`; link the whole plan by filename. Revisions and frozen
 copies retain it, with exact paths, revisions/versions and digests identifying
 copies. `plan-id` in a referencing artifact points to this plan `id`; it is not
 an additional identity field on the plan. Independent parallel variants use
@@ -170,17 +170,26 @@ as internal verification evidence computed before the request and rechecked
 at start; do not show it in approval questions, titles, suggested answers or
 normal review summaries. Retain the internal baseline with the user decision
 in existing recoverable context; create no extra checksum/approval artifact.
-Every model edit invalidates approval for future execution. If start is deferred,
+Except for the workflow’s verified status-only promotion at realization start, every model edit invalidates approval for future execution. If start is deferred,
 leave only the model. Never create an execution plan, snapshot, realization,
 registration row or separate decision file during steps 03 or 04.
 
-Only at the authorized manual start of step 05, recheck exact approval/content and
-freeze `_realizations/<start>/plan-v1.md` from `plan-template`, then create
-`realization.md`. Stages and the realization link this immutable local plan.
+For a present-state check enter step 06 directly and report verified, failed
+and unverified conditions without writing files. Offer documented execution
+by default or explicit manual work without a journal, independent of style.
+Follow [Manual work without a journal](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Manual%20work%20without%20a%20journal)
+for the latter. Recheck plan approval and start authorization before changes.
+Journal creation, progress maps and record updates apply only to documented runs.
+
+Only at authorized documented manual step-05 start, recheck exact approval and create the
+realization linked to the main plan. Do not create a local plan copy at start.
+Before incompatible edits, follow the workflow's preservation decision: preserve
+old plans as local `plan.md` and update links if chosen; otherwise offer deletion
+only with separate explicit consent. New realizations link the new main plan.
 A collapsed skill/action creates no Machine of Goals execution record when
 invoked; follow its applicable checks, permissions and stop points.
 Do not require executor files to finish review. See the canonical
-[all-mode boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#plan-model-execution-boundary).
+[all-mode boundary](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Plan%20Model%20and%20Execution%20Plan%20Boundary).
 
 ## Structured User Choices
 
@@ -258,15 +267,12 @@ validation flow.
   sections where artifact relationships are explained; frontmatter references
   do not replace those links, and a universal navigation block is not required.
 - Every artifact created from a Machine of Goals template records that
-  template's stable top-level `id` in frontmatter `template-id`; a frozen
-  execution plan uses `plan-template` rather than the source model template.
+  template's stable top-level `id` in frontmatter `template-id`; preserved copies retain their source provenance.
 - External goals, plans, subplans, paths, and realizations may remain direct
   references when no copy or adaptation is requested; direct reference does
   not require Plan Exchange.
-- Models use `plan-model-template`; frozen execution plans use `plan-template`.
-  A newly created frozen plan records `plan-template` and producer
-  `machine-of-goals/plan-realization-agent`. The source model keeps its own
-  model identity, template and synthesis producer unchanged.
+- Models use `plan-model-template`. Preserved local copies retain the original
+  plan identity, template and producer; `plan-template` guides preservation.
 - Every plan contains expected transitions, with no execution progress,
   acceptance, execution registry or statistics. Its
   logical `branch` is distinct from selectable paths/subplans inside it.
@@ -275,9 +281,8 @@ validation flow.
   `path-options.md`, approval and frozen-plan/realization provenance link actual
   selected file/anchors; never precreate files or hypothetical links.
   See the canonical filename rule.
-- At authorized manual start, freeze complete approved content and rebase links
-  without altering conditions/actions. Record the actual approved source hash
-  and frozen-plan hash separately in the realization, with actual time/timezone.
+- At authorized manual start link the actual approved main plan and record its
+  revision and source digest; create no local plan copy.
 - Render each realization Stage Map State cell as a single emoji under the
   workflow's Realization Progress Emojis rule. Keep the explanatory legend
   above the map; omit state names in cells and duplicate text-status columns.
@@ -285,26 +290,25 @@ validation flow.
   🟠 awaiting verification, ✅ completed, 🟡 partial, ⛔ blocked, ❌ failed,
   🛠️ needs revision, ➖ not selected. Only verified/accepted outputs permit ✅;
   keep textual metadata unchanged and never project progress into either plan.
-- Frozen plans remain immutable. Mutable current-stage, actions, progress,
-  evidence and acceptance belong to the realization and three-part stage records.
-  Capture stage contracts from that plan; verify input before action and output
-  before completion. Offer documentary evidence with an identified explicit
-  user-statement fallback. Resume awaiting outputs at validation, not by replay.
-- A source edit ends the active manual/interactive realization before new action
-  and requires renewed review plus an authorized successor. Verify already
-  observed outputs against their original plan; preserve all earlier plans and
-  facts. Inherited results retain origin and need an applicability check.
+- Capture effective stage conditions and actions before acting; verify observed
+  outputs against captured conditions. Preserve facts and evidence. Before an
+  incompatible edit follow the explicit preservation decision; a compatible
+  edit requires renewed approval but no local plan copy.
 - A collapsed realization is a skill or automated action, not a wrapper around
   another execution journal. Invocation creates no Machine of Goals directory,
   frozen-plan copy, realization document, stage record or index. Keep covered
   initial/intermediate/final checks and authorization in the mechanism.
+- Stage types express qualitative expected frequency: `🔹` occasional (few
+  passages), `♾️` recurring (many passages), without numeric thresholds or a
+  strictly-once category. Either type requires approved return conditions and
+  authority before repetition; frequency is independent of automation.
 - Repeatability is independent of automation. No computed plan style,
   registration transition or cumulative invocation statistics are required.
 - Preserve safe generated instructions and useful successful commands in the
   manual stage's Actions section, with context, observed results and replay
   constraints. Recorded commands do not authorize replay or automatic execution.
 - Inspect manual progress by following the goal's existing links to the
-  applicable realization and reading its status/current-stage and Stage Map.
+  applicable realization and reading its execution-status/current-stage and Stage Map.
   Do not guess activity solely from the newest filename or mirror its progress.
 - Import/export retains context, model/plan distinction, paths, automation
   definitions and validation contracts. Imported editable material remains a
@@ -312,9 +316,23 @@ validation flow.
   Historical provider plans may remain historical package evidence. Existing
   user-artifact conversion/migration requires separately authorized scope.
 
+## Existing Mechanism Description and Selection
+
+Use the workflow's Existing Automatic Mechanisms contract to describe an existing
+CLI, script, skill, action or executable workflow without creating or invoking it.
+Record the mapped plan/revision and coverage, manual remainder, usage and inputs,
+dependencies, checks, permissions, evidence scope/context and gaps in optional
+Available Automatic Realizations inside the goal's existing artifacts section.
+Omit it when absent; do not invent mechanisms or add a process registry.
+Existence, coverage, verification and invocation outcome/goal acceptance are
+independent claims. Show availability and limits on goal inspection and before
+method selection. Selection alone grants no execution permission. Sharing and
+export require their own selection, preserve the description and source evidence,
+and never establish receiving-environment validity or invoke/create a mechanism.
+
 ## Completion Handoff
 
-Follow the canonical [step completion and continuation rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#step-completion-handoff-rule)
+Follow the canonical [step completion and continuation rule](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Step%20Completion%20and%20Continuation)
 after every completed workflow step or plan stage. State the completed step,
 result and artifact links; name the eligible next workflow step, mode, agent,
 expected artifact and transition readiness; then ask whether to perform the
@@ -332,5 +350,14 @@ completion instead of inventing a next step. After plan-stage execution, offer
 ## Project Rules Entry
 
 Before normal entry questions or catalog selection, follow the canonical
-workflow's Project Rules Loading Protocol for the active user project. Load
-common rules and this machine's rules; absence of `.double-rules/` is normal.
+workflow's Project Rules Loading Protocol for the active user project and its
+two nearest parent levels. Select usable common and this machine's rules by id;
+silently skip unusable sources and use the nearest usable scope.
+
+## Style Entry
+
+After project-rule loading, follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol).
+Resolve the current role and mode and read the selected global style before
+substantive work, including each new task in an existing chat. This skill does
+not embed behavioral defaults; do not confuse document classification metadata
+with active style selection.

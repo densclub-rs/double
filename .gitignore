@@ -7,6 +7,7 @@ Untitled*.md
 .debris
 .git
 .obsidian/
+/goals/double-style-integration/_realizations/
 .double/drafts/
 .codex/
 .gemini/
@@ -15,6 +16,9 @@ Untitled*.md
 .directory
 
 dist/
+/.dist/
+/.quartz-staging/
+/.quartz-public/
 scripts/test-machine-of-goals-navigation.sh
 scripts/validate-machine-of-goals-navigation.py
 

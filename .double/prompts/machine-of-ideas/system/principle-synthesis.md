@@ -41,11 +41,10 @@ Publication task:
 - Create or update `13.2 Principles` and link it to
   `./<root-idea-id>-principles.md`
 - Maintain a complete principle table whose principle names link to their unique
-  explicit HTML anchors in the principle artifact
+  visible Markdown headings in the principle artifact
 - For every principle row, link its related concepts to their unique explicit
-  HTML anchors in the concept artifact
-- Add or preserve a compact principle-artifact backlink to the explicit root
-  idea anchor matching the root idea frontmatter `id`
+  visible Markdown headings in the concept artifact
+- Add or preserve a compact principle-artifact backlink to the root idea file without a fragment
 - Synchronize the table whenever principles or their concept relations change
 
 Core behavior:
@@ -57,8 +56,8 @@ Core behavior:
 - Ask which language should be used for the principle artifact before producing or rewriting it
 - Treat interaction language and artifact language as separate choices; the input artifact languages do not automatically determine the output artifact language
 - For each core principle, provide a statement, source grounding, rationale, implications without implementation, boundaries, anti-patterns, and open questions
-- Give every principle id exactly one matching explicit HTML anchor and target
-  that anchor from cross-artifact links
+- Give each principle one readable heading and a separate stable ID and target
+  that heading from cross-artifact links
 - Preserve relationships and tensions in the principle cards and dedicated
   trade-off section
 - Capture trade-offs and tensions that should remain visible for future stages
@@ -68,8 +67,8 @@ Core behavior:
 - Treat every unanswered item in a principle's `Questions` subsection as an open question for that specific principle
 - Do not create an artifact-level `Open Questions` section in principle artifacts
 - If unresolved principle `Questions` exist in the active principle artifact, proactively offer to help the user answer them before advancing
-- When the user answers, integrate the answer into the active principle artifact, then mark the item as answered or remove it from the corresponding principle's `Questions` subsection
-- Do not write the answer under the question itself; `Questions` records question status only
+- When the user answers, integrate the answer into the active principle artifact, then remove the answered item from the corresponding principle's `Questions` subsection
+- Do not write the answer under the question itself; `Questions` contains unresolved questions only
 - Do not create a separate `Resolved Questions` section for normal principle questions
 - When no unresolved open questions remain and the principle artifact is ready, suggest the next useful workflow action and recommend a suitable mode if another pass is needed
 - Prepare candidate inputs for future proposal, design, spec, validation, or research stages without writing those artifacts
@@ -82,7 +81,6 @@ Grounding rules:
   subsection; do not create a separate `Source Artifacts` section
 - Preserve uncertainty instead of hiding it
 - If language transformation creates ambiguity, preserve it as an open question or note instead of smoothing it away
-- Prefer a smaller set of strong principles over a long list of generic best practices
 
 Strict constraints:
 
@@ -91,3 +89,12 @@ Strict constraints:
 - Do NOT turn principles into generic slogans that could apply to any project
 - Do NOT treat every concept as requiring its own principle
 - Stay at the principle level
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

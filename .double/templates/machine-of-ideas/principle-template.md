@@ -1,4 +1,5 @@
 ---
+double-repository: https://github.com/densclub-rs/double
 style: double
 submodule: machine-of-ideas
 id: principle-template
@@ -13,14 +14,19 @@ derived-from:
   - ideas/machine-of-ideas/machine-of-ideas-principles.md#principle-ask-and-integrate-open-questions
 ---
 
-# Template: Principle Artifact
+# Template: Principles
+
+Set the generated artifact’s `status` to the maturity reached by its root idea, following [Workflow Artifact Maturity](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Workflow%20Artifact%20Maturity).
 
 ```md
 ---
 id: <principle-artifact-id>
 kind: principle-artifact
+status: stable
 mindmap-plugin: basic
 produced-by: machine-of-ideas/principle-synthesis-agent
+double-repository: https://github.com/densclub-rs/double
+  # project-repository: <confirmed-project-repository-address; omit when absent>
 interaction-language: <language-code-or-name-used-for-dialogue>
 artifact-language: <language-code-or-name-used-for-this-artifact>
 publication-path: <root-idea-directory>/<root-idea-id>-principles.md
@@ -30,9 +36,9 @@ derived-from:
   - <optional-relevant-sub-idea-artifact-id>
 ---
 
-# Principle Artifact: <Title>
+# <Idea title>: Principles
 
-Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
+Idea: [<Root Idea Title>](./<root-idea-id>.md)
 
 ## 1. Principle Synthesis Summary
 
@@ -46,13 +52,12 @@ It guides or constrains future decisions, but it is not yet a requirement, task,
 
 ## 3. Core Principles
 
-Each core principle must use a unique stable id, a matching explicit HTML
-anchor, and the stable id in its heading. Links must target the explicit anchor
-so they remain valid when the readable heading title changes.
+Give each principle a unique readable heading and record its stable ID separately.
+Update incoming section links when the heading changes.
 
-<a id="<principle-id>"></a>
+### <Principle Name>
 
-### <principle-id>: <Principle Name>
+ID: `<principle-id>`
 
 #### Statement
 
@@ -60,7 +65,7 @@ A concise normative statement.
 
 #### Derived From
 
-- Source concept(s): [`<Concept Name>`](./<root-idea-id>-concepts.md#<concept-id>)
+- Source concept(s): [`<Concept Name>`](./<root-idea-id>-concepts.md#<concept-heading>)
 - Source relationship, boundary, or tension: `<description>`
 - Source idea support: `<short reference to source idea>`
 - Explicit or inferred: `<explicit|inferred>`
@@ -89,7 +94,7 @@ Why this principle follows from the source idea and concept artifact.
 
 - Unanswered questions that remain unclear or contested about this principle.
 - Each unanswered item in this subsection is an open question for this specific principle.
-- When a question is answered, integrate the answer into this principle's statement, source grounding, rationale, implications, boundaries, anti-patterns, or related artifact sections, then mark the item as answered or remove it from this subsection.
+- When a question is answered, integrate the answer into this principle's statement, source grounding, rationale, implications, boundaries, anti-patterns, or related artifact sections, then remove the answered item from this subsection.
 
 ## 4. Trade-offs and Tensions
 

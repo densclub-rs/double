@@ -9,8 +9,6 @@ derived-from:
   - ideas/machine-of-ideas/machine-of-ideas.md
 ---
 
-<a id="concept-extraction"></a>
-
 # Idea: Concept Extraction
 
 ![Concept Extraction](../../../_media/machine-of-ideas/concept-extraction-illustration.png)
@@ -108,7 +106,7 @@ A preliminary structure for a conceptual artifact:
 ```md
 # Concept Artifact: <Title>
 
-Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
+Idea: [<Root Idea Title>](./<root-idea-id>.md)
 
 ## 1. Conceptual Summary
 
@@ -116,9 +114,9 @@ Idea: [<Root Idea Title>](./<root-idea-id>.md#<root-idea-id>)
 
 ## 3. Core Concepts
 
-<a id="<concept-id>"></a>
+### <Concept Name>
 
-### <concept-id>: <Concept Name>
+ID: `<concept-id>`
 
 #### Definition
 

@@ -1,0 +1,92 @@
+name: Publish Double garden
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      scheme:
+        description: Color scheme for this publication
+        required: true
+        type: choice
+        options: [warm, cool]
+        default: warm
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify source and Pages target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          gh api "repos/$GITHUB_REPOSITORY/pages" \
+            --jq 'select(.build_type == "workflow") | .html_url' > "$RUNNER_TEMP/pages-url"
+          test "$(cat "$RUNNER_TEMP/pages-url")" = https://densclub-rs.github.io/double/
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Build and verify the production artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GARDEN_SCHEME: ${{ inputs.scheme || 'warm' }}
+        shell: bash
+        run: |
+          node scripts/double-garden/cli.mjs build --scheme "$GARDEN_SCHEME" --base-url "$(cat "$RUNNER_TEMP/pages-url")" | tee "$RUNNER_TEMP/garden-build.log"
+          node scripts/double-garden/verify-pages.mjs
+          mkdir "$RUNNER_TEMP/garden-evidence"
+          cp .quartz-staging/routes.json .quartz-public/site/static/contentIndex.json "$RUNNER_TEMP/garden-build.log" "$RUNNER_TEMP/garden-evidence/"
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/garden-evidence/commit.txt"
+          echo "$GARDEN_SCHEME" > "$RUNNER_TEMP/garden-evidence/scheme.txt"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: garden-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/garden-evidence/
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .quartz-public/site/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: double-garden-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Skip superseded runs
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$latest" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping $GITHUB_SHA because main is now $latest"
+          fi
+      - uses: actions/deploy-pages@v5
+        id: publish
+        if: steps.head.outputs.current == 'true'

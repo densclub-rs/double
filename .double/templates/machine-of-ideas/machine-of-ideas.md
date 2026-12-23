@@ -1,9 +1,9 @@
 ---
+double-repository: https://github.com/densclub-rs/double
 style: double
 submodule: machine-of-ideas
 status: stable
 mindmap-plugin: basic
-
 ---
 
 # [Machine of Ideas](../../.double.md)

@@ -2,13 +2,17 @@
 import hashlib
 import importlib.util
 import os
+import posixpath
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
 import tarfile
+from urllib.parse import unquote
 
 import pytest
-from release_common import MACHINES
+from release_common import MACHINES, field
 
 ROOT = Path(__file__).resolve().parents[2]
 CLI = ROOT / 'scripts/double-release/double-release.py'
@@ -45,7 +49,64 @@ def archive_files(archive):
 
 
 def assert_checksum(archive):
-    assert Path('dist/SHA256SUMS.txt').read_text() == f'{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n'
+    assert Path('.dist/SHA256SUMS.txt').read_text() == f'{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n'
+
+
+def test_goals_archive_overview_links(repo):
+    machine = 'machine-of-goals'
+    sections = ('agents', 'modes', 'prompts', 'registries', 'roles', 'skills', 'templates', 'workflows')
+    for section in sections:
+        directory = Path('.double') / section / machine
+        shutil.copytree(ROOT / directory, directory, dirs_exist_ok=True)
+    git('add', '.double')
+    git('commit', '-qm', 'include machine navigation')
+    overview = Path('.double/workflows') / machine / f'{machine}.md'
+    channel_suffix = {'stable': '', 'release-candidate': '-rc', 'draft': '-dev'}
+    tag = f"{machine}-1.2.4{channel_suffix[field(overview.read_text(), 'status')]}"
+    git('tag', tag)
+    result = cli('package', '--tag', tag)
+    assert result.returncode == 0, result.stderr
+    files = archive_files(Path(f'.dist/double-{tag}.tar.gz'))
+
+    broken = []
+    for section in sections:
+        page = f'.double/{section}/{machine}/{machine}.md'
+        content = files[page].decode()
+        for href in re.findall(r'\[[^\]]*\]\(([^)\s]+)\)', content):
+            if href.startswith(('https://', 'http://', 'mailto:')):
+                continue
+            path, _, fragment = href.partition('#')
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(page), path)) if path else page
+            if target not in files:
+                broken.append(f'{page} -> {href}')
+            elif fragment:
+                document = files[target].decode()
+                headings = re.findall(r'^#{1,6} (.+)$', document, re.MULTILINE)
+                slugs = {re.sub(r'[^\w -]', '', heading.lower()).replace(' ', '-') for heading in headings}
+                fragment = unquote(fragment)
+                if fragment not in headings and f'id="{fragment}"' not in document and fragment not in slugs:
+                    broken.append(f'{page} -> {href}')
+    assert not broken, '\n'.join(broken)
+
+
+def test_double_agent_exchange_assets_follow_workflow_and_preserve_mode(repo):
+    write(release.EXCHANGE_WORKFLOW, '---\nstatus: draft\n---\n# Exchange\n')
+    for path in release.EXCHANGE_ASSETS:
+        write(path, 'asset\n')
+    result = cli('package', '--machine', 'double-agent')
+    assert result.returncode == 0, result.stderr
+    archive = Path('.dist/double-double-agent-1.2.4-local.tar.gz')
+    with tarfile.open(archive) as stream:
+        names = set(stream.getnames())
+        assert set(release.EXCHANGE_ASSETS) <= names
+        assert stream.getmember('.double/tools/double-agent/exchange/double-exchange').mode == 0o755
+
+
+def test_double_agent_exchange_workflow_rejects_missing_assets(repo):
+    write(release.EXCHANGE_WORKFLOW, '---\nstatus: draft\n---\n# Exchange\n')
+    result = cli('package', '--machine', 'double-agent')
+    assert 'requires missing asset' in result.stderr
+    assert not Path('.dist/double-double-agent-1.2.4-local.tar.gz').exists()
 
 
 @pytest.fixture
@@ -72,7 +133,7 @@ def test_tagged_status_version_checksum_and_scope(repo, machine, suffix, selecte
     git('tag', tag)
     result = cli('package', '--tag', tag)
     assert result.returncode == 0, result.stderr
-    archive = Path(f'dist/double-{tag}.tar.gz')
+    archive = Path(f'.dist/double-{tag}.tar.gz')
     files = archive_files(archive)
     assert set(files) == {f'.double/agents/{machine}/{selected}.md'}
     assert b'version: 1.2.4\n' in next(iter(files.values()))
@@ -88,7 +149,7 @@ def test_version_mismatch_fails_without_package(repo, machine):
     result = cli('package', '--tag', tag)
     assert result.returncode == 1
     assert 'Machine version mismatch' in result.stderr
-    assert not Path('dist').exists()
+    assert not Path('.dist').exists()
 
 
 def test_no_match_is_warning_without_package(repo):
@@ -99,7 +160,7 @@ def test_no_match_is_warning_without_package(repo):
     result = cli('package', '--tag', 'custom-machine-1.2.4')
     assert result.returncode == 0
     assert 'No stable files matched machine' in result.stderr
-    assert not Path('dist').exists()
+    assert not Path('.dist').exists()
 
 
 @pytest.mark.parametrize('machine', MACHINES)
@@ -110,7 +171,7 @@ def test_local_includes_working_and_untracked_files_all_statuses(repo, machine):
     write(f'.double/agents/{machine}/new file.md', '---\nstatus: draft\n---\nNew\n')
     result = cli('package', '--machine', machine)
     assert result.returncode == 0, result.stderr
-    archive = Path(f'dist/double-{machine}-2.0.0-local.tar.gz')
+    archive = Path(f'.dist/double-{machine}-2.0.0-local.tar.gz')
     files = archive_files(archive)
     assert set(files) == {f'.double/agents/{machine}/{n}.md' for n in ('stable','draft','rc','missing','new file')}
     assert b'Local edit' in files[path]
@@ -120,7 +181,7 @@ def test_local_includes_working_and_untracked_files_all_statuses(repo, machine):
     tag = f'{machine}-1.2.4'
     git('tag', tag)
     assert cli('package', '--tag', tag).returncode == 0
-    tagged = archive_files(Path(f'dist/double-{tag}.tar.gz'))
+    tagged = archive_files(Path(f'.dist/double-{tag}.tar.gz'))
     assert b'Local edit' not in tagged[path]
     assert f'.double/agents/{machine}/new file.md' not in tagged
 
@@ -132,7 +193,7 @@ def test_local_packaging_does_not_call_git(tmp_path, monkeypatch, machine):
     write(f'.double/templates/{machine}/example.md', '---\nstatus: draft\n---\nExample\n')
     monkeypatch.setattr(release, 'git', lambda *args: pytest.fail('local package called git'))
     assert release.main(['package', '--machine', machine]) == 0
-    assert_checksum(Path(f'dist/double-{machine}-3.2.1-local.tar.gz'))
+    assert_checksum(Path(f'.dist/double-{machine}-3.2.1-local.tar.gz'))
 
 
 def project_version(machine, value='9.8.7', path=None, status='stable'):
@@ -151,7 +212,7 @@ def test_project_version_overrides_default_locally_and_in_tagged_tree(repo, mach
     write(index, f'# Project knowledge\n\n## {machine}\n\n- [Version]({link})\n')
     result = cli('package', '--machine', machine)
     assert result.returncode == 0, result.stderr
-    assert Path(f'dist/double-{machine}-9.8.7-local.tar.gz').exists()
+    assert Path(f'.dist/double-{machine}-9.8.7-local.tar.gz').exists()
     assert '`1.2.4`' in Path(f'knowledge/{machine}-version/{machine}-version.md').read_text()
     git('add', '.double-rules')
     git('commit', '-qm', 'project version override')
@@ -161,7 +222,7 @@ def test_project_version_overrides_default_locally_and_in_tagged_tree(repo, mach
     write(index, 'broken working index')
     result = cli('package', '--tag', tag)
     assert result.returncode == 0, result.stderr
-    files = archive_files(Path(f'dist/double-{tag}.tar.gz'))
+    files = archive_files(Path(f'.dist/double-{tag}.tar.gz'))
     assert all(b'version: 9.8.7\n' in data for data in files.values())
     assert source not in files
 
@@ -173,7 +234,7 @@ def test_project_setting_can_link_to_version_source(repo):
     write('.double-rules/locations/locations.md', '## Description\n\n[Old source](missing.md)\n\n## Value\n\n[Current version](../../project-context/version.md)\n')
     result = cli('package', '--machine', machine)
     assert result.returncode == 0, result.stderr
-    assert Path(f'dist/double-{machine}-9.8.7-local.tar.gz').exists()
+    assert Path(f'.dist/double-{machine}-9.8.7-local.tar.gz').exists()
 
 
 @pytest.mark.parametrize('problem', ['index-missing', 'broken-link', 'conflicting', 'draft', 'incorrect-id', 'invalid-value'])
@@ -195,7 +256,7 @@ def test_broken_project_version_does_not_fall_back(repo, problem):
         write(source, Path(source).read_text().replace('9.8.7', 'unknown'))
     result = cli('package', '--machine', machine)
     assert result.returncode == 1, result.stderr
-    assert not Path('dist').exists()
+    assert not Path('.dist').exists()
 
 
 def test_project_context_without_version_source_uses_default(repo):
@@ -203,7 +264,7 @@ def test_project_context_without_version_source_uses_default(repo):
     write('.double-rules/setting.md', '## Value\n\nUse English.\n')
     result = cli('package', '--machine', 'machine-of-ideas')
     assert result.returncode == 0, result.stderr
-    assert Path('dist/double-machine-of-ideas-1.2.4-local.tar.gz').exists()
+    assert Path('.dist/double-machine-of-ideas-1.2.4-local.tar.gz').exists()
 
 
 @pytest.mark.parametrize('args,warning', [
@@ -220,7 +281,7 @@ def test_warning_arguments_do_not_create_packages(repo, args, warning):
     result = cli(*args)
     assert result.returncode == 0
     assert warning in result.stderr
-    assert not Path('dist').exists()
+    assert not Path('.dist').exists()
 
 
 def test_empty_local_selection(repo):
@@ -229,7 +290,7 @@ def test_empty_local_selection(repo):
     result = cli('package', '--machine', 'machine-of-ideas')
     assert result.returncode == 0
     assert 'No local files matched' in result.stderr
-    assert not Path('dist').exists()
+    assert not Path('.dist').exists()
 
 
 @pytest.mark.parametrize('value', [None, 'invalid'])
@@ -276,9 +337,9 @@ def test_selected_release_tag(request):
     result = subprocess.run([sys.executable,str(CLI),'package','--tag',tag], cwd=checkout,
                             env=env, text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
-    archive = checkout/'dist'/f'double-{tag}.tar.gz'
+    archive = checkout/'.dist'/f'double-{tag}.tar.gz'
     assert archive.is_file(), result.stderr
-    checksum = (checkout/'dist/SHA256SUMS.txt').read_text()
+    checksum = (checkout/'.dist/SHA256SUMS.txt').read_text()
     assert checksum == f'{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n'
 
 
@@ -295,7 +356,7 @@ def test_installer_tags_use_the_independent_workflow(repo):
     result = cli('package', '--tag', 'double-installer-1.2.3')
     assert result.returncode == 1
     assert 'independent installer release workflow' in result.stderr
-    assert not Path('dist').exists()
+    assert not Path('.dist').exists()
 
 
 @pytest.mark.parametrize('machine', MACHINES)
@@ -312,7 +373,7 @@ def test_project_rule_protocol_ships_without_publishing_project_rules(repo, mach
     git('tag', tag)
     result = cli('package', '--tag', tag)
     assert result.returncode == 0, result.stderr
-    files = archive_files(Path(f'dist/double-{tag}.tar.gz'))
+    files = archive_files(Path(f'.dist/double-{tag}.tar.gz'))
     assert workflow in files
     assert b'Project Rules Loading Protocol' in files[workflow]
     assert b'Common Rules' in files[workflow]
@@ -320,3 +381,36 @@ def test_project_rule_protocol_ships_without_publishing_project_rules(repo, mach
     assert not any(path.startswith('.double-rules/') for path in files)
     assert all(path.startswith('.double/') and f'/{machine}/' in path for path in files)
     assert Path('.double-rules/private/private.md').read_text() == '# Private project policy\n'
+
+
+@pytest.mark.parametrize('machine', MACHINES)
+def test_tagged_package_preserves_and_excludes_ancestor_group_rules(tmp_path, monkeypatch, machine):
+    outer = tmp_path / 'organization'
+    group = outer / 'team'
+    project = group / 'project'
+    project.mkdir(parents=True)
+    group_rules = []
+    for directory, value in [(outer, 'organization'), (group, 'team')]:
+        rule = directory / '.double-rules' / 'private.md'
+        rule.parent.mkdir()
+        rule.write_text(value, encoding='utf-8')
+        group_rules.append((rule, value))
+    monkeypatch.chdir(project)
+    monkeypatch.setenv('GH_TOKEN', '')
+    monkeypatch.delenv('GITHUB_OUTPUT', raising=False)
+    git('init', '-q')
+    git('config', 'user.email', 'fixture@example.invalid')
+    git('config', 'user.name', 'Fixture')
+    version(machine)
+    write(f'.double/agents/{machine}/agent.md', '---\nstatus: stable\n---\n\n# Agent\n')
+    git('add', '.')
+    git('commit', '-qm', 'fixture')
+    tag = f'{machine}-1.2.4'
+    git('tag', tag)
+
+    result = cli('package', '--tag', tag)
+
+    assert result.returncode == 0, result.stderr
+    files = archive_files(Path(f'.dist/double-{tag}.tar.gz'))
+    assert set(files) == {f'.double/agents/{machine}/agent.md'}
+    assert all(path.read_text(encoding='utf-8') == value for path, value in group_rules)

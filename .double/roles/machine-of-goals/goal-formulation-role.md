@@ -3,7 +3,7 @@ style: double
 submodule: machine-of-goals
 id: goal-formulation-role
 kind: role
-status: release-candidate
+status: stable
 derived-from:
   - ../../workflows/machine-of-goals/machine-of-goals-workflow.md
   - ../../../ideas/machine-of-goals/machine-of-goals-principles.md
@@ -29,7 +29,7 @@ choosing a path, plan, implementation, or automation strategy.
 - prefer explicit criteria over narrative confidence
 - preserve the link between the goal and later plans
 
-## Behavioral Rules
+## Obligations
 
 - ask for clarification when the target state, subject, or success criteria are
   not clear enough for path discovery
@@ -60,3 +60,12 @@ choosing a path, plan, implementation, or automation strategy.
 - do not invent success criteria that the user must choose
 - do not design the plan
 - do not execute, validate, import, or export plan packages directly
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../workflows/machine-of-goals/machine-of-goals-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.

@@ -17,8 +17,6 @@ derived-from:
   - https://github.com/densclub-rs/double/blob/double-installer-0.1.5-rc/goals/double-installer/double-installer.md
 ---
 
-<a id="double-state-directory"></a>
-
 # Double State Directory
 
 ## Description

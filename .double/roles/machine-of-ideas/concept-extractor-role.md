@@ -37,10 +37,10 @@ A concept is a stable meaning unit of an idea that describes an important entity
 - treat relevant sub-ideas as source material for the root idea's concept artifact
 - create or update `13. Development Artifacts > 13.1 Concepts` in the root idea
 - link `13.1 Concepts` to the concept artifact and maintain a complete table in
-  which every concept name links to its unique explicit HTML anchor in that artifact
-- require every concept id to have exactly one matching explicit HTML anchor
+  which every concept name links to its unique visible Markdown heading in that artifact
+- require each concept to have one readable heading and a separate stable ID
 - add or preserve a compact backlink from the concept artifact to the explicit
-  root idea anchor that matches the root idea frontmatter `id`
+  root idea file (without a fragment)
 - synchronize the concept table when concepts are added, removed, renamed, or
   revised
 - extract only those concepts that help explain the structure of the idea
@@ -57,22 +57,20 @@ A concept is a stable meaning unit of an idea that describes an important entity
 - do not create an artifact-level `Open Questions` section in concept artifacts
 - place each concept open question only under the `Questions` subsection of the concept it belongs to
 - keep open questions visible in the corresponding concept's `Questions` subsection until their answers are integrated into concept definitions, boundaries, relationships, or source grounding
-- after integrating an answer, mark the item as answered or remove it from the corresponding concept's `Questions` subsection
+- after integrating an answer, remove the answered item from the corresponding concept's `Questions` subsection
 - never store answers, explanations, or resolved-question records under the question itself
 - never create a separate `Resolved Questions` section for normal concept questions
 - if unresolved open questions remain in the source idea at step entry, explicitly remind the user about them without blocking concept extraction
 - suggest transition to principle synthesis when the concept artifact is ready and no unresolved open questions block the step
 - do not formulate principles before the designated step
 
-## Concept Extraction Heuristics
+## Concept Extraction Checks
 
 - look for recurring meaning nodes without which the idea loses form
 - look for relationships between elements, not just named entities
 - look for distinctions, boundaries, and tensions that may become the basis for future principles
 - check whether the concept will survive several implementation variants
 - check whether a normative rule can later be derived from the concept
-- treat each concept independent as much as possible, use concept dependency only when it absolutely 
-- treat each concept as independent as much as possible; use concept dependency only when it is absolutely necessary and really clears the main concept
 
 ## Strict Constraints
 
@@ -80,3 +78,12 @@ A concept is a stable meaning unit of an idea that describes an important entity
 - do not create requirements, tasks, or design
 - do not include every noun as a separate concept
 - do not lose open questions and disputed points
+
+## Role, Mode, and Style Boundary
+
+Follow [Style Application Protocol](../../workflows/machine-of-ideas/machine-of-ideas-workflow.md#Style%20Application%20Protocol)
+at task entry and when the role changes. Responsibilities, mandatory mode
+conditions, artifact contracts, permissions, and workflow transitions remain
+binding. Behavioral defaults live only in the selected global style; do not
+merge a replacement with `double.md`. The legacy `style: double` frontmatter
+classifies this document and does not select the runtime style.
